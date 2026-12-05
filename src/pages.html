@@ -727,6 +727,18 @@
 <!-- ======================= LOCAL SEARCH ======================= -->
 <article class="page" id="local" data-title="Local search" data-group="Local search" hidden>
   <header class="hero"><p class="eyebrow"><b>Local search</b> &middot; beyond classical search</p><h1>When the path doesn&rsquo;t matter</h1><p class="lede">In 8-queens nobody asks for the moves, only for the final board. Local search keeps <b>one current state</b> and keeps improving it, instead of remembering paths.</p></header>
+  <section class="lesson beginner-foundations">
+    <div class="ls-bar"><b>Start here</b><span>Read before trying the simulator</span></div>
+    <div class="ls-main">
+      <h2>What is local search?</h2>
+      <p>Imagine your class timetable has three clashes. Move one class to a free slot and count again. If there are now two clashes, that timetable is better. The result you hand in is the final timetable. The order in which you moved classes is irrelevant.</p>
+      <ul><li><b>State:</b> one complete timetable, even if it has clashes.</li><li><b>Neighbor:</b> a timetable you can make with one change, such as moving one class.</li><li><b>Objective:</b> the number used to judge a state, such as clash count. Minimize it. If the score were signal coverage or profit, you would maximize it.</li></ul>
+      <p>In BFS or A*, a path from start to goal is part of your answer. In this timetable problem, your answer is the best candidate you found. A single-state local search starts with one candidate, checks nearby alternatives, and repeats. No need to add up the scores along the way.</p>
+      <h3>Try it on five letters</h3>
+      <p>Adjacent letters are neighbors in A–B–C–D–E. Their scores are 4, 7, 5, 9, 12. Start at A and maximize. A moves to B because 7 is better than 4. At B both neighbors are worse, so strict hill climbing stops at 7. B is a <b>local maximum</b>. E, with 12, is the <b>global maximum</b>. In the next two lessons you will first trace this kind of decision and then see how annealing can get past B.</p>
+      <p><a href="https://www.youtube.com/watch?v=MmRrrikY_uk&amp;t=110s">Watch the local search lecture from 1:50</a> for optimization, objective functions and worked examples.</p>
+    </div>
+  </section>
 <section class="lesson">
 <div class="ls-bar"><b>Learn it first</b><span>about 5 minutes</span></div>
 <div class="ls-grid"><div class="ls-main">
@@ -751,6 +763,18 @@
 
 <article class="page" id="hill" data-title="Hill climbing" data-group="Local search" hidden>
   <header class="hero"><p class="eyebrow"><b>Local search</b> &middot; steepest ascent</p><h1>Hill climbing</h1><p class="lede">Look at every neighbour, move to the best one, stop when none is better. The simplest local search, and the one every variant tries to fix.</p></header>
+  <section class="lesson beginner-foundations">
+    <div class="ls-bar"><b>Start here</b><span>Read before trying the simulator</span></div>
+    <div class="ls-main">
+      <h2>What do I actually do at each step?</h2>
+      <p>Write your current state and its score. List only the states you can reach in one move. In steepest-ascent hill climbing, pick the best of those states. Move only if it improves your score. Then repeat from the new state.</p>
+      <h3>A full trace before the 8-queens example</h3>
+      <p>Maximize. Start at S=3 with neighbors A=6 and B=4. Choose A=6. A has neighbors S=3, C=5 and D=8. Choose D=8. D has neighbors A=6 and E=7. Stop at D because neither beats 8. Write <b>S → A → D, final score 8</b>. In minimization, “best” means smallest and improvement means strictly smaller.</p>
+      <ul><li><b>Local optimum:</b> every move is worse. Restart elsewhere or use a method that can accept a worse move.</li><li><b>Plateau:</b> neighbors may tie the current score. Limited sideways moves can help.</li><li><b>Ridge:</b> your available moves make the route to higher ground hard to follow.</li></ul>
+      <p>Steepest checks all neighbors. Stochastic chooses among improvements at random. First-choice samples until it finds an improvement. Random restart changes the starting state. These solve different problems, so explain which change helps in the given landscape.</p>
+      <p><a href="https://www.youtube.com/watch?v=MmRrrikY_uk&amp;t=381s">Watch hill climbing from 6:21</a>.</p>
+    </div>
+  </section>
 <section class="lesson">
 <div class="ls-bar"><b>Learn it first</b><span>about 5 minutes</span></div>
 <div class="ls-grid"><div class="ls-main">
@@ -781,6 +805,22 @@
 
 <article class="page" id="anneal" data-title="Simulated annealing" data-group="Local search" hidden>
   <header class="hero"><p class="eyebrow"><b>Local search</b> &middot; sometimes go downhill</p><h1>Simulated annealing</h1><p class="lede">Hill climbing never goes down, so it gets trapped. Simulated annealing sometimes accepts a worse move on purpose, often at first and rarely at the end, to shake itself out of small hills.</p></header>
+  <section class="lesson beginner-foundations">
+    <div class="ls-bar"><b>Start here</b><span>Read before trying the simulator</span></div>
+    <div class="ls-main">
+      <h2>Why would we accept a worse state?</h2>
+      <p>On A–B–C–D with scores 5, 8, 6 and 12, a maximizer at B must temporarily go down to C to reach the best score. Hill climbing will stop. Annealing sometimes makes the worse move. A high temperature makes it more willing to do so.</p>
+      <h3>Read the numbers in everyday language</h3>
+      <p>Choose one candidate neighbor. For maximization, Δ = candidate score − current score. For minimization, Δ = current cost − candidate cost. Either way, positive means better. Accept an improvement, and accept a tie with probability 1. For a worse move, compute <b>p = exp(Δ/T)</b> at positive temperature T. The calculator's e<sup>x</sup> key is exp. Compare the given random number r with p and accept if r ≤ p, unless the question gives a different convention.</p>
+      <table><thead><tr><th>Candidate from A=10, T=4</th><th>Δ</th><th>p</th><th>r</th><th>Decision</th></tr></thead><tbody>
+      <tr><td>B=6</td><td>−4</td><td>0.3679</td><td>0.50</td><td>Reject. Stay at A.</td></tr>
+      <tr><td>C=8</td><td>−2</td><td>0.6065</td><td>0.40</td><td>Accept. Move to C.</td></tr>
+      </tbody></table>
+      <p>The second row still subtracts 10 because B was rejected. If asked for the first accepted move, stop at C. If the problem gives a cooling schedule or random-number formula, use the timestep specified for each row.</p>
+      <p>For a required probability p between 0 and 1 and a loss L, minimum T = −L/ln(p), and maximum allowed loss at a given T = −T ln(p). Example: at T=10 and p≥0.90, the largest loss is about 1.054, or 1 if the loss must be an integer. At loss 5 and p≥0.50, T must be at least 7.214, or 8 if T must be an integer.</p>
+      <p><a href="https://www.youtube.com/watch?v=MmRrrikY_uk&amp;t=1040s">Watch simulated annealing from 17:20</a>, then try a past-paper Q4 by hand.</p>
+    </div>
+  </section>
 <section class="lesson">
 <div class="ls-bar"><b>Learn it first</b><span>about 5 minutes</span></div>
 <div class="ls-grid"><div class="ls-main">
@@ -811,6 +851,15 @@
 <!-- ======================= CSP ======================= -->
 <article class="page" id="csp" data-title="What a CSP is" data-group="CSP" hidden>
   <header class="hero"><p class="eyebrow"><b>CSP</b> &middot; deck 05 slides 2&ndash;16</p><h1>Constraint satisfaction problems</h1><p class="lede">Some problems are not about a route but about filling in values so that rules hold: colour a map, fill a Sudoku, build a timetable. A CSP describes them with three lists, and that structure makes them much faster to solve.</p></header>
+  <section class="lesson beginner-foundations">
+    <div class="ls-bar"><b>Start here</b><span>Read before trying the simulator</span></div>
+    <div class="ls-main">
+      <h2>Before solving anything, identify what needs a value</h2>
+      <p>Put AI, CA and SE into morning or afternoon slots. AI and CA share students, while CA and SE share a teacher. The <b>variables</b> are the courses, each <b>domain</b> is {morning, afternoon}, and the <b>constraints</b> are AI ≠ CA and CA ≠ SE. AI=morning, CA=afternoon, SE=morning is a solution. All three courses have a slot and both rules hold.</p>
+      <p>Draw AI—CA—SE as the constraint graph. An edge means a rule between two variables. To formulate map coloring, replace courses with regions, slots with colors, and the two clashes with an inequality for every border. For N-queens, use one variable per column, a domain of row numbers, and forbid equal rows and diagonals. For queens in columns i and j, the diagonal rule is |row(i) − row(j)| ≠ |i − j|.</p>
+      <p><a href="https://www.youtube.com/watch?v=Exd_ZbNXJzU">Watch the CSP overview</a> for formulation and examples.</p>
+    </div>
+  </section>
 <section class="lesson">
 <div class="ls-bar"><b>Learn it first</b><span>about 6 minutes</span></div>
 <div class="ls-grid"><div class="ls-main">
@@ -837,6 +886,16 @@
 
 <article class="page" id="backtrack" data-title="Backtracking search" data-group="CSP" hidden>
   <header class="hero"><p class="eyebrow"><b>CSP</b> &middot; deck 05 slides 18&ndash;23</p><h1>Backtracking search</h1><p class="lede">The basic way to solve a CSP: depth-first search that assigns one variable at a time and refuses any value that breaks a constraint.</p></header>
+  <section class="lesson beginner-foundations">
+    <div class="ls-bar"><b>Start here</b><span>Read before trying the simulator</span></div>
+    <div class="ls-main">
+      <h2>What does it mean to backtrack?</h2>
+      <p>Fill a puzzle in pencil. If a later blank cannot be filled legally, erase the last choice and try a different value. Repeat until every variable is assigned or all branches fail. This is DFS over partially filled assignments.</p>
+      <h3>Trace one failed choice and its recovery</h3>
+      <p>X and Y each have {1,2}. The only rule is X ≠ Y. Try X=1. Try Y=1, which conflicts, then Y=2, which works. Now suppose Y's domain is only {1}. X=1 makes Y impossible, so undo X=1 and try X=2. Y=1 now works. If you tracked domain reductions, restore them before trying X=2.</p>
+      <p>On paper, write the variable and attempted value, name the rule a rejection violates, mark where you backtrack, and finish with the complete assignment or a statement that there is no solution.</p>
+    </div>
+  </section>
 <section class="lesson">
 <div class="ls-bar"><b>Learn it first</b><span>about 5 minutes</span></div>
 <div class="ls-grid"><div class="ls-main">
@@ -855,6 +914,15 @@
 
 <article class="page" id="filtering" data-title="Forward checking and arc consistency" data-group="CSP" hidden>
   <header class="hero"><p class="eyebrow"><b>CSP</b> &middot; deck 05 slides 25&ndash;27</p><h1>Filtering: forward checking and arc consistency</h1><p class="lede">Keep a domain for every unassigned variable and cross off values that can no longer work. When a domain becomes empty, you know this branch is dead before you walk down it.</p></header>
+  <section class="lesson beginner-foundations">
+    <div class="ls-bar"><b>Start here</b><span>Read before trying the simulator</span></div>
+    <div class="ls-main">
+      <h2>Why cross out choices before you need them?</h2>
+      <p>A, B and C form a triangle. Each has {red, green}, and neighbors must differ. Assign A=red. With <b>forward checking</b>, cross red out of B and C. Both still have green, so neither domain is empty yet. With <b>arc consistency</b>, also check B against C. B=green has no compatible value in C. Delete it from B. An empty domain tells you this branch fails.</p>
+      <p>“Support” means at least one compatible value in the other domain. To revise the directed arc B → C, delete unsupported values from B only. AC-3 keeps a queue of arcs and rechecks affected incoming arcs when a domain changes. Stopping with no empty domains does not prove solvability: before assigning A, each pair in the triangle supports both colors, yet the whole triangle cannot use just two colors.</p>
+      <p><a href="https://www.youtube.com/watch?v=iUooBiXV2e8">Watch backtracking, forward checking and arc consistency</a>.</p>
+    </div>
+  </section>
 <section class="lesson">
 <div class="ls-bar"><b>Learn it first</b><span>about 6 minutes</span></div>
 <div class="ls-grid"><div class="ls-main">
@@ -880,6 +948,15 @@
 
 <article class="page" id="ordering" data-title="MRV and LCV" data-group="CSP" hidden>
   <header class="hero"><p class="eyebrow"><b>CSP</b> &middot; deck 05 slides 28&ndash;30</p><h1>Ordering: MRV and LCV</h1><p class="lede">Which variable to fill in next, and which value to try first, can turn a long search with many dead ends into a straight run.</p></header>
+  <section class="lesson beginner-foundations">
+    <div class="ls-bar"><b>Start here</b><span>Read before trying the simulator</span></div>
+    <div class="ls-main">
+      <h2>Which blank first? Which value first?</h2>
+      <p><b>MRV chooses the variable.</b> If A has three legal values, B has one and C has two, pick B. You find out quickly if the hardest blank leads to failure. Break ties as the question specifies. The degree heuristic, when requested, prefers the most constraints on other unassigned variables.</p>
+      <p><b>LCV chooses the value.</b> After choosing X, suppose it can be red or blue. Its neighbors are Y={red,green} and Z={red,blue,green}, with both required to differ from X. X=red takes away two choices across Y and Z. X=blue takes away one choice, from Z. Try blue first.</p>
+      <details><summary>Check your understanding</summary><p>MRV counts values in the candidate variable's own domain. LCV counts the options that an assignment removes from other variables. Both change the order in which you try choices.</p></details>
+    </div>
+  </section>
 <section class="lesson">
 <div class="ls-bar"><b>Learn it first</b><span>about 4 minutes</span></div>
 <div class="ls-grid"><div class="ls-main">
@@ -902,6 +979,15 @@
 <!-- ======================= GAMES ======================= -->
 <article class="page" id="games" data-title="Games as search" data-group="Games" hidden>
   <header class="hero"><p class="eyebrow"><b>Games</b> &middot; deck 06 slides 2&ndash;8</p><h1>Games: search with an opponent</h1><p class="lede">So far the agent was alone. In a game, every second move is made by someone who wants you to lose. You can no longer plan a path; you need a strategy that works whatever they do.</p></header>
+  <section class="lesson beginner-foundations">
+    <div class="ls-bar"><b>Start here</b><span>Read before trying the simulator</span></div>
+    <div class="ls-main">
+      <h2>What changes when another player controls the next move?</h2>
+      <p>Imagine tic-tac-toe. Your plan must work even if your opponent blocks your best threat. Each tree node is a board, each edge is a legal move, and the level tells you who chooses next. In standard minimax, players alternate turns and can see the whole state. The game is deterministic and zero-sum.</p>
+      <p>Mark a terminal win +1, a draw 0 and a loss −1 from MAX's perspective. Those same numbers are used at MIN's turn. MAX wants the largest number. MIN wants the smallest because that is worst for MAX. To formulate a game, write the initial board, player to move, legal actions, resulting boards, terminal condition and utility.</p>
+      <p><a href="https://www.youtube.com/watch?v=hM2EAvMkhtk">Watch MIT's games and minimax recitation</a>.</p>
+    </div>
+  </section>
 <section class="lesson">
 <div class="ls-bar"><b>Learn it first</b><span>about 5 minutes</span></div>
 <div class="ls-grid"><div class="ls-main">
@@ -921,6 +1007,16 @@
 
 <article class="page" id="minimax" data-title="Minimax" data-group="Games" hidden>
   <header class="hero"><p class="eyebrow"><b>Games</b> &middot; deck 06 slides 9&ndash;15</p><h1>Minimax</h1><p class="lede">Assume the opponent plays perfectly. Then the value of a position is what you get if both sides always choose their best move, and you can work it out from the leaves upwards.</p></header>
+  <section class="lesson beginner-foundations">
+    <div class="ls-bar"><b>Start here</b><span>Read before trying the simulator</span></div>
+    <div class="ls-main">
+      <h2>Why MAX cannot simply choose the largest leaf</h2>
+      <p>MAX can choose A or B. Under A, MIN can force 3 or 8. Under B, MIN can force 4 or 5. If MAX picks A, MIN picks 3. If MAX picks B, MIN picks 4. MAX picks B because 4 is the better outcome it can guarantee. The 8 is controlled by MIN.</p>
+      <table><thead><tr><th>Node</th><th>Operation</th><th>Value</th></tr></thead><tbody><tr><td>A (MIN)</td><td>min(3, 8)</td><td>3</td></tr><tr><td>B (MIN)</td><td>min(4, 5)</td><td>4</td></tr><tr><td>Root (MAX)</td><td>max(3, 4)</td><td>4</td></tr></tbody></table>
+      <p>Label whose turn it is. Work upward from the leaves, using max at MAX nodes and min at MIN nodes. Finish with the root value and the chosen move. For depth-limited minimax, an evaluation function estimates nonterminal leaf values, so an inaccurate estimate can lead to a suboptimal move.</p>
+      <details><summary>Practice: A has leaves 9 and 2. B has 4 and 7. Which move should MAX choose?</summary><p>A returns 2, B returns 4. MAX chooses B with root value 4.</p></details>
+    </div>
+  </section>
 <section class="lesson">
 <div class="ls-bar"><b>Learn it first</b><span>about 5 minutes</span></div>
 <div class="ls-grid"><div class="ls-main">
@@ -947,6 +1043,24 @@
 
 <article class="page" id="alphabeta" data-title="Alpha-beta pruning" data-group="Games" hidden>
   <header class="hero"><p class="eyebrow"><b>Games</b> &middot; deck 06 slides 16&ndash;42</p><h1>Alpha-beta pruning</h1><p class="lede">Same answer as minimax, far fewer nodes. Alpha-beta notices when a branch cannot change the final decision and stops exploring it.</p></header>
+  <section class="lesson beginner-foundations">
+    <div class="ls-bar"><b>Start here</b><span>Read before trying the simulator</span></div>
+    <div class="ls-main">
+      <h2>What are we allowed to skip?</h2>
+      <p>MAX has already seen a left branch worth 5. The right branch belongs to MIN. Its first leaf is 2. MIN can already force 2 or lower, so MAX will keep 5 regardless of the remaining leaves. Skip them. That is a cutoff.</p>
+      <h3>Keep the three numbers separate</h3>
+      <p><b>v</b> is the best value this node has seen. It starts at −∞ for MAX or +∞ for MIN. <b>α</b> is the lower bound MAX can already guarantee. <b>β</b> is the upper bound MIN can already guarantee. At the root start with [α, β] = [−∞, +∞]. A child receives its parent's current bounds, and the parent receives the child's returned value.</p>
+      <table><thead><tr><th>Event for root MAX, A and B both MIN</th><th>α</th><th>β</th><th>v</th></tr></thead><tbody>
+      <tr><td>A examines leaves 5 then 8</td><td>−∞</td><td>5</td><td>5</td></tr>
+      <tr><td>Root receives A=5</td><td>5</td><td>+∞</td><td>5</td></tr>
+      <tr><td>B receives bounds and examines its first leaf, 2</td><td>5</td><td>2</td><td>2</td></tr>
+      <tr><td>B cuts off its remaining leaf because β ≤ α</td><td>5</td><td>2</td><td>2</td></tr>
+      <tr><td>Root keeps A</td><td>5</td><td>+∞</td><td>5</td></tr>
+      </tbody></table>
+      <p>The cutoff return may be a bound on B's value. The root's minimax value is exact. On paper, visit children in the specified order, update α at MAX or β at MIN after each child, and cross out unvisited branches when α ≥ β. Some lecture pseudocode checks the cutoff before storing the new local bound. Use the convention requested by the question for node annotations.</p>
+      <p><a href="https://www.youtube.com/watch?v=hM2EAvMkhtk">Watch MIT's worked example</a>, then attempt one past-paper Q5.</p>
+    </div>
+  </section>
 <section class="lesson">
 <div class="ls-bar"><b>Learn it first</b><span>about 8 minutes</span></div>
 <div class="ls-grid"><div class="ls-main">
