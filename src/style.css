@@ -978,3 +978,9 @@
   .ged-insp .doms { display: flex; flex-wrap: wrap; gap: 8px 14px; }
   .ged-insp .doms .chk { border: 0; padding: 0; }
   .ged .ged-btns .btn[disabled] { opacity: .45; }
+
+  .paperq > .figure { max-width: 560px; }
+  .paperq > details.exam { border: 1px solid var(--rule); border-radius: var(--r); background: var(--surface); }
+  .paperq > details.exam[open] { border-color: var(--S); }
+  .paperq > details.exam > summary { padding: 13px 18px; font-size: .78rem; }
+  .paperq > details.exam > .in { padding: 4px 18px 18px; gap: 14px; }

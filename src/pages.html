@@ -1178,41 +1178,46 @@
   <section class="card paperq">
     <div class="hd"><h3>Q1 PEAS and formulation: the hospital robot [2+4]</h3><span class="pill g">Agents</span></div>
     <div class="qtext"><span class="k"><span>Question as printed &middot; Fall 2025 (253) Q1</span></span><p>A city hospital uses an intelligent robot to deliver medicines from the pharmacy to patient rooms through corridors and intersections. Some corridors may be blocked, and the robot has a limited battery. The robot starts at the pharmacy, must deliver medicine to a specific patient room, and should avoid blocked corridors while minimizing battery usage. Each movement from one location to another consumes one unit of battery.</p><div class="qp"><b>a)</b><span>Write the PEAS description for the robot.</span><i>[2]</i></div><div class="qp"><b>b)</b><span>Formulate this problem as a search problem.</span><i>[4]</i></div></div>
-    <div class="write"><span class="k">(a) PEAS</span><div><b>P</b> Correct medicine to the right room; minimum battery used; no collisions.</div><div><b>E</b> Hospital: corridors, intersections, rooms; pharmacy (start); patient rooms (goal); blocked corridors.</div><div><b>A</b> Wheel and steering motors; arm or gripper to carry and place the medicine.</div><div><b>S</b> Camera, distance or ultrasonic sensors (to detect blocked corridors), battery-level sensor, location sensor.</div></div>
-    <div class="write"><span class="k">(b) SEARCH PROBLEM</span><div><b>States</b> robot location + remaining battery. <b>Initial</b> at the pharmacy, full battery. <b>Actions</b> move to an adjacent unblocked corridor. <b>Transition</b> location changes, one battery unit used. <b>Goal</b> medicine delivered at the specified room. <b>Path cost</b> 1 per move.</div></div>
+    
+    <details class="exam"><summary>Answer to check yourself</summary><div class="in"><div class="write"><span class="k">(a) PEAS</span><div><b>P</b> Correct medicine to the right room; minimum battery used; no collisions.</div><div><b>E</b> Hospital: corridors, intersections, rooms; pharmacy (start); patient rooms (goal); blocked corridors.</div><div><b>A</b> Wheel and steering motors; arm or gripper to carry and place the medicine.</div><div><b>S</b> Camera, distance or ultrasonic sensors (to detect blocked corridors), battery-level sensor, location sensor.</div></div>
+    <div class="write"><span class="k">(b) SEARCH PROBLEM</span><div><b>States</b> robot location + remaining battery. <b>Initial</b> at the pharmacy, full battery. <b>Actions</b> move to an adjacent unblocked corridor. <b>Transition</b> location changes, one battery unit used. <b>Goal</b> medicine delivered at the specified room. <b>Path cost</b> 1 per move.</div></div></div></details>
   </section>
 
   <section class="card paperq" data-widget="paper" data-graph="q253u">
     <div class="hd"><h3>Q2(a) Tree representation, DFS and UCS [2+2]</h3><span class="pill g">UNINFORMED</span></div>
     <div class="qtext"><span class="k"><span>Question as printed &middot; Fall 2025 (253) Q2(a)</span></span><div class="qp"><b>a)</b><span>Show the corresponding tree representation of the following state space graph and apply the following search strategies showing the order of expansion, solution paths and path costs (where S is the start state and G is the goal state).</span><i>[2+2]</i></div><div class="qp s2"><b>i)</b><span>DFS</span><i></i></div><div class="qp s2"><b>ii)</b><span>UCS</span><i></i></div><p><span class="qfig">Figure 2(a): the graph is redrawn on the left.</span></p></div>
-    <div class="pbody"><div class="left"><div class="figure"></div><div class="fulltree"></div></div><div class="ans">
+    <div class="figure"></div>
+    <details class="exam"><summary>Answer to check yourself</summary><div class="in"><div class="fulltree"></div><div class="ans">
     
     <div class="write"><span class="k">WRITE: THE TREE REPRESENTATION</span><div>Draw the tree on the left: S at the root, one child per arrow, g under each node. C appears three times and G four times, once for each different path. Then apply each search on that tree.</div></div>
     <p><b>DFS</b></p><div data-run="DFS,tree"></div>
     <p><b>UCS</b></p><div data-run="UCS,tree"></div>
-    <p class="note"><b class="k">ONE LINE WORTH ADDING</b>Here DFS also finds cost 9, but only because the leftmost branch happens to be cheap. DFS is not optimal; UCS is.</p></div></div>
+    <p class="note"><b class="k">ONE LINE WORTH ADDING</b>Here DFS also finds cost 9, but only because the leftmost branch happens to be cheap. DFS is not optimal; UCS is.</p></div></div></details>
   </section>
   <section class="card paperq">
     <div class="hd"><h3>Q2(b) Which strategy expands the fewest nodes? [1+1]</h3><span class="pill g">Uninformed</span></div>
     <div class="qtext"><span class="k"><span>Question as printed &middot; Fall 2025 (253) Q2(b)</span></span><p>Suppose you are trying to solve a search problem with a search tree having branching factor b, maximum depth m, and shallowest solution depth s. The root is at level 0 and the search algorithms operate from left to right. Additionally, assume that expanding any node has unit cost, the search stops immediately upon finding the first goal.</p><div class="qp"><b>i)</b><span>Which search strategy is guaranteed to expand the fewest nodes for the following two cases?</span><i>[1+1]</i></div><div class="qp s2"><b>a)</b><span>When the shallowest solution is at the leftmost node</span><i></i></div><div class="qp s2"><b>b)</b><span>When the shallowest solution is at the rightmost node</span><i></i></div><div class="qp"><b>ii)</b><span>How would your answers change if the search tree had infinite depth (m = &infin;) and solutions are guaranteed to exist?</span><i></i></div></div>
-    <div class="write"><span class="k">WRITE THIS (MY REASONING)</span><div>(i)(a) Shallowest solution leftmost: <b>DFS</b>, it dives straight to it after about s expansions. (i)(b) Rightmost: <b>BFS</b>, it finishes level s while DFS first explores whole left subtrees to depth m. (ii) With infinite depth DFS can run forever down a left branch, so for (b) only BFS is safe; (a) stays DFS.</div></div>
+    
+    <details class="exam"><summary>Answer to check yourself</summary><div class="in"><div class="write"><span class="k">WRITE THIS (MY REASONING)</span><div>(i)(a) Shallowest solution leftmost: <b>DFS</b>, it dives straight to it after about s expansions. (i)(b) Rightmost: <b>BFS</b>, it finishes level s while DFS first explores whole left subtrees to depth m. (ii) With infinite depth DFS can run forever down a left branch, so for (b) only BFS is safe; (a) stays DFS.</div></div></div></details>
   </section>
 
   <section class="card paperq" data-widget="paper" data-graph="q253i">
     <div class="hd"><h3>Q3 A* tree search and A* graph search [2+2+2]</h3><span class="pill">Informed</span></div>
     <div class="qtext"><span class="k"><span>Question as printed &middot; Fall 2025 (253) Q3</span></span><p>Consider the graph at figure 3(a) as state space graph where S is the start state and G is the goal state. h represents the heuristic values of the states.</p><div class="qp"><b>a)</b><span>Show the solution paths and the associated actual path costs for the following search algorithms:</span><i>[2+2]</i></div><div class="qp s2"><b>i.</b><span>A* Tree Search</span><i></i></div><div class="qp s2"><b>ii.</b><span>A* Graph Search</span><i></i></div><div class="qp"><b>b)</b><span>Will A* graph search provide an optimal solution for the given state-space graph? If not, what is the particular reason behind it, explain briefly.</span><i>[2]</i></div></div>
-    <div class="pbody"><div class="left"><div class="figure"></div><div class="fulltree"></div></div><div class="ans">
+    <div class="figure"></div>
+    <details class="exam"><summary>Answer to check yourself</summary><div class="in"><div class="fulltree"></div><div class="ans">
     
     <p><b>(a)(i) A* tree search</b></p><div data-run="ASTAR,tree"></div>
     <p><b>(a)(ii) A* graph search</b></p><div data-run="ASTAR,graph"></div>
-    <div class="write"><span class="k">(b) WRITE THIS</span><div><b>No.</b> A* graph search returns S-C-B-G with cost 7, but the optimal path S-A-B-G costs 6.</div><div>The reason is that h is <b>not consistent</b>: on edge A &rarr; B, h(A) &minus; h(B) = 4 &minus; 1 = 3 &gt; cost(A, B) = 1. B is first reached through C (g = 4) and put in the closed set. When the cheaper path S-A-B (g = 3) arrives later, B is already closed, so that path is thrown away.</div><div>h is still admissible, which is why tree search finds cost 6.</div></div></div></div>
+    <div class="write"><span class="k">(b) WRITE THIS</span><div><b>No.</b> A* graph search returns S-C-B-G with cost 7, but the optimal path S-A-B-G costs 6.</div><div>The reason is that h is <b>not consistent</b>: on edge A &rarr; B, h(A) &minus; h(B) = 4 &minus; 1 = 3 &gt; cost(A, B) = 1. B is first reached through C (g = 4) and put in the closed set. When the cheaper path S-A-B (g = 3) arrives later, B is already closed, so that path is thrown away.</div><div>h is still admissible, which is why tree search finds cost 6.</div></div></div></div></details>
   </section>
 
 
   <section class="card paperq">
     <div class="hd"><h3>Q4(a) Simulated annealing from node A [4]</h3><span class="pill">Local search</span></div>
     <div class="qtext"><span class="k"><span>Question as printed &middot; Fall 2025 (253) Q4(a)</span></span><p>Santa Claus is currently at node A and wants to travel to a new node. He decides to use the simulated-annealing algorithm to pick his next node. He used an objective function to get the values for each node. [4] The Temperature (T) at any time-step (t) is given by: T = t &minus; 2t&sup2; + 67. The Random Generator generates any number (N) between 0 to 1 by following the function: N = |cos(185 + 2.7t)|. Here cosine is in degrees and t is the time-step. Starting from timestep t=0, one neighbor will be selected for calculation for each timestep (including t=0) according to the alphabetical order. According to the algorithm, which node will he decide to travel to first and at what timestep will he make that decision? Show your calculations.</p><p><span class="qfig">Figure 4(a): node A = 22 with neighbours P 17, Q 13, R 20, S 9, T 25, U 21, V 11, W 13.</span></p></div>
-    <div class="write"><span class="k">SET UP</span><div>Maximisation: bigger E is better. Current node A has E = 22. The neighbours are checked in alphabetical order, one per timestep, starting at t = 0: P, Q, R, S, T, U, V, W. For each one, &Delta;E = E(neighbour) &minus; E(A). A better neighbour (&Delta;E &gt; 0) is always taken. A worse one is taken only if <b>N &lt; p</b>, where p = e<sup>&Delta;E / T</sup>. The temperature is T = t &minus; 2t&sup2; + 67 and the random number is N = |cos(185 + 2.7t)| in degrees.</div></div>
+    <!--VIS:q4a_fall-->
+    <details class="exam"><summary>Answer to check yourself</summary><div class="in"><div class="write"><span class="k">SET UP</span><div>Maximisation: bigger E is better. Current node A has E = 22. The neighbours are checked in alphabetical order, one per timestep, starting at t = 0: P, Q, R, S, T, U, V, W. For each one, &Delta;E = E(neighbour) &minus; E(A). A better neighbour (&Delta;E &gt; 0) is always taken. A worse one is taken only if <b>N &lt; p</b>, where p = e<sup>&Delta;E / T</sup>. The temperature is T = t &minus; 2t&sup2; + 67 and the random number is N = |cos(185 + 2.7t)| in degrees.</div></div>
     <div class="scroll"><table><thead><tr><th>t</th><th>Node</th><th>E</th><th>&Delta;E</th><th>T = t &minus; 2t&sup2; + 67</th><th>p = e<sup>&Delta;E/T</sup></th><th>N = |cos(185 + 2.7t)|</th><th>Decision</th></tr></thead><tbody>
       <tr><td class="m">0</td><td class="m">P</td><td class="m">17</td><td class="m">&minus;5</td><td class="m">67</td><td class="m">0.928</td><td class="m">0.996</td><td>N &gt; p: reject</td></tr>
       <tr><td class="m">1</td><td class="m">Q</td><td class="m">13</td><td class="m">&minus;9</td><td class="m">66</td><td class="m">0.873</td><td class="m">0.991</td><td>N &gt; p: reject</td></tr>
@@ -1221,17 +1226,19 @@
       <tr><td class="m"><b>4</b></td><td class="m"><b>T</b></td><td class="m">25</td><td class="m">+3</td><td class="m">39</td><td class="m">1 (better)</td><td class="m">&ndash;</td><td><b>accept</b></td></tr>
     </tbody></table></div>
     <div class="write"><span class="k">WORKED EXAMPLE, t = 0</span><div>T = 0 &minus; 0 + 67 = 67. &Delta;E = 17 &minus; 22 = &minus;5, so p = e<sup>&minus;5/67</sup> = e<sup>&minus;0.0746</sup> = 0.928. N = |cos 185&deg;| = 0.996. Since 0.996 is not smaller than 0.928, P is rejected.</div></div>
-    <div class="write"><span class="k">ANSWER</span><div>Santa Claus travels to <b>T</b>, decided at <b>timestep t = 4</b>. T has E = 25, which is better than A&rsquo;s 22, so it is accepted without any random test.</div></div>
+    <div class="write"><span class="k">ANSWER</span><div>Santa Claus travels to <b>T</b>, decided at <b>timestep t = 4</b>. T has E = 25, which is better than A&rsquo;s 22, so it is accepted without any random test.</div></div></div></details>
   </section>
   <section class="card paperq">
     <div class="hd"><h3>Q4(b) Stochastic hill climbing or simulated annealing? [2]</h3><span class="pill">Local search</span></div>
     <div class="qtext"><span class="k"><span>Question as printed &middot; Fall 2025 (253) Q4(b)</span></span><p>Determine which algorithm between stochastic-hill-climbing and simulated-annealing has the ability to give the best answer or if they are both equally good for the mentioned state-space graph with the given initial state. Include your reasoning. [2]</p><p><span class="qfig">Figure 4(b): the objective-function curve, with the starting point marked on the first hill.</span></p></div>
-    <div class="write"><span class="k">WRITE THIS</span><div><b>Simulated annealing</b> can give the best answer; the two are not equally good. In Figure 4(b) the starting point is on the slope of a small hill, and the hills get taller to the right, with the tallest on the far right.</div><div>Stochastic hill climbing only ever moves <b>uphill</b>, so it climbs the first small hill, reaches a local maximum, and stops there. Simulated annealing sometimes accepts a <b>downhill</b> move, with probability e<sup>&Delta;E/T</sup>, which is large while T is high. That lets it cross the valleys and reach the tallest peak. With a slow enough cooling schedule it can find the global maximum; hill climbing cannot, because it can never leave a local maximum.</div></div>
+    <!--VIS:q4b_fall-->
+    <details class="exam"><summary>Answer to check yourself</summary><div class="in"><div class="write"><span class="k">WRITE THIS</span><div><b>Simulated annealing</b> can give the best answer; the two are not equally good. In Figure 4(b) the starting point is on the slope of a small hill, and the hills get taller to the right, with the tallest on the far right.</div><div>Stochastic hill climbing only ever moves <b>uphill</b>, so it climbs the first small hill, reaches a local maximum, and stops there. Simulated annealing sometimes accepts a <b>downhill</b> move, with probability e<sup>&Delta;E/T</sup>, which is large while T is high. That lets it cross the valleys and reach the tallest peak. With a slow enough cooling schedule it can find the global maximum; hill climbing cannot, because it can never leave a local maximum.</div></div></div></details>
   </section>
   <section class="card paperq">
     <div class="hd"><h3>Q5(a) Alpha-beta pruning on the game tree [4]</h3><span class="pill">Games</span></div>
     <div class="qtext"><span class="k"><span>Question as printed &middot; Fall 2025 (253) Q5(a)</span></span><p>Consider the following game tree. The children of each node must be visited from left to right.</p><div class="qp"><b>a)</b><span>Apply the MinMax algorithm with alpha-beta pruning to show which nodes will be pruned. Show utility[&alpha;, &beta;, v] values for each node. [left to right]</span><i>[4]</i></div></div>
-    <div data-widget="gametree" data-tree="p253" data-trees="p253" data-mode="ab"></div>
+    <!--VIS:q5_fall-->
+    <details class="exam"><summary>Answer to check yourself</summary><div class="in"><div data-widget="gametree" data-tree="p253" data-trees="p253" data-mode="ab"></div>
     <div class="scroll"><table><thead><tr><th>Node (MAX at the root)</th><th>[&alpha;, &beta;] on entry</th><th>What happens</th></tr></thead><tbody>
       <tr><td>Left MIN</td><td class="m">[&minus;&infin;, +&infin;]</td><td>First MAX child (4, 3) returns 4, so v = 4 and &beta; = 4. Second MAX child enters with [&minus;&infin;, 4]: its first leaf 6 gives v = 6 &ge; &beta; = 4, so the leaf <b>2 is pruned</b>. Left MIN = min(4, 6) = <b>4</b>.</td></tr>
       <tr><td>Root</td><td class="m">&ndash;</td><td>&alpha; = 4.</td></tr>
@@ -1239,12 +1246,13 @@
       <tr><td>Right MIN</td><td class="m">[4, +&infin;]</td><td>First MAX child (5, 4) returns 5, so &beta; = 5. Second MAX child enters with [4, 5]: its first leaf 7 gives v = 7 &ge; &beta; = 5, so the last leaf <b>5 is pruned</b>. Right MIN = min(5, 7) = <b>5</b>.</td></tr>
       <tr><td>Root</td><td class="m">&ndash;</td><td>max(4, 2, 5) = <b>5</b>. MAX moves to the right-hand MIN node.</td></tr>
     </tbody></table></div>
-    <div class="write"><span class="k">ANSWER</span><div>Pruned leaves: 2, then 9, 5, 3, 1, then 5 (six of the 14 leaves; 8 are looked at). Root value 5.</div></div>
+    <div class="write"><span class="k">ANSWER</span><div>Pruned leaves: 2, then 9, 5, 3, 1, then 5 (six of the 14 leaves; 8 are looked at). Root value 5.</div></div></div></details>
   </section>
   <section class="card paperq">
     <div class="hd"><h3>Q5(b) Is minimax always optimal? [2]</h3><span class="pill">Games</span></div>
     <div class="qtext"><span class="k"><span>Question as printed &middot; Fall 2025 (253) Q5(b)</span></span><div class="qp"><b>b)</b><span>Does MinMax algorithm always provide optimal solution? If not give an example of such case.</span><i>[2]</i></div></div>
-    <div class="write"><span class="k">WRITE THIS</span><div><b>No.</b> Minimax is optimal only against an <b>optimal opponent</b>, and only when it can search all the way to the end of the game. It guarantees the best <b>worst case</b>, not the best result against a weak player.</div><div>Example from this tree: minimax sends MAX to the right (value 5) because it assumes MIN plays perfectly. In the left branch MIN would choose 4. If MIN blundered and chose 6 instead, going left would have given MAX 6, which beats 5. A second case is a depth-limited search, where the evaluation function is only an estimate.</div></div>
+    
+    <details class="exam"><summary>Answer to check yourself</summary><div class="in"><div class="write"><span class="k">WRITE THIS</span><div><b>No.</b> Minimax is optimal only against an <b>optimal opponent</b>, and only when it can search all the way to the end of the game. It guarantees the best <b>worst case</b>, not the best result against a weak player.</div><div>Example from this tree: minimax sends MAX to the right (value 5) because it assumes MIN plays perfectly. In the left branch MIN would choose 4. If MIN blundered and chose 6 instead, going left would have given MAX 6, which beats 5. A second case is a depth-limited search, where the evaluation function is only an estimate.</div></div></div></details>
   </section>
 
   <h2 class="ptitle">Spring 2026 (261)</h2>
@@ -1252,56 +1260,63 @@
   <section class="card paperq">
     <div class="hd"><h3>Q1 Postal robot: environment and formulation [2+4]</h3><span class="pill g">Agents</span></div>
     <div class="qtext"><span class="k"><span>Question as printed &middot; Spring 2026 (261) Q1</span></span><p>A robot arm sits at a postal sorting station. Letters arrive one at a time on a tray. Each letter has a destination district (A, B, C, or D) printed on it, and the robot must pick up the letter and drop it into one of four bins. The robot's OCR scanner misreads the district label 15% of the time, randomly confusing one letter for another (e.g., reading &ldquo;B&rdquo; as &ldquo;D&rdquo;). The robot can move between 5 fixed positions: the tray and the four bin locations. Moving between any two adjacent positions costs 1 second. The robot earns +5 for a correct bin and -10 for a wrong bin.</p><div class="qp"><b>a.</b><span>Why is the environment of the above scenario Episodic and Stochastic? Give proper reasoning for both in context of the scenario.</span><i>[2]</i></div><div class="qp"><b>b.</b><span>Formulate the above scenario as a search problem.</span><i>[4]</i></div></div>
-    <div class="write"><span class="k">(a) EPISODIC AND STOCHASTIC</span><div><b>Episodic</b>: one letter at a time; where one letter goes does not affect the correct bin or reward for the next.</div><div><b>Stochastic</b>: the OCR misreads 15% of the time at random, so the next state is not fully determined by the state and the action.</div></div>
-    <div class="write"><span class="k">(b) SEARCH PROBLEM (MY FORMULATION)</span><div><b>States</b> (robot position, letter status): position is the tray or bin A&ndash;D; letter is on the tray, held (district read) or dropped. <b>Initial</b> at the tray, letter on the tray. <b>Actions</b> pick up (reads the label), move to an adjacent position, drop. <b>Goal</b> the letter is in the bin of the district read. <b>Path cost</b> 1 second per move; +5 / &minus;10 outcome as a negative cost.</div></div>
+    
+    <details class="exam"><summary>Answer to check yourself</summary><div class="in"><div class="write"><span class="k">(a) EPISODIC AND STOCHASTIC</span><div><b>Episodic</b>: one letter at a time; where one letter goes does not affect the correct bin or reward for the next.</div><div><b>Stochastic</b>: the OCR misreads 15% of the time at random, so the next state is not fully determined by the state and the action.</div></div>
+    <div class="write"><span class="k">(b) SEARCH PROBLEM (MY FORMULATION)</span><div><b>States</b> (robot position, letter status): position is the tray or bin A&ndash;D; letter is on the tray, held (district read) or dropped. <b>Initial</b> at the tray, letter on the tray. <b>Actions</b> pick up (reads the label), move to an adjacent position, drop. <b>Goal</b> the letter is in the bin of the district read. <b>Path cost</b> 1 second per move; +5 / &minus;10 outcome as a negative cost.</div></div></div></details>
   </section>
 
   <section class="card paperq" data-widget="paper" data-graph="q261u">
     <div class="hd"><h3>Q2 Graph search with DFS, BFS and UCS [5+1]</h3><span class="pill g">UNINFORMED</span></div>
     <div class="qtext"><span class="k"><span>Question as printed &middot; Spring 2026 (261) Q2</span></span><p>Consider the following state space graph. In the given figure above, S is the start state and T is the goal state. The cost for taking each edge (in both directions) is shown on the graph. We can apply Graph Search Strategy to find path from start state to the goal state using: i. Depth First Search ii. Breadth First Search iii. Uniform Cost Search</p><div class="qp"><b>a.</b><span>Which of the following paths will be returned for each of the algorithms mentioned above? Understand that that for some of the algorithms mentioned above, the path from the start state to the goal state can vary based on how we break ties among multiple options. In such cases, mention <i>all</i> possible paths returned. &nbsp; 1. S&rarr;P&rarr;R&rarr;T &nbsp; 2. S&rarr;Q&rarr;R&rarr;T &nbsp; 3. S&rarr;Q&rarr;P&rarr;R&rarr;U&rarr;T</span><i>[5]</i></div><div class="qp"><b>b.</b><span>Which algorithm(s) will find the least cost path?</span><i>[1]</i></div></div>
-    <div class="pbody"><div class="figure"></div><div class="ans">
+    <div class="figure"></div>
+    <details class="exam"><summary>Answer to check yourself</summary><div class="in"><div class="ans">
     
     <p>Path 1: S-P-R-T = 4 + 3 + 9 = 16. Path 2: S-Q-R-T = 1 + 5 + 9 = 15. Path 3: S-Q-P-R-U-T = 1 + 1 + 3 + 3 + 5 = 13.</p>
     <p><b>BFS</b> (alphabetical ties give path 1; Q before P would give path 2)</p><div data-run="BFS,graph"></div>
     <p><b>UCS</b> (always path 3, the only one costing 13)</p><div data-run="UCS,graph"></div>
     <p><b>DFS</b> (any of the three is possible depending on tie-breaking; strict alphabetical gives S-P-Q-R-T)</p><div data-run="DFS,graph"></div>
-    <div class="write"><span class="k">(b) WRITE THIS</span><div>Only <b>UCS</b> is guaranteed the least-cost path (13). BFS finds the fewest edges, and DFS ignores cost.</div></div></div></div>
+    <div class="write"><span class="k">(b) WRITE THIS</span><div>Only <b>UCS</b> is guaranteed the least-cost path (13). BFS finds the fewest edges, and DFS ignores cost.</div></div></div></div></details>
   </section>
   <section class="card paperq" data-widget="paper" data-graph="q261i">
     <div class="hd"><h3>Q3 A* tree search and Greedy, ties alphabetical [2&times;2+2]</h3><span class="pill">Informed</span></div>
     <div class="qtext"><span class="k"><span>Question as printed &middot; Spring 2026 (261) Q3</span></span><p>Consider the following directed Search Space, where S is the Initial State and G is the Goal State:</p><div class="qp"><b>a.</b><span>Simulate the following algorithms and show the solution path and cost (In case of ties, consider alphabetical order): i. A* Tree Search &nbsp; ii. Greedy Best First Search</span><i>[2&times;2=4]</i></div><div class="qp"><b>b.</b><span>If we apply A* graph search, do you think you will get the optimal solution for the given graph? What's the reason?</span><i>[2]</i></div></div>
-    <div class="pbody"><div class="left"><div class="figure"></div><div class="fulltree"></div></div><div class="ans">
+    <div class="figure"></div>
+    <details class="exam"><summary>Answer to check yourself</summary><div class="in"><div class="fulltree"></div><div class="ans">
     
     <p><b>(a)(i) A* tree search</b></p><div data-run="ASTAR,tree"></div>
     <p><b>(a)(ii) Greedy best-first search</b></p><div data-run="GREEDY,tree"></div>
     <div class="write"><span class="k">(b) WRITE THIS</span><div><b>Yes.</b> The heuristic is consistent: on every edge h(u) &minus; h(v) &le; cost(u, v). For example S &rarr; C: 8 &minus; 2 = 6 &le; 6, and C &rarr; B: 2 &minus; 1 = 1 &le; 1. With a consistent heuristic A* graph search is optimal, so it returns S-C-D-G with cost 9.</div></div>
-    <div><button class="btn" type="button" data-lab="q261i,ASTAR,graph">Check graph search in the lab</button></div></div></div>
+    <div><button class="btn" type="button" data-lab="q261i,ASTAR,graph">Check graph search in the lab</button></div></div></div></details>
   </section>
 
   <section class="card paperq">
     <div class="hd"><h3>Q4(a) First neighbour accepted by simulated annealing [2]</h3><span class="pill">Local search</span></div>
     <div class="qtext"><span class="k"><span>Question as printed &middot; Spring 2026 (261) Q4 (intro and part a)</span></span><p>The following figure (4.1) depicts a local search problem (maximization) and Garfield the lazy cat is using simulated annealing to find the best cat food. Each node has a utility value/Energy of cat food associated with it. Temperature is T = 2 Unit. And Random Number is generated (RNG) using the formula: RNG = |sin(25 + 5t)| [sine is in degrees and t = timestep]. A is the current node at timestep t = 0. For each node checking, the timestep increases by 1. And Nodes are evaluated in alphabetical order; therefore, at timestep t = 1 node B is checked.</p><div class="qp"><b>a.</b><span>Determine the first neighbor node of A that will be accepted/selected (Figure 4.1)</span><i>[2]</i></div><p><span class="qfig">Figure 4.1: A (E = 15) with neighbours B (E = 12), C (E = 14), D (E = 18).</span></p></div>
-    <div class="write"><span class="k">SET UP</span><div>Maximisation, T = 2. A has E = 15. The neighbours are B (12), C (14) and D (18), checked in alphabetical order: B at t = 1, C at t = 2, D at t = 3. RNG = |sin(25 + 5t)| in degrees. A better neighbour is always taken; a worse one is taken only if <b>RNG &lt; p</b>, where p = e<sup>&Delta;E/T</sup>.</div></div>
+    <!--VIS:q41_spring-->
+    <details class="exam"><summary>Answer to check yourself</summary><div class="in"><div class="write"><span class="k">SET UP</span><div>Maximisation, T = 2. A has E = 15. The neighbours are B (12), C (14) and D (18), checked in alphabetical order: B at t = 1, C at t = 2, D at t = 3. RNG = |sin(25 + 5t)| in degrees. A better neighbour is always taken; a worse one is taken only if <b>RNG &lt; p</b>, where p = e<sup>&Delta;E/T</sup>.</div></div>
     <div class="scroll"><table><thead><tr><th>t</th><th>Node</th><th>E</th><th>&Delta;E</th><th>p = e<sup>&Delta;E/2</sup></th><th>RNG = |sin(25 + 5t)|</th><th>Decision</th></tr></thead><tbody>
       <tr><td class="m">1</td><td class="m">B</td><td class="m">12</td><td class="m">&minus;3</td><td class="m">e<sup>&minus;1.5</sup> = 0.223</td><td class="m">|sin 30&deg;| = 0.500</td><td>RNG &gt; p: reject</td></tr>
       <tr><td class="m"><b>2</b></td><td class="m"><b>C</b></td><td class="m">14</td><td class="m">&minus;1</td><td class="m">e<sup>&minus;0.5</sup> = 0.607</td><td class="m">|sin 35&deg;| = 0.574</td><td><b>RNG &lt; p: accept</b></td></tr>
     </tbody></table></div>
-    <div class="write"><span class="k">ANSWER</span><div>The first neighbour accepted is <b>C</b>, at timestep t = 2. (D is better than A and would be taken at t = 3, but the search stops at C.)</div></div>
+    <div class="write"><span class="k">ANSWER</span><div>The first neighbour accepted is <b>C</b>, at timestep t = 2. (D is better than A and would be taken at t = 3, but the search stops at C.)</div></div></div></details>
   </section>
   <section class="card paperq">
     <div class="hd"><h3>Q4(b) Minimum temperature at which B is selected [2]</h3><span class="pill">Local search</span></div>
     <div class="qtext"><span class="k"><span>Question as printed &middot; Spring 2026 (261) Q4(b)</span></span><div class="qp"><b>b.</b><span>Find the minimum Temperature at which node B will be selected. (Figure 4.1)</span><i>[2]</i></div></div>
-    <div class="write"><span class="k">WRITE THIS</span><div>B is checked at t = 1, so RNG = |sin 30&deg;| = 0.5, and &Delta;E = 12 &minus; 15 = &minus;3. B is accepted when RNG &lt; p:</div><div>0.5 &lt; e<sup>&minus;3/T</sup> &nbsp;&rArr;&nbsp; ln 0.5 &lt; &minus;3/T &nbsp;&rArr;&nbsp; &minus;0.693 &lt; &minus;3/T &nbsp;&rArr;&nbsp; <b>T &gt; 3 / 0.693 = 4.33</b>.</div><div>So the temperature must be just above <b>4.33</b>. If temperatures are whole numbers, the minimum is <b>T = 5</b>. Check: T = 5 gives p = e<sup>&minus;0.6</sup> = 0.549, which is above 0.5, so B is accepted. T = 4 gives p = e<sup>&minus;0.75</sup> = 0.472, which is below 0.5, so it is rejected.</div></div>
+    
+    <details class="exam"><summary>Answer to check yourself</summary><div class="in"><div class="write"><span class="k">WRITE THIS</span><div>B is checked at t = 1, so RNG = |sin 30&deg;| = 0.5, and &Delta;E = 12 &minus; 15 = &minus;3. B is accepted when RNG &lt; p:</div><div>0.5 &lt; e<sup>&minus;3/T</sup> &nbsp;&rArr;&nbsp; ln 0.5 &lt; &minus;3/T &nbsp;&rArr;&nbsp; &minus;0.693 &lt; &minus;3/T &nbsp;&rArr;&nbsp; <b>T &gt; 3 / 0.693 = 4.33</b>.</div><div>So the temperature must be just above <b>4.33</b>. If temperatures are whole numbers, the minimum is <b>T = 5</b>. Check: T = 5 gives p = e<sup>&minus;0.6</sup> = 0.549, which is above 0.5, so B is accepted. T = 4 gives p = e<sup>&minus;0.75</sup> = 0.472, which is below 0.5, so it is rejected.</div></div></div></details>
   </section>
   <section class="card paperq">
     <div class="hd"><h3>Q4(c) Where basic hill climbing goes wrong on Figure 4.2 [2]</h3><span class="pill">Local search</span></div>
     <div class="qtext"><span class="k"><span>Question as printed &middot; Spring 2026 (261) Q4(c)</span></span><div class="qp"><b>c.</b><span>In Figure 4.2, a basic Hill Climbing algorithm is applied to a minimization problem. Using node annotations, provide any two scenarios where the algorithm may encounter issues.</span><i>[2]</i></div><p><span class="qfig">Figure 4.2: a utility curve over the state space with points A to E marked on the axis.</span></p></div>
-    <div class="write"><span class="k">WRITE THIS (ANY TWO)</span><div><b>1. Local minimum at A.</b> A sits at the bottom of a valley with higher ground on both sides, so no neighbour is better. Hill climbing stops there, even though D is lower and is the global minimum.</div><div><b>2. Plateau at E.</b> The curve is flat at E, so every neighbour has the same value. There is no strictly better neighbour, so the algorithm has no direction to move and stops (or wanders) without improving.</div><div>A third issue is the start position: begun near the peaks around B and C, hill climbing slides down to whichever valley is nearest, which may be A and not D. (Read from the figure; the markers A to E are the labels on the horizontal axis.)</div></div>
+    <!--VIS:q42_spring-->
+    <details class="exam"><summary>Answer to check yourself</summary><div class="in"><div class="write"><span class="k">WRITE THIS (ANY TWO)</span><div><b>1. Local minimum at A.</b> A sits at the bottom of a valley with higher ground on both sides, so no neighbour is better. Hill climbing stops there, even though D is lower and is the global minimum.</div><div><b>2. Plateau at E.</b> The curve is flat at E, so every neighbour has the same value. There is no strictly better neighbour, so the algorithm has no direction to move and stops (or wanders) without improving.</div><div>A third issue is the start position: begun near the peaks around B and C, hill climbing slides down to whichever valley is nearest, which may be A and not D. (Read from the figure; the markers A to E are the labels on the horizontal axis.)</div></div></div></details>
   </section>
   <section class="card paperq">
     <div class="hd"><h3>Q5(a) Alpha-beta pruning on the game tree [5]</h3><span class="pill">Games</span></div>
     <div class="qtext"><span class="k"><span>Question as printed &middot; Spring 2026 (261) Q5(a)</span></span><div class="qp"><b>a.</b><span>For the given game tree, show which nodes will be pruned if you use minimax search algorithm with alpha-beta pruning. Clearly show the values of each node.</span><i>[5]</i></div></div>
-    <div data-widget="gametree" data-tree="p261" data-trees="p261" data-mode="ab"></div>
+    <!--VIS:q5_spring-->
+    <details class="exam"><summary>Answer to check yourself</summary><div class="in"><div data-widget="gametree" data-tree="p261" data-trees="p261" data-mode="ab"></div>
     <div class="scroll"><table><thead><tr><th>Node (MAX at the root)</th><th>[&alpha;, &beta;] on entry</th><th>What happens</th></tr></thead><tbody>
       <tr><td>Left MIN</td><td class="m">[&minus;&infin;, +&infin;]</td><td>First MAX child (5, 9) returns 9, so v = 9 and &beta; = 9.</td></tr>
       <tr><td>Left MIN, second MAX child</td><td class="m">[&minus;&infin;, 9]</td><td>Leaf 6 gives v = 6. Its MIN child (14, 10) enters with [6, 9] and returns 10. Then v = 10 &ge; &beta; = 9, so the last leaf <b>2 is pruned</b>. This MAX returns 10; Left MIN stays min(9, 10) = 9.</td></tr>
@@ -1310,65 +1325,74 @@
       <tr><td>Right MIN</td><td class="m">[9, +&infin;]</td><td>First MAX child (2, 6) returns 6, so v = 6 &le; &alpha; = 9. MAX already has 9, so the second MAX child (15, 9, 7) is <b>pruned</b>. Right MIN = <b>6</b>.</td></tr>
       <tr><td>Root</td><td class="m">&ndash;</td><td>max(9, 6) = <b>9</b>. MAX moves to the left-hand MIN node.</td></tr>
     </tbody></table></div>
-    <div class="write"><span class="k">ANSWER</span><div>Pruned: the leaf 2, the MIN node (7, 16), and the whole MAX node (15, 9, 7). Root value 9.</div></div>
+    <div class="write"><span class="k">ANSWER</span><div>Pruned: the leaf 2, the MIN node (7, 16), and the whole MAX node (15, 9, 7). Root value 9.</div></div></div></details>
   </section>
   <section class="card paperq">
     <div class="hd"><h3>Q5(b) Can alpha-beta prune nothing at all? [1]</h3><span class="pill">Games</span></div>
     <div class="qtext"><span class="k"><span>Question as printed &middot; Spring 2026 (261) Q5(b)</span></span><div class="qp"><b>b.</b><span>Is it possible to have <b>no pruning at all</b> in Alpha-Beta? When does this happen?</span><i>[1]</i></div></div>
-    <div class="write"><span class="k">WRITE THIS</span><div><b>Yes.</b> It happens when the children are ordered <b>worst-first</b>: at every MAX node the best child comes last, and at every MIN node the best child (the smallest) also comes last. Then &alpha; and &beta; never cross, so every leaf has to be examined and alpha-beta does as much work as plain minimax.</div></div>
+    
+    <details class="exam"><summary>Answer to check yourself</summary><div class="in"><div class="write"><span class="k">WRITE THIS</span><div><b>Yes.</b> It happens when the children are ordered <b>worst-first</b>: at every MAX node the best child comes last, and at every MIN node the best child (the smallest) also comes last. Then &alpha; and &beta; never cross, so every leaf has to be examined and alpha-beta does as much work as plain minimax.</div></div></div></details>
   </section>
 
   <h2 class="ptitle">Summer 2026 (262)</h2>
   <section class="card paperq">
     <div class="hd"><h3>Q1 8-puzzle formulation, shopping agent PEAS [2+3]</h3><span class="pill g">Agents</span></div>
     <div class="qtext"><span class="k"><span>Question as printed &middot; Summer 2026 (262) Q1</span></span><div class="qp"><b>(a)</b><span>Here are the initial and goal states for the 8-puzzle problem. Formulate solving this puzzle as a search problem mentioning all the basic components.</span><i>[2]</i></div><div class="qp"><b>(b)</b><span>Consider an intelligent agent designed to operate as an <b>Internet Shopping Agent</b>. The agent helps users search for products, compare prices and features, select suitable products based on user preferences, and place orders online. What are the PEAS analyses of this agent?</span><i>[3]</i></div></div>
-    <div class="write"><span class="k">(a) 8-PUZZLE</span><div><b>States</b> an arrangement of the 8 tiles and the blank. <b>Initial</b> 1 2 3 / 8 _ 4 / 7 6 5. <b>Actions</b> move the blank up, down, left, right if it stays on the board. <b>Transition</b> the blank swaps with that tile (4 successors from the start). <b>Goal test</b> board = 2 8 1 / _ 4 3 / 7 6 5. <b>Path cost</b> 1 per move.</div></div>
-    <div class="write"><span class="k">(b) INTERNET SHOPPING AGENT</span><div><b>P</b> low price, matches the user&rsquo;s preferences, short delivery, correct order. <b>E</b> shopping websites, vendors, shipping and payment systems, the user. <b>A</b> display results, follow links, fill forms, place the order. <b>S</b> web page contents (prices, reviews), the user&rsquo;s preferences (keyboard entry).</div></div>
+    <!--VIS:puzzle8-->
+    <details class="exam"><summary>Answer to check yourself</summary><div class="in"><div class="write"><span class="k">(a) 8-PUZZLE</span><div><b>States</b> an arrangement of the 8 tiles and the blank. <b>Initial</b> 1 2 3 / 8 _ 4 / 7 6 5. <b>Actions</b> move the blank up, down, left, right if it stays on the board. <b>Transition</b> the blank swaps with that tile (4 successors from the start). <b>Goal test</b> board = 2 8 1 / _ 4 3 / 7 6 5. <b>Path cost</b> 1 per move.</div></div>
+    <div class="write"><span class="k">(b) INTERNET SHOPPING AGENT</span><div><b>P</b> low price, matches the user&rsquo;s preferences, short delivery, correct order. <b>E</b> shopping websites, vendors, shipping and payment systems, the user. <b>A</b> display results, follow links, fill forms, place the order. <b>S</b> web page contents (prices, reviews), the user&rsquo;s preferences (keyboard entry).</div></div></div></details>
   </section>
 
   <section class="card paperq" data-widget="paper" data-graph="q262u">
     <div class="hd"><h3>Q2(a) IDS and UCS step by step [4]</h3><span class="pill g">UNINFORMED</span></div>
     <div class="qtext"><span class="k"><span>Question as printed &middot; Summer 2026 (262) Q2(a)</span></span><div class="qp"><b>(a)</b><span>Consider the weighted directed graph shown below. You are designing a search module for a navigation system where S is the starting point and G is the destination. The path costs are given at the edges. The system can use <b>IDS (Iterative Deepening Depth First Search)</b> or <b>UCS (Uniform Cost Search)</b>. For <b>both of the algorithms</b> determine:</span><i>[4]</i></div><div class="qp s2"><b>i.</b><span>Step by step expansion until G is reached.</span><i></i></div><div class="qp s2"><b>ii.</b><span>The solution path and cost of the solution.</span><i></i></div></div>
-    <div class="pbody"><div class="left"><div class="figure"></div><div class="fulltree"></div></div><div class="ans">
+    <div class="figure"></div>
+    <details class="exam"><summary>Answer to check yourself</summary><div class="in"><div class="fulltree"></div><div class="ans">
     
     <p><b>IDS</b></p><div data-run="IDS,tree"></div>
-    <p><b>UCS</b></p><div data-run="UCS,tree"></div></div></div>
+    <p><b>UCS</b></p><div data-run="UCS,tree"></div></div></div></details>
   </section>
   <section class="card paperq">
     <div class="hd"><h3>Q2(b) Fewest steps or least cost: same algorithm? [2]</h3><span class="pill g">Uninformed</span></div>
     <div class="qtext"><span class="k"><span>Question as printed &middot; Summer 2026 (262) Q2(b)</span></span><div class="qp"><b>(b)</b><span>If you were asked to design the navigation system under two different objectives: (i) minimizing the number of steps (edges) traversed and (ii) minimizing total travel cost, would your choice of search algorithm remain the same? Justify your answer by referring to the solution paths produced in the given graph.</span><i>[2]</i></div></div>
-    <div class="write"><span class="k">WRITE THIS</span><div><b>No.</b> For the fewest steps, IDS (or BFS) returns S-A-D-G: 3 edges, cost 12. For the least cost, UCS returns S-A-C-F-G: 4 edges, cost 7. The two goals give different paths, so the choice of algorithm changes.</div></div>
+    
+    <details class="exam"><summary>Answer to check yourself</summary><div class="in"><div class="write"><span class="k">WRITE THIS</span><div><b>No.</b> For the fewest steps, IDS (or BFS) returns S-A-D-G: 3 edges, cost 12. For the least cost, UCS returns S-A-C-F-G: 4 edges, cost 7. The two goals give different paths, so the choice of algorithm changes.</div></div></div></details>
   </section>
 
   <section class="card paperq" data-widget="paper" data-graph="q262i">
     <div class="hd"><h3>Q3(a) RBFS trace [3]</h3><span class="pill">Informed</span></div>
     <div class="qtext"><span class="k"><span>Question as printed &middot; Summer 2026 (262) Q3(a)</span></span><div class="qp"><b>(a)</b><span>The state-space graph below has P as the start state and G as the goal state. Each directed edge is labeled with its path cost, and h(n) is written below each node. Trace <b>RBFS (Recursive Best First Search)</b> on this graph. At each recursive call, show the f-value of every successor using f(s) = max(g(s)+h(s), f(parent)), identify Best and Alt, and state the f_limit passed to the next call. Give the final solution path and its path cost.</span><i>[3]</i></div></div>
-    <div class="pbody"><div class="figure"></div><div class="ans">
+    <div class="figure"></div>
+    <details class="exam"><summary>Answer to check yourself</summary><div class="in"><div class="ans">
     
-    <div data-run="RBFS"></div></div></div>
+    <div data-run="RBFS"></div></div></div></details>
   </section>
   <section class="card paperq" data-widget="paper" data-graph="q262t">
     <div class="hd"><h3>Q3(b) IDA* on a tree labelled with f [3]</h3><span class="pill">Informed</span></div>
     <div class="qtext"><span class="k"><span>Question as printed &middot; Summer 2026 (262) Q3(b) and (c)</span></span><div class="qp"><b>(b)</b><span>The search tree below is already labeled with f(n) = g(n) + h(n) for every node. Children are always expanded left to right. Trace <b>IDA* (Iterative Deepening A*)</b> on this tree. Show the threshold used in each iteration, which nodes get cut off, and how the next threshold is derived. State the iteration at which the goal is found, the solution path, and its path cost.</span><i>[3]</i></div><div class="qp"><b>(c)</b><span>Both RBFS and IDA* test whether a newly generated node is the goal <i>before</i> checking it against the current f_limit / threshold. With reference to this rule, explain what could go wrong if the goal test were applied only <i>after</i> the bound check instead.</span><i>[2]</i></div></div>
-    <div class="pbody"><div class="left"><div class="figure"></div><div class="fulltree"></div></div><div class="ans">
+    <div class="figure"></div>
+    <details class="exam"><summary>Answer to check yourself</summary><div class="in"><div class="fulltree"></div><div class="ans">
     
     <div data-run="IDASTAR"></div>
-    <div class="write"><span class="k">(c) WRITE THIS [2]</span><div>The bound (threshold or f_limit) is only meant to decide whether a node is <b>expanded</b>. If the goal test came after the bound check, a goal whose f is above the current bound would be cut off instead of recognised.</div><div>The search would then waste work: IDA* would need extra iterations until the threshold reached f(goal), and RBFS would fail and back up from a branch that already contained the goal. In the deck&rsquo;s IDA* example the goal (f = 15) is found at threshold 8; with the test after the bound it would not be found until the threshold reached 15.</div></div></div></div>
+    <div class="write"><span class="k">(c) WRITE THIS [2]</span><div>The bound (threshold or f_limit) is only meant to decide whether a node is <b>expanded</b>. If the goal test came after the bound check, a goal whose f is above the current bound would be cut off instead of recognised.</div><div>The search would then waste work: IDA* would need extra iterations until the threshold reached f(goal), and RBFS would fail and back up from a branch that already contained the goal. In the deck&rsquo;s IDA* example the goal (f = 15) is found at threshold 8; with the test after the bound it would not be found until the threshold reached 15.</div></div></div></div></details>
   </section>
   <section class="card paperq">
     <div class="hd"><h3>Q4(i) Largest allowed drop in energy [3]</h3><span class="pill">Local search</span></div>
     <div class="qtext"><span class="k"><span>Question as printed &middot; Summer 2026 (262) Q4(i)</span></span><p>Consider a Simulated Annealing algorithm for a maximization problem with an initial temperature of (T=10) and initial state having energy (E=107). The temperature is varied over integer values.</p><div class="qp"><b>i.</b><span>For a downhill move where the minimum acceptance probability is 0.90, estimate the <b>maximum allowed change in energy</b> using the Simulated Annealing algorithm.</span><i>[3]</i></div></div>
-    <div class="write"><span class="k">WRITE THIS</span><div>A downhill move is accepted with probability p = e<sup>&Delta;E/T</sup>. We need p &ge; 0.90 at T = 10:</div><div>e<sup>&Delta;E/10</sup> &ge; 0.90 &nbsp;&rArr;&nbsp; &Delta;E/10 &ge; ln 0.90 = &minus;0.1054 &nbsp;&rArr;&nbsp; <b>&Delta;E &ge; &minus;1.05</b>.</div><div>Energy takes whole values, so the largest allowed drop is <b>1 unit</b>. Check: &Delta;E = &minus;1 gives p = e<sup>&minus;0.1</sup> = 0.905, which is at least 0.90. &Delta;E = &minus;2 gives p = e<sup>&minus;0.2</sup> = 0.819, which is below 0.90. From E = 107 the new energy must therefore be at least 106.</div></div>
+    
+    <details class="exam"><summary>Answer to check yourself</summary><div class="in"><div class="write"><span class="k">WRITE THIS</span><div>A downhill move is accepted with probability p = e<sup>&Delta;E/T</sup>. We need p &ge; 0.90 at T = 10:</div><div>e<sup>&Delta;E/10</sup> &ge; 0.90 &nbsp;&rArr;&nbsp; &Delta;E/10 &ge; ln 0.90 = &minus;0.1054 &nbsp;&rArr;&nbsp; <b>&Delta;E &ge; &minus;1.05</b>.</div><div>Energy takes whole values, so the largest allowed drop is <b>1 unit</b>. Check: &Delta;E = &minus;1 gives p = e<sup>&minus;0.1</sup> = 0.905, which is at least 0.90. &Delta;E = &minus;2 gives p = e<sup>&minus;0.2</sup> = 0.819, which is below 0.90. From E = 107 the new energy must therefore be at least 106.</div></div></div></details>
   </section>
   <section class="card paperq">
     <div class="hd"><h3>Q4(ii) What happens to downhill acceptance as T falls [2]</h3><span class="pill">Local search</span></div>
     <div class="qtext"><span class="k"><span>Question as printed &middot; Summer 2026 (262) Q4(ii)</span></span><div class="qp"><b>ii.</b><span>If the temperature is gradually decreased during the annealing process, explain what happens to the probability of accepting a downhill move. Support your answer using the acceptance formula.</span><i>[2]</i></div></div>
-    <div class="write"><span class="k">WRITE THIS</span><div>For a downhill move &Delta;E is negative, so &Delta;E/T becomes <b>more negative</b> as T falls, and p = e<sup>&Delta;E/T</sup> gets <b>smaller</b>. The probability of accepting a downhill move decreases as the temperature drops.</div><div>Example with &Delta;E = &minus;2: at T = 10, p = e<sup>&minus;0.2</sup> = 0.82; at T = 5, p = 0.67; at T = 1, p = 0.14. As T approaches 0, p approaches 0 and the algorithm behaves like plain hill climbing, taking only uphill moves.</div></div>
+    
+    <details class="exam"><summary>Answer to check yourself</summary><div class="in"><div class="write"><span class="k">WRITE THIS</span><div>For a downhill move &Delta;E is negative, so &Delta;E/T becomes <b>more negative</b> as T falls, and p = e<sup>&Delta;E/T</sup> gets <b>smaller</b>. The probability of accepting a downhill move decreases as the temperature drops.</div><div>Example with &Delta;E = &minus;2: at T = 10, p = e<sup>&minus;0.2</sup> = 0.82; at T = 5, p = 0.67; at T = 1, p = 0.14. As T approaches 0, p approaches 0 and the algorithm behaves like plain hill climbing, taking only uphill moves.</div></div></div></details>
   </section>
   <section class="card paperq">
     <div class="hd"><h3>Q5(a) Alpha-beta pruning on the game tree [4]</h3><span class="pill">Games</span></div>
     <div class="qtext"><span class="k"><span>Question as printed &middot; Summer 2026 (262) Q5(a)</span></span><p>Consider the following game tree, where each level is labeled as either MIN or MAX on the left, and the utility values are provided at the leaf nodes.</p><div class="qp"><b>(a)</b><span>For the given game tree, show which nodes will be pruned if you use minimax search algorithm with alpha-beta pruning (exploring left to right). Clearly show the values of each node.</span><i>[4]</i></div></div>
-    <div data-widget="gametree" data-tree="p262" data-trees="p262" data-mode="ab"></div>
+    <!--VIS:q5_summer-->
+    <details class="exam"><summary>Answer to check yourself</summary><div class="in"><div data-widget="gametree" data-tree="p262" data-trees="p262" data-mode="ab"></div>
     <div class="scroll"><table><thead><tr><th>Node</th><th>[&alpha;, &beta;] on entry</th><th>What happens</th></tr></thead><tbody>
       <tr><td>A (MIN, the root)</td><td class="m">[&minus;&infin;, +&infin;]</td><td>Note that the root is a MIN node in this paper.</td></tr>
       <tr><td>B (MAX), child D (MIN)</td><td class="m">[&minus;&infin;, +&infin;]</td><td>D sees 5, 7, 1 and returns min = <b>1</b>. B: v = 1, &alpha; = 1.</td></tr>
@@ -1378,12 +1402,13 @@
       <tr><td>C, children G and H</td><td class="m">[&minus;&infin;, 2]</td><td>MIN above already has 2 from B, and C is worth at least 5, so it will never be chosen. G (leaves 12, 6) and H (leaf 20) are <b>pruned</b>. C = <b>5</b>.</td></tr>
       <tr><td>A</td><td class="m">&ndash;</td><td>min(2, 5) = <b>2</b>. MIN chooses B.</td></tr>
     </tbody></table></div>
-    <div class="write"><span class="k">ANSWER</span><div>Pruned: nodes G and H, with the leaves 12, 6 and 20. Root value 2.</div></div>
+    <div class="write"><span class="k">ANSWER</span><div>Pruned: nodes G and H, with the leaves 12, 6 and 20. Root value 2.</div></div></div></details>
   </section>
   <section class="card paperq">
     <div class="hd"><h3>Q5(b) Does pruning change the minimax decision? [2]</h3><span class="pill">Games</span></div>
     <div class="qtext"><span class="k"><span>Question as printed &middot; Summer 2026 (262) Q5(b)</span></span><div class="qp"><b>(b)</b><span>Alpha-Beta pruning can eliminate some branches of a game tree during Minimax search. Does this pruning change the optimal decision obtained by the Minimax algorithm without any pruning? Explain briefly why or why not.</span><i>[2]</i></div></div>
-    <div class="write"><span class="k">WRITE THIS</span><div><b>No.</b> Alpha-beta pruning never changes the value or the move that minimax finds. It only skips branches that are provably unable to influence the decision: a pruned branch is already worse for the player choosing than an option found earlier. It saves time, not correctness. Here, plain minimax also gives 2 and picks B.</div></div>
+    
+    <details class="exam"><summary>Answer to check yourself</summary><div class="in"><div class="write"><span class="k">WRITE THIS</span><div><b>No.</b> Alpha-beta pruning never changes the value or the move that minimax finds. It only skips branches that are provably unable to influence the decision: a pruned branch is already worse for the player choosing than an option found earlier. It saves time, not correctness. Here, plain minimax also gives 2 and picks B.</div></div></div></details>
   </section>
 
   <h2 class="ptitle">Class Test 2</h2>
@@ -1395,18 +1420,20 @@
       <div class="qp s2"><b>i.</b><span>RBFS (one step is shown): columns Best Node, Alt Node, Check Condition (Best.f &gt; f_limit), f_limit (show updates), Node Expansion Order; first row S(9), None, 9 &gt; &infin; &rarr; false, +&infin;, S(9) &rarr; A(9), B(10), C(12). Give the Final Path and Cost.</span><i>[10]</i></div>
       <div class="qp s2"><b>ii.</b><span>IDA*: columns Iteration, Node Expanded, Added Nodes, Current Limit, Pruned Nodes, Next Limit; first row 1, S(9), 9. Give the Final Path and Cost.</span><i>[7]</i></div>
     </div>
-    <div class="pbody"><div class="left"><div class="figure"></div><div class="fulltree"></div></div><div class="ans">
+    <div class="figure"></div>
+    <details class="exam"><summary>Answer to check yourself</summary><div class="in"><div class="fulltree"></div><div class="ans">
       <p><b>RBFS</b></p><div data-run="RBFS"></div>
       <p><b>IDA*</b></p><div data-run="IDASTAR"></div>
       <p class="note"><b class="k">ABOUT THE OFFICIAL SHEET</b>The teacher&rsquo;s IDA* table lists each node expansion as its own numbered row, with the limit beside it. A real IDA* iteration is one full depth-first pass with one threshold, so there are two here (threshold 9, then 10). Write the threshold at the top of each pass and the sheet and the algorithm agree. Both give S-B-E-G, cost 10.</p>
-    </div></div>
+    </div></div></details>
   </section>
   <section class="card paperq">
     <div class="hd"><h3>CT2 Q1(b) Is the heuristic admissible? [3]</h3><span class="pill">Informed</span></div>
     <div class="qtext"><span class="k"><span>Question as printed &middot; Class Test 02, Q1(b)</span></span><div class="qp"><b>b.</b><span>Check if the heuristic is admissible or not (for all the nodes).</span><i>[3]</i></div></div>
-    <div class="scroll"><table><thead><tr><th>Node</th><th>h(n)</th><th>h*(n), cheapest route to G</th><th>h(n) &le; h*(n)?</th></tr></thead><tbody>
+    
+    <details class="exam"><summary>Answer to check yourself</summary><div class="in"><div class="scroll"><table><thead><tr><th>Node</th><th>h(n)</th><th>h*(n), cheapest route to G</th><th>h(n) &le; h*(n)?</th></tr></thead><tbody>
       <tr><td class="m">S</td><td class="m">9</td><td class="m">10 (S-B-E-G)</td><td>9 &le; 10, true</td></tr><tr><td class="m">A</td><td class="m">5</td><td class="m">9 (A-D-G)</td><td>5 &le; 9, true</td></tr><tr><td class="m">B</td><td class="m">5</td><td class="m">5 (B-E-G)</td><td>5 &le; 5, true</td></tr><tr><td class="m">C</td><td class="m">6</td><td class="m">7 (C-E-G)</td><td>6 &le; 7, true</td></tr><tr><td class="m">D</td><td class="m">6</td><td class="m">6 (D-G)</td><td>6 &le; 6, true</td></tr><tr><td class="m">E</td><td class="m">3</td><td class="m">3 (E-G)</td><td>3 &le; 3, true</td></tr><tr><td class="m">G</td><td class="m">0</td><td class="m">0</td><td>0 &le; 0, true</td></tr></tbody></table></div>
-    <div class="write"><span class="k">WRITE THIS</span><div>The condition h(n) &le; h*(n) holds for every node, so the heuristic is <b>admissible</b>. If it failed for even one node it would be inadmissible.</div></div>
+    <div class="write"><span class="k">WRITE THIS</span><div>The condition h(n) &le; h*(n) holds for every node, so the heuristic is <b>admissible</b>. If it failed for even one node it would be inadmissible.</div></div></div></details>
   </section>
 
   <h2 class="ptitle">Class Test 1</h2>
@@ -1416,9 +1443,10 @@
       <p>A small farming robot rolls through rows of corn to find and spray weeds, working in the same field as autonomous irrigation tractors and farm workers. Thick corn leaves often hide weeds from its cameras, and the robot cannot see the weather forecast ahead. Sudden wind gusts can blow the spray off target, and rain can turn dirt tracks into slippery mud, blocking its path. Because it runs on a small solar-charged battery and carries a limited tank of weed-killer, wasting spray or getting stuck in mud leaves less energy and liquid for the rest of the field.</p>
       <div class="qp"><b>a.</b><span>Based on the above scenario, identify the PEAS properties of the farming robot agent.</span><i>[4]</i></div>
       <div class="qp"><b>b.</b><span>Determine which types of environments the farming robot operates in based on the following requirements: i. Range of observation ii. Interaction with others iii. Determinism iv. Dynamism v. Effects of previous actions. (Provide the specific classification and a one-line description explaining why it belongs to each category)</span><i>[4]</i></div></div>
-    <div class="write"><span class="k">(a) OFFICIAL SOLUTION: PEAS</span><div><b>P</b> Percentage of weeds killed, zero crop damage, minimal weed-killer wasted, smart battery and solar usage, not getting stuck.</div><div><b>E</b> Corn field, hidden weeds, muddy or blocked dirt paths, autonomous tractors, farm workers, wind, rain, sunlight.</div><div><b>A</b> Wheels, steering motor, precision spray nozzle, liquid pump.</div><div><b>S</b> Cameras, GPS, wheel-slip sensors, solar and battery monitor, tank-level sensor.</div></div>
+    
+    <details class="exam"><summary>Answer to check yourself</summary><div class="in"><div class="write"><span class="k">(a) OFFICIAL SOLUTION: PEAS</span><div><b>P</b> Percentage of weeds killed, zero crop damage, minimal weed-killer wasted, smart battery and solar usage, not getting stuck.</div><div><b>E</b> Corn field, hidden weeds, muddy or blocked dirt paths, autonomous tractors, farm workers, wind, rain, sunlight.</div><div><b>A</b> Wheels, steering motor, precision spray nozzle, liquid pump.</div><div><b>S</b> Cameras, GPS, wheel-slip sensors, solar and battery monitor, tank-level sensor.</div></div>
     <div class="write"><span class="k">(b) OFFICIAL SOLUTION: ENVIRONMENT</span><div><b>Partially observable:</b> thick corn leaves hide weeds; future weather is unknown. <b>Multi-agent:</b> shares the field with autonomous irrigation tractors and human workers. <b>Stochastic:</b> wind gusts blow spray unpredictably; wheels can slip randomly in mud. <b>Dynamic:</b> weather changes, mud forms, tractors and workers move continuously. <b>Sequential:</b> wasting battery or weed-killer early reduces the area the robot can cover later.</div></div>
-    <p class="note"><b class="k">SET B</b>Set B has the same two parts for a flying first-aid drone in a hilly national park with park-ranger drones and birds, hills and tree canopies blocking its view, wind gusts, fog and fallen trees blocking landing spots, and a battery that supports only a 10 km flight. The official answer has the same shape: partially observable (hills and canopies block the view), multi-agent (park-ranger drones, birds, hikers), stochastic (wind gusts, shifting fog), dynamic (wind, fog and other flyers change in real time), sequential (headwinds and detours drain the battery needed to return home).</p>
+    <p class="note"><b class="k">SET B</b>Set B has the same two parts for a flying first-aid drone in a hilly national park with park-ranger drones and birds, hills and tree canopies blocking its view, wind gusts, fog and fallen trees blocking landing spots, and a battery that supports only a 10 km flight. The official answer has the same shape: partially observable (hills and canopies block the view), multi-agent (park-ranger drones, birds, hikers), stochastic (wind gusts, shifting fog), dynamic (wind, fog and other flyers change in real time), sequential (headwinds and detours drain the battery needed to return home).</p></div></details>
   </section>
   <section class="card paperq">
     <div class="hd"><h3>CT1 Q2 Search tree, BFS, DFS and UCS [3 + 2 + 2 + 5]</h3><span class="pill g">Uninformed</span></div>
@@ -1427,11 +1455,12 @@
       <div class="qp"><b>a.</b><span>Construct the search tree for the given state-space graph. (While expanding the branches, sort them alphabetically from left to right)</span><i>[3]</i></div>
       <div class="qp"><b>b.</b><span>Simulate the following algorithms on the search tree and compare the goal costs: i. BFS (only showing the nodes explored is enough; no details required) ii. DFS (only showing the nodes explored is enough; no details required) iii. UCS (Explicitly show the Queue and exploration status)</span><i>[2+2+5=9]</i></div>
       <span class="qfig">Figure: the graph with edges s&rarr;a 3, s&rarr;b 7, s&rarr;d 9, s&rarr;q 10, a&rarr;e 2, b&rarr;c 1, b&rarr;e 3, c&rarr;r 6, d&rarr;h 5, e&rarr;p 3, f&rarr;G 2, f&rarr;p 3, h&rarr;G 5, q&rarr;r 2, r&rarr;f 2, as read from the printed search tree.</span></div>
-    <div class="write"><span class="k">OFFICIAL SOLUTION</span>
+    
+    <details class="exam"><summary>Answer to check yourself</summary><div class="in"><div class="write"><span class="k">OFFICIAL SOLUTION</span>
       <div><b>BFS</b> (tree search, children alphabetical): S, a, b, d, q, e, c, e, h, r, p, r, p, G. Goal path S-d-h-G, cost 9 + 5 + 5 = <b>19</b>.</div>
       <div><b>DFS:</b> S, a, e, p, b, c, r, f, G. Goal path S-b-c-r-f-G, cost 7 + 1 + 6 + 2 + 2 = <b>18</b>.</div>
       <div><b>UCS</b> exploration order: S(0), a(3), e(5), b(7), c(8), p(8), d(9), e(10), q(10), r(12), p(13), f(14), h(14), r(14), f(16), G(16). Goal path S-q-r-f-G, cost 10 + 2 + 2 + 2 = <b>16</b>.</div></div>
-    <p class="note"><b class="k">COMPARE THE COSTS</b>The question asks you to compare the goal costs: UCS finds the cheapest (16), DFS is lucky with 18, and BFS, which counts edges, returns the most expensive (19). That is the whole point: only UCS looks at costs.</p>
+    <p class="note"><b class="k">COMPARE THE COSTS</b>The question asks you to compare the goal costs: UCS finds the cheapest (16), DFS is lucky with 18, and BFS, which counts edges, returns the most expensive (19). That is the whole point: only UCS looks at costs.</p></div></details>
   </section>
 </article>
 

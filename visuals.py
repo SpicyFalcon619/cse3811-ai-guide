@@ -508,6 +508,88 @@ def _ab_max():
     return svg(w, h, body, "pruning at a MAX node")
 
 
+# ------------------------------------------------------------------ printed exam figures ----
+def _gt(a, root_min=False):
+    """A plain game tree from nested lists, node shapes by depth, no answer marks."""
+    def build(x, d):
+        if isinstance(x, (int, float)):
+            return N(str(x), s="sq")
+        return N("", [build(c, d + 1) for c in x], s="min" if (d + (1 if root_min else 0)) % 2 else "max")
+    return build(a, 0)
+
+
+def _plain_tree(a, root_min, dx, label):
+    w, h, body = tree(_gt(a, root_min), dx=dx, dy=70, r=13, pad=26, top=26)
+    return svg(w, h, body, label)
+
+
+@fig("q5_fall", "Figure 5(a), Fall 2025: MAX at the root, then MIN, then MAX.")
+def _q5_fall():
+    return _plain_tree([[[4, 3], [6, 2]], [[2, 1], [9, 5], [3, 1]], [[5, 4], [7, 5]]], False, 34, "Fall 2025 game tree")
+
+
+@fig("q5_spring", "Spring 2026 Q5: MAX at the root. Some branches have an extra level, so give each node its type by its depth.")
+def _q5_spring():
+    return _plain_tree([[[5, 9], [6, [14, 10], 2], [12, [7, 16]]], [[2, 6], [15, 9, 7]]], False, 36, "Spring 2026 game tree")
+
+
+@fig("q5_summer", "Summer 2026 Q5: the root A is a MIN node, then MAX, then MIN. Leaf values as printed.")
+def _q5_summer():
+    return _plain_tree([[[5, 7, 1], [9, 2]], [[5, 10], [12, 6], [20]]], True, 40, "Summer 2026 game tree")
+
+
+@fig("q4a_fall", "Figure 4(a), Fall 2025: Santa is at A (E = 22). The eight neighbours are checked in alphabetical order, P first.")
+def _q4a_fall():
+    cx, cy, R = 190, 120, 88
+    order = [("R", 20, -90), ("W", 13, -45), ("Q", 13, 0), ("U", 21, 45), ("T", 25, 90), ("S", 9, 135), ("P", 17, 180), ("V", 11, -135)]
+    b = ""
+    for nm, v, ang in order:
+        x, y = cx + R * math.cos(math.radians(ang)), cy + R * math.sin(math.radians(ang)) * 0.95
+        b += arrow(cx, cy, cx + (x - cx) * 0.72, cy + (y - cy) * 0.72, "e a") + node(x, y, nm, "c", "", sub=f"E = {v}", r=15)
+    b += node(cx, cy, "A", "c", "cur", sub="E = 22", r=17)
+    return svg(380, 250, b, "Fall 2025 simulated annealing neighbours")
+
+
+def _bumps(peaks, base, W, H, noise=0.0):
+    pts = []
+    for x in range(0, W + 1, 4):
+        y = base
+        for px, ph, pw in peaks:
+            y -= ph * math.exp(-((x - px) / pw) ** 2)
+        pts.append((x + 20, y))
+    return pts
+
+
+@fig("q4b_fall", "Figure 4(b), Fall 2025: the objective function over the state space. The marked point is the start, on the slope of the first small hill; the hills get taller to the right.")
+def _q4b_fall():
+    pts = _bumps([(90, 50, 30), (200, 85, 30), (310, 110, 28), (440, 165, 30)], 195, 540, 220)
+    b = f'<path d="{_curve(pts)}" class="curve"/>'
+    sx, sy = min(pts, key=lambda q: abs(q[0] - 82))
+    b += node(sx, sy, "", "c", "cur", r=6) + T(sx, sy - 18, "start", "s", "middle")
+    b += T(300, 218, "state space", "s", "middle") + T(8, 100, "objective", "s", "middle", ' transform="rotate(-90 8 100)"')
+    return svg(580, 228, b, "Fall 2025 objective function curve")
+
+
+@fig("q41_spring", "Figure 4.1, Spring 2026 (maximisation, T = 2): A is the current node at t = 0; B is checked at t = 1, then C, then D.")
+def _q41():
+    t = N("A", [N("B", t="E = 12"), N("C", t="E = 14"), N("D", t="E = 18")], t="E = 15", c="cur")
+    w, h, body = tree(t, dx=110, dy=88, r=20, pad=60, top=34)
+    return svg(w + 20, h + 8, body, "Spring 2026 annealing tree")
+
+
+@fig("q42_spring", "Figure 4.2, Spring 2026: hill climbing on a minimisation problem. The points A to E are marked on the state axis; the curve is redrawn approximately from the printed figure.")
+def _q42():
+    # build the curve from key points instead of sums, so the shape is explicit
+    key = [(0, 60), (30, 70), (62, 105), (95, 70), (125, 62), (160, 82), (190, 66), (225, 130), (260, 92), (290, 110), (320, 90), (345, 112), (375, 52), (440, 52)]
+    path = "M" + " L".join(f"{x + 20},{y + 10}" for x, y in key)
+    b = f'<path d="{path}" class="curve"/>'
+    marks = [("A", 62), ("B", 125), ("C", 190), ("D", 225), ("E", 375)]
+    for nm, x in marks:
+        b += line(x + 20, 14, x + 20, 150, "e dots") + T(x + 20, 162, nm, "l")
+    b += T(240, 186, "state space", "s", "middle") + T(8, 80, "utility value", "s", "middle", ' transform="rotate(-90 8 80)"')
+    return svg(500, 196, b, "Spring 2026 hill climbing curve")
+
+
 # ------------------------------------------------------------------ build hook ----
 def render(name):
     fn, cap = FIGS[name]
