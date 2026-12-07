@@ -590,6 +590,102 @@ def _q42():
     return svg(500, 196, b, "Spring 2026 hill climbing curve")
 
 
+# ------------------------------------------------------------------ Summer 2025 (252) ----
+@fig("grid252", "Summer 2025 Q2: the 3 x 3 warehouse. Grey cells are blocked. The only way into G is through (2,0), so every algorithm returns the same path.")
+def _grid252():
+    c = 58
+    ox, oy = 40, 20
+    blocked = {(1, 1), (1, 2), (2, 2)}
+    b = ""
+
+    def cell(x, y):
+        return ox + x * c, oy + (2 - y) * c
+    for x in range(3):
+        for y in range(3):
+            px, py = cell(x, y)
+            cls = "box"
+            if (x, y) in blocked:
+                cls = "box blank"
+            b += f'<rect x="{px}" y="{py}" width="{c}" height="{c}" rx="4" class="{cls}"/>'
+            b += T(px + c / 2, py + c - 5, f"({x},{y})", "s")
+    for (x, y), lab, cl in (((0, 0), "S", "cur"), ((2, 1), "G", "sol")):
+        px, py = cell(x, y)
+        b += node(px + c / 2, py + c / 2 - 9, lab, "c", cl, r=15)
+    for (x, y) in blocked:
+        px, py = cell(x, y)
+        b += T(px + c / 2, py + c / 2 - 9, "blocked", "s")
+    path = [(0, 0), (1, 0), (2, 0), (2, 1)]
+    for p_, q_ in zip(path, path[1:]):
+        (x1, y1), (x2, y2) = cell(*p_), cell(*q_)
+        cx1, cy1, cx2, cy2 = x1 + c / 2, y1 + c / 2 - 9, x2 + c / 2, y2 + c / 2 - 9
+        d = math.hypot(cx2 - cx1, cy2 - cy1)
+        ux, uy = (cx2 - cx1) / d, (cy2 - cy1) / d
+        b += arrow(cx1 + ux * 17, cy1 + uy * 17, cx2 - ux * 17, cy2 - uy * 17, "e a")
+    b += T(ox + 3 * c / 2, oy + 3 * c + 16, "x to the right, y upward", "s", "middle")
+    return svg(ox * 2 + 3 * c, oy + 3 * c + 30, b, "warehouse grid")
+
+
+@fig("g252", "Summer 2025 Q3: S is the start, G the goal. Directed edges with costs: S-D 4, S-B 2, S-E 7, B-D 8, B-E 1, B-C 3, D-E 6, E-G 2, C-G 5.")
+def _g252():
+    pos = {"D": (50, 40), "E": (190, 40), "G": (330, 40), "S": (50, 150), "B": (190, 150), "C": (330, 150)}
+    ed = [("D", "E", 6), ("E", "G", 2), ("S", "D", 4), ("B", "E", 1), ("C", "G", 5), ("S", "B", 2), ("B", "C", 3), ("S", "E", 7), ("B", "D", 8)]
+    b = ""
+    for u, v, c in ed:
+        (x1, y1), (x2, y2) = pos[u], pos[v]
+        dx, dy = x2 - x1, y2 - y1
+        L = math.hypot(dx, dy)
+        ux, uy = dx / L, dy / L
+        f = 0.3 if (u, v) in (("S", "E"), ("B", "D")) else 0.5
+        b += arrow(x1 + ux * 17, y1 + uy * 17, x2 - ux * 17, y2 - uy * 17, "e a") + T(x1 + dx * f + (-uy) * 11, y1 + dy * f + ux * 11, c, "w")
+    for k, (x, y) in pos.items():
+        b += node(x, y, k, "c", "cur" if k == "S" else "sol" if k == "G" else "", r=16)
+    return svg(380, 196, b, "Summer 2025 Q3 graph")
+
+
+@fig("q4_252", "Summer 2025 Q4: simulated annealing on a maximisation problem. T = 8 - 2t; the level of the first move is t = 0, the next level t = 1; every random number is 0.5.")
+def _q4_252():
+    t = N("A", [N("B", [N("D", t="E = 4"), N("G", t="E = 15", c="sol")], t="E = 10"), N("C", [N("F", t="E = 14"), N("H", t="E = 12")], t="E = 13")], t="E = 12", c="cur")
+    w, h, body = tree(t, dx=90, dy=92, r=19, pad=60, top=34)
+    body += T(w - 10, 62, "t = 0", "s", "end") + T(w - 10, 154, "t = 1", "s", "end")
+    return svg(w + 10, h + 8, body, "Summer 2025 annealing tree")
+
+
+@fig("hallows", "Summer 2025 Q5: the Deathly Hallows symbol with its six regions. Regions that share a boundary are adjacent: 1-2, 1-3, 2-4, 3-4, 3-5, 4-6.")
+def _hallows():
+    b = '<polygon points="190,18 40,248 340,248" class="box"/>'
+    b += '<circle cx="190" cy="168" r="78" class="box" style="fill:var(--Sbg)"/>' + line(190, 18, 190, 248, "e")
+    for lab, x, y in (("R1", 172, 70), ("R2", 208, 70), ("R3", 150, 170), ("R4", 230, 170), ("R5", 78, 222), ("R6", 302, 222)):
+        b += T(x, y, lab, "l")
+    return svg(380, 262, b, "Deathly Hallows regions")
+
+
+def _q6_tree(ans):
+    def lf(label, cut=False, c=None, **kw):
+        return N(label, s="sq", cut=cut, c=c if c else ("cut" if cut else ""), **kw)
+    if ans:
+        left = N("", [N("", [lf("d", True), lf("1", True)], s="max", cut=True, c="cut"), lf("4", True), N("", [lf("c")], s="max", t="c", c="done")], s="min", t="c", c="done")
+        mid = N("", [N("", [lf("3", True)], s="max", cut=True, c="cut"), N("", [lf("b"), lf("1")], s="max", t="max(1,b)", c="done")], s="min", t="max(1,b)", c="done")
+        right = N("", [lf("3"), N("", [lf("2", True), lf("a")], s="max", t="a", c="done"), lf("4")], s="min", t="3", c="done")
+        root = N("", [left, mid, right], s="max", t="3", c="sol")
+    else:
+        left = N("", [N("", [lf("d", c="cut"), lf("1", c="cut")], s="max", c="cut"), lf("4", c="cut"), N("", [lf("c")], s="max")], s="min")
+        mid = N("", [N("", [lf("3", c="cut")], s="max", c="cut"), N("", [lf("b"), lf("1")], s="max")], s="min")
+        right = N("", [lf("3"), N("", [lf("2", c="cut"), lf("a")], s="max"), lf("4")], s="min")
+        root = N("", [left, mid, right], s="max")
+    w, h, body = tree(root, dx=44, dy=82 if ans else 70, r=13, pad=26, top=26)
+    return svg(w, h, body, "Summer 2025 game tree")
+
+
+@fig("q6_252", "Summer 2025 Q6: MAX at the root, then MIN, then MAX. The unknown leaves are a, b, c, d; children are visited from right to left. The red dashed branches are the highlighted ones that must be pruned.")
+def _q6_252():
+    return _q6_tree(False)
+
+
+@fig("q6_252_ans", "The answer: with a >= 4, b <= 3, c <= 3 (d anything) alpha-beta, visiting right to left, prunes exactly the red branches. Values under the nodes are the minimax values; the root is 3.")
+def _q6_252_ans():
+    return _q6_tree(True)
+
+
 # ------------------------------------------------------------------ build hook ----
 def render(name):
     fn, cap = FIGS[name]

@@ -15,6 +15,10 @@
 </div>
 <h2>Every theory question from the past papers</h2>
 <div class="scroll"><table><thead><tr><th>Paper</th><th>Question as printed</th><th>Marks</th><th>Answer</th></tr></thead><tbody>
+  <tr><td>Summer 2025 Q1(b), Q2</td><td>Formulate collecting all rock formations as a search problem; on a blocked grid which path do BFS, A* and DLS return, and what does UCS return when x-moves cost four times y-moves?</td><td class="m">3, 3+2</td><td><a href="#th-agents">Agents</a>, <a href="#th-search">Uninformed</a></td></tr>
+  <tr><td>Summer 2025 Q3(a, b, c)</td><td>Assign admissible heuristics with calculations; merit and demerit of a dominant admissible set; are the combined heuristics h5 and h6 admissible?</td><td class="m">2+1+2</td><td><a href="#th-informed">Informed theory</a></td></tr>
+  <tr><td>Summer 2025 Q4(a)</td><td>Which node does basic hill climbing reach on the printed tree? Will you encounter any problems?</td><td class="m">2</td><td><a href="#th-local">Local search theory</a></td></tr>
+  <tr><td>Summer 2025 Q6(b)</td><td>Explain why one pruned branch is cut off under your chosen range of values.</td><td class="m">1</td><td><a href="#th-games">Games theory</a></td></tr>
   <tr><td>Fall 2025 Q2(b)</td><td>Which search strategy is guaranteed to expand the fewest nodes when the shallowest solution is at the leftmost / rightmost node? How would the answers change with infinite depth?</td><td class="m">1+1</td><td><a href="#th-search">Uninformed theory</a></td></tr>
   <tr><td>Fall 2025 Q3(b)</td><td>Will A* graph search provide an optimal solution for the given state-space graph? If not, what is the particular reason?</td><td class="m">2</td><td><a href="#th-informed">Informed theory</a></td></tr>
   <tr><td>Fall 2025 Q4(b)</td><td>Which of stochastic hill climbing and simulated annealing can give the best answer, or are they equally good? Include your reasoning.</td><td class="m">2</td><td><a href="#th-local">Local search theory</a></td></tr>
@@ -30,7 +34,7 @@
   <tr><td>Summer 2026 Q5(b)</td><td>Does alpha-beta pruning change the optimal decision obtained by minimax without pruning? Explain.</td><td class="m">2</td><td><a href="#th-games">Games theory</a></td></tr>
   <tr><td>Slide 43(a), games deck</td><td>It is not possible to run down the whole game tree when depth and branching factor are large. How can the performance of minimax be improved?</td><td class="m">1</td><td><a href="#th-games">Games theory</a></td></tr>
 </tbody></table></div>
-<p class="note"><b class="k">PATTERN</b>Every midterm had short theory in the search, informed, local-search and games questions. They repeat in different words: optimality of A* graph search, hill climbing against annealing, and whether pruning changes the answer.</p>
+<p class="note"><b class="k">PATTERN</b>Every midterm had short theory in the search, informed, local-search and games questions (Summer 2025 added heuristic dominance, combining heuristics and a CSP). They repeat in different words: optimality of A* graph search, hill climbing against annealing, and whether pruning changes the answer.</p>
 
 @page th-agents | Agents and environments | theory for Lecture 1 and 2 | Definitions and short explanations: AI, the Turing test, rational agents, PEAS, the seven environment properties, and what a search problem is.
 @q [2 marks | Lecture 1] What is artificial intelligence? Name the four approaches.
@@ -89,6 +93,9 @@ A <b>solution</b> is a sequence of actions that leads from the initial state to 
 The world state contains every detail of the world. The search state keeps only the details needed for planning. For route finding the state is just the position; for eating all dots it is the position plus which dots remain, because the goal depends on the dots. For a battery-limited robot the remaining battery must be in the state.
 @q [3 marks] What are the steps of a problem-solving agent?
 Formulate the goal and the problem, search for a sequence of actions that reaches the goal, then execute the plan. It works in a fully observable, deterministic, known, static, discrete environment, so it can execute the whole plan without new percepts.
+@q [3 marks | Summer 2025 Q1(b)] A rover must collect all the rock formations it has detected. Formulate this as a search problem.
+It is a collect-everything problem, like eating all the dots. <b>States:</b> the rover's location, the <b>set of rocks already collected</b>, and the remaining energy. <b>Initial state:</b> at the landing site, nothing collected, full energy. <b>Actions:</b> move to an adjacent safe cell, and collect a rock when standing on it. <b>Transition model:</b> a move changes the location and uses energy; collecting adds the rock to the set. <b>Goal test:</b> every detected rock is in the collected set. <b>Path cost:</b> energy or distance per move plus the cost of collecting.
+! The collected set belongs in the state because the goal depends on it: the same position with different rocks left is a different situation.
 
 @page th-search | Uninformed search | theory for the search algorithms | Complete and optimal, BFS against DFS, tree against graph search, and the properties of UCS, DLS, IDS and bidirectional search, with the reasons examiners want.
 @q [2 marks] Define complete and optimal. What are b, d (or s), m, C* and epsilon?
@@ -138,6 +145,9 @@ Limitations: the goal state must be explicit and known (a single state), the act
 - Memory very tight, any solution will do: <b>DFS</b>.
 - Different step costs and the cheapest path is needed: <b>UCS</b>.
 - Large space, unknown solution depth, want the shallowest answer with small memory: <b>IDS</b>.
+@q [3 marks | Summer 2025 Q2] On a grid with blocked cells, BFS, A* and DLS return the same path. Why? What does making x-moves four times as costly do to UCS?
+The blocked cells leave only one route into the goal: the goal (2,1) can only be entered from (2,0), and the cells (0,1) and (0,2) are a dead end. When there is only one path to the goal, every algorithm that finds a path returns it; the tie-break (Up &gt; Down &gt; Right &gt; Left) and the choice of algorithm change only the number of cells expanded first, not the answer. With x-moves costing 4 and y-moves 1, UCS still returns the same path S &rarr; (1,0) &rarr; (2,0) &rarr; G, now costing 4 + 4 + 1 = 9, because there is no alternative route to compare it with.
+! State your assumption about the coordinates, for example (x, y) with y upward, and the grid size.
 
 @page th-informed | Informed search | theory for heuristics and best-first search | Heuristics, admissible and consistent, why A* needs each, how Greedy fails, and what IDA*, RBFS and SMA* give up to save memory.
 @q [3 marks] What is a heuristic function? What do g, h and f mean?
@@ -187,6 +197,13 @@ When Best.f exceeds the limit the call fails and returns Best.f, which the paren
 The bound only decides whether a node is <b>expanded</b>; a goal has no children to expand. If the goal were tested after the check, a goal whose f is above the current threshold or limit would be cut off instead of recognised. IDA* would then repeat iterations, raising the threshold step by step until it reached f(goal), and RBFS would fail out of a branch that already contained the goal and back up its f. In the deck example the goal (f = 15) is found at threshold 8; with the test after the bound it would not be found until the threshold reached 15.
 @q [3 marks] How does SMA* work? What happens when memory is full?
 SMA* expands the lowest-f leaf as A* does. When memory is full it first deletes the leaf with the highest f, and copies that f onto the parent, so the parent remembers that a forgotten child is worth f. A parent's f is the lowest among its children and its remembered values; if a remembered value becomes the lowest, the forgotten branch is regenerated. It is complete if the shallowest solution fits in memory and optimal if the best solution fits.
+@q [2 marks | Summer 2025 Q3(a)] Assign admissible heuristic values to a graph and show that they are admissible.
+Compute h* for every node, working backwards from the goal (the cheapest remaining cost to G), then choose h(n) &le; h*(n) and show the comparison for every node in a table. On the printed graph h* is S 5, B 3, D 8, E 2, C 5, G 0, so h = (4, 3, 6, 2, 4, 0) is admissible. Using h = h* itself or h = 0 is also admissible, but the calculation of h* is what earns the marks.
+@q [1 mark | Summer 2025 Q3(b)] A new admissible heuristic dominates yours. What are its merit and demerit?
+<b>Merit:</b> it is closer to the true cost, so A* expands fewer nodes and finishes sooner. <b>Demerit:</b> it is usually more expensive to compute (and harder to design), so the time per node rises and the saving may not pay for it.
+@q [2 marks | Summer 2025 Q3(c)] h1, h2, h3 are always admissible and h4 is always inadmissible. Is h5 = max(h1,h4) + max(h2,h4) &minus; 2 h4 + h3 admissible? Is h6 = average(h2,h3,h4) &minus; h4/3 &minus; 2 h2/3?
+Simplify first. h4 overestimates, so h4 &gt; h* &ge; h1, h2, which means both max(...) terms equal h4. Then h5 = h4 + h4 &minus; 2 h4 + h3 = <b>h3</b>, which is admissible. For h6: (h2 + h3 + h4)/3 &minus; h4/3 &minus; 2 h2/3 = <b>(h3 &minus; h2)/3</b>; the inadmissible h4 cancels and, since h2 &ge; 0, h6 &le; h3/3 &le; h*, so h6 is admissible (though weak and sometimes negative).
+~ Do not judge by "it contains h4". Simplify the algebra and compare with h*.
 
 @page th-local | Local search | theory for hill climbing and simulated annealing | Where hill climbing fails, why annealing escapes, what temperature does to the probability, and the maximisation against minimisation difference.
 @q [3 marks] How does local search differ from classical search? Give its advantages and disadvantages.
@@ -218,6 +235,10 @@ Very high T: p is close to 1 for every move, so it accepts almost anything and w
 - Inverse questions flip accordingly: for a maximisation ask for the largest allowed decrease; for a minimisation ask for the largest allowed increase. The same loss gives the same probability in both.
 @q [3 marks] Why does annealing accept equal moves and worse moves?
 Equal moves let it cross plateaus, where there is no improving neighbour. Worse moves let it leave a local optimum to reach a better one. Both would be impossible for plain hill climbing, which stops at the first state with no strictly better neighbour.
+@q [2 marks | Summer 2025 Q4(a)] On the printed tree (A = 12, B = 10, C = 13, D = 4, G = 15, F = 14, H = 12), which node does basic hill climbing reach? Is there a problem?
+From A (12) the best neighbour is C (13), then from C the best is F (14), which has no children. It stops at <b>F (14)</b>. The problem: F is a local maximum. The target G (15) lies behind B (10), which is worse than A, and hill climbing never accepts a worse move, so it can never reach G.
+@q [3 marks | Summer 2025 Q4(b)] On the same tree, with T = 8 &minus; 2t and every random number 0.5, which node does simulated annealing reach?
+At t = 0, T = 8: B has dE = &minus;2, p = e^(&minus;2/8) = 0.779, and 0.5 &lt; 0.779, so the worse move to B is accepted. At t = 1, T = 6: D has dE = &minus;6, p = e^(&minus;1) = 0.368, 0.5 &gt; 0.368, rejected; G has dE = +5, better, accepted. It ends at <b>G (15)</b>.
 
 @page th-csp | Constraint satisfaction | theory for CSP | Definitions, why backtracking beats plain search, forward checking against arc consistency, and what MRV, degree and LCV choose.
 @q [3 marks] What is a constraint satisfaction problem? What is a solution?
@@ -250,6 +271,9 @@ Forward checking only checks constraints between the newly assigned variable and
 For a variable you want to find failure as early as possible, so you pick the one most likely to fail (fail first). For a value you only need one solution, so you pick the one that leaves the most freedom to the other variables (succeed first).
 @q [3 marks] Name three kinds of constraints and three kinds of domains.
 Constraints: unary (one variable), binary (two variables, the edges of the graph), higher-order (three or more, such as an all-different or a cryptarithmetic column); also soft constraints, which are preferences with a cost. Domains: discrete finite (colours, Booleans), discrete infinite (integers), continuous (real-valued times).
+@q [5 marks | Summer 2025 Q5] How do you solve a colouring problem with unary constraints, a global "used exactly twice" constraint, MRV and LCV?
+Write the formulation first: variables (the regions), domains with the unary constraints already applied (for example R1 {Red, Blue}, R2 {Red}), the binary constraints (adjacent regions differ, plus any named pairs) and the global constraint. Then repeat: choose the variable with the fewest legal colours (MRV; break ties by degree), choose the colour that removes the fewest values from its unassigned neighbours (LCV; break ties by the order the question lists the colours), assign it, and forward-check the neighbours. Apply the global constraint as soon as it is complete: once Red has been used twice, remove Red from every remaining domain.
+~ Show the domains after every step, and name the tie rule you used. Finish by checking every constraint, including the global one.
 
 @page th-games | Adversarial search | theory for minimax and alpha-beta | What a game is, why minimax is optimal only against a perfect opponent, why alpha-beta never changes the answer, and when it prunes nothing.
 @q [3 marks] What is adversarial search? How does it differ from classical search?
@@ -281,3 +305,7 @@ An evaluation function estimates how good a non-terminal position is, so search 
 Ordering changes how much is pruned, never the answer. With perfect ordering (best moves first: highest at MAX nodes, lowest at MIN nodes) alpha-beta examines about O(b^(m/2)) nodes, so it can search twice as deep in the same time. With the worst ordering nothing is pruned and it is O(b^m), the same as minimax. Space is O(bm) in both.
 @q [2 marks] If the root is a MIN node, what changes in alpha-beta?
 Nothing in the algorithm. The root still starts with &alpha; = &minus;&infin; and &beta; = +&infin;; the levels alternate starting with MIN, so the first level is MAX. Read the level labels on the paper and give each node its type by its depth. In Summer 2026 Q5 the root A is MIN, and the answer is 2.
+@q [4 marks | Summer 2025 Q6] A game tree has unknown leaf values a, b, c, d and some highlighted branches must be pruned (visiting right to left). How do you find the ranges?
+Run alpha-beta in the stated order and, for each highlighted branch, write the cutoff condition that must hold at the node that prunes it: at a MAX node v &ge; &beta; (or &alpha; &ge; &beta;), at a MIN node v &le; &alpha;. Each condition is an inequality on one unknown. In Summer 2025: the right MIN has &beta; = 4 from its first leaf, so pruning the leaf 2 needs a &ge; 4; the root then has &alpha; = 3, so pruning the middle MAX node needs max(1, b) &le; 3, that is b &le; 3, and pruning the left branch needs c &le; 3; d is never read, so it can be anything. Then give the value at each internal node and the root (3).
+@q [1 mark | Summer 2025 Q6(b)] Explain why one pruned branch is cut off under your range, for example a in [4, infinity).
+The right MIN has already seen the leaf 4, so it can guarantee 4 or less (&beta; = 4). The MAX node below it reads a first; if a &ge; 4 that MAX node is worth at least 4, and MIN will never choose it over the 4 it already has, so the leaf 2 cannot change the decision and is not read (a &ge; &beta;).

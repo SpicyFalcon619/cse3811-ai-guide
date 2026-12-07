@@ -90,7 +90,7 @@
 
 <!--@anneal-->
 <section class="lesson deep" data-deep="anneal">
-<div class="ls-bar"><b>Full lesson</b><span>about 30 minutes &middot; every calculation the three midterms asked, from scratch</span></div>
+<div class="ls-bar"><b>Full lesson</b><span>about 30 minutes &middot; every calculation the four midterms asked, from scratch</span></div>
 <div class="ls-grid"><div class="ls-main">
 <div class="beat"><span class="bn">1</span><div><h3>The one-step rule</h3>
 <ol class="ls-ol"><li>Pick a neighbour (the questions give the order, usually alphabetical, one per time step).</li><li><b>&Delta;E = E(neighbour) &minus; E(current)</b>. Always next minus current.</li><li>For a <b>maximisation</b> problem: &Delta;E &gt; 0 means better, so <b>accept always</b>. &Delta;E &lt; 0 means worse: accept with probability <b>p = e<sup>&Delta;E/T</sup></b>.</li><li>For a <b>minimisation</b> problem: &Delta;E &lt; 0 means better (lower cost), accept always. &Delta;E &gt; 0 means worse: <b>p = e<sup>&minus;&Delta;E/T</sup></b>.</li><li>To <b>decide</b> a worse move, compare with a random number N in [0, 1): <b>accept if N &lt; p</b>, reject otherwise. (If a question says N &le; p, follow the question.)</li><li>Lower T by the schedule and repeat.</li></ol>
