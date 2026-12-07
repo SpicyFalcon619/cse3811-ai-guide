@@ -138,8 +138,8 @@ function cspRun(P, opt) {
     }
     return { ok: true, removed: removed };
   }
-  var D0 = {}; V.forEach(function (v) { D0[v] = P.vals.slice(); });
-  snap('start', 'Every variable starts with the full domain {' + P.vals.join(', ') + '}. Nothing is assigned yet.', {}, D0, null);
+  var D0 = {}; V.forEach(function (v) { D0[v] = (P.dom && P.dom[v] ? P.dom[v] : P.vals).slice(); });
+  snap('start', (P.dom ? 'Every variable starts with its own domain. Nothing is assigned yet.' : 'Every variable starts with the full domain {' + P.vals.join(', ') + '}. Nothing is assigned yet.'), {}, D0, null);
   function bt(A, D) {
     if (unassigned(A).length === 0) return A;
     var sel = selectVar(A, D), v = sel.v, ov = orderVals(v, A, D);

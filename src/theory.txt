@@ -1,0 +1,283 @@
+@page th-map | Theory questions | how to answer, and where each past one is answered | Short written answers are worth 1 to 3 marks each in every midterm. They are quick marks if you know the shape of the answer. This section collects the theory that can be asked, with model answers, and the past theory questions word for word.
+<div class="cols">
+  <div class="rule"><span class="k">The three answer shapes</span><ol><li><b>Define or explain:</b> one clear sentence, then the one extra detail the marks ask for (a condition, an example).</li><li><b>Compare:</b> a two-column table or two short parallel sentences. Always say what differs, not just describe each.</li><li><b>Yes or no, with a reason:</b> start with Yes or No, give the reason in one line, then one example from the graph or tree in the question.</li></ol></div>
+  <div class="rule" style="border-top-color:var(--W)"><span class="k" style="color:var(--W)">How long to write</span><ol><li><b>1 mark:</b> one sentence.</li><li><b>2 marks:</b> a claim and its reason (two sentences), or two distinct points.</li><li><b>3 marks:</b> three distinct points, or a calculation with its working.</li><li>Do not pad. Examiners give marks per correct point, not per line.</li></ol></div>
+  <div class="rule" style="border-top-color:var(--A)"><span class="k" style="color:var(--A)">Open each answer after trying</span><ol><li>Cover the answer and write yours.</li><li>Open the model answer and tick each point you had.</li><li>Rewrite what you missed in your own words.</li></ol></div>
+</div>
+<h2>Pick a chapter</h2>
+<div class="toc">
+  <a href="#th-agents"><b>Agents and environments</b><span>AI definitions, Turing test, rationality, PEAS, environment properties, formulation</span></a>
+  <a href="#th-search"><b>Uninformed search</b><span>Complete and optimal, BFS against DFS, graph against tree search, UCS, IDS, bidirectional</span></a>
+  <a href="#th-informed"><b>Informed search</b><span>Heuristics, admissible and consistent, A*, Greedy, IDA*, RBFS, SMA*</span></a>
+  <a href="#th-local"><b>Local search</b><span>Hill climbing failures, simulated annealing, temperature and probability</span></a>
+  <a href="#th-csp"><b>Constraint satisfaction</b><span>CSP definition, backtracking, forward checking, AC-3, MRV, LCV</span></a>
+  <a href="#th-games"><b>Games</b><span>Minimax, alpha-beta, pruning, complexity, evaluation functions</span></a>
+</div>
+<h2>Every theory question from the past papers</h2>
+<div class="scroll"><table><thead><tr><th>Paper</th><th>Question as printed</th><th>Marks</th><th>Answer</th></tr></thead><tbody>
+  <tr><td>Fall 2025 Q2(b)</td><td>Which search strategy is guaranteed to expand the fewest nodes when the shallowest solution is at the leftmost / rightmost node? How would the answers change with infinite depth?</td><td class="m">1+1</td><td><a href="#th-search">Uninformed theory</a></td></tr>
+  <tr><td>Fall 2025 Q3(b)</td><td>Will A* graph search provide an optimal solution for the given state-space graph? If not, what is the particular reason?</td><td class="m">2</td><td><a href="#th-informed">Informed theory</a></td></tr>
+  <tr><td>Fall 2025 Q4(b)</td><td>Which of stochastic hill climbing and simulated annealing can give the best answer, or are they equally good? Include your reasoning.</td><td class="m">2</td><td><a href="#th-local">Local search theory</a></td></tr>
+  <tr><td>Fall 2025 Q5(b)</td><td>Does MinMax always provide an optimal solution? If not, give an example.</td><td class="m">2</td><td><a href="#th-games">Games theory</a></td></tr>
+  <tr><td>Spring 2026 Q1(a)</td><td>Why is the environment Episodic and Stochastic? Give reasoning for both in context of the scenario.</td><td class="m">2</td><td><a href="#th-agents">Agents theory</a></td></tr>
+  <tr><td>Spring 2026 Q2(b)</td><td>Which algorithm(s) will find the least cost path?</td><td class="m">1</td><td><a href="#th-search">Uninformed theory</a></td></tr>
+  <tr><td>Spring 2026 Q3(b)</td><td>If we apply A* graph search, will you get the optimal solution? What is the reason?</td><td class="m">2</td><td><a href="#th-informed">Informed theory</a></td></tr>
+  <tr><td>Spring 2026 Q4(c)</td><td>Hill climbing on a minimisation problem: using node annotations, give any two scenarios where it may encounter issues.</td><td class="m">2</td><td><a href="#th-local">Local search theory</a></td></tr>
+  <tr><td>Spring 2026 Q5(b)</td><td>Is it possible to have no pruning at all in alpha-beta? When does this happen?</td><td class="m">1</td><td><a href="#th-games">Games theory</a></td></tr>
+  <tr><td>Summer 2026 Q2(b)</td><td>Would your choice of algorithm remain the same for fewest steps and for least cost? Justify using the solution paths.</td><td class="m">2</td><td><a href="#th-search">Uninformed theory</a></td></tr>
+  <tr><td>Summer 2026 Q3(c)</td><td>Both RBFS and IDA* test the goal before the f_limit or threshold check. What could go wrong if the goal test were applied only after?</td><td class="m">2</td><td><a href="#th-informed">Informed theory</a></td></tr>
+  <tr><td>Summer 2026 Q4(ii)</td><td>If the temperature is decreased, what happens to the probability of accepting a downhill move? Support with the acceptance formula.</td><td class="m">2</td><td><a href="#th-local">Local search theory</a></td></tr>
+  <tr><td>Summer 2026 Q5(b)</td><td>Does alpha-beta pruning change the optimal decision obtained by minimax without pruning? Explain.</td><td class="m">2</td><td><a href="#th-games">Games theory</a></td></tr>
+  <tr><td>Slide 43(a), games deck</td><td>It is not possible to run down the whole game tree when depth and branching factor are large. How can the performance of minimax be improved?</td><td class="m">1</td><td><a href="#th-games">Games theory</a></td></tr>
+</tbody></table></div>
+<p class="note"><b class="k">PATTERN</b>Every midterm had short theory in the search, informed, local-search and games questions. They repeat in different words: optimality of A* graph search, hill climbing against annealing, and whether pruning changes the answer.</p>
+
+@page th-agents | Agents and environments | theory for Lecture 1 and 2 | Definitions and short explanations: AI, the Turing test, rational agents, PEAS, the seven environment properties, and what a search problem is.
+@q [2 marks | Lecture 1] What is artificial intelligence? Name the four approaches.
+AI is the field that builds intelligent entities: programs and machines that can solve problems that need intelligence. The term was coined by John McCarthy at the Dartmouth workshop in 1956.
+There are four approaches, from two questions: does it judge thinking or acting, and against humans or against an ideal?
+T| | Humanly | Rationally
+T| Thinking | Cognitive modelling: copy how people think | Laws of thought: correct logical reasoning
+T| Acting | Turing test: behave like a person | Rational agent: act to get the best (expected) outcome
+! This course follows the bottom-right box, acting rationally.
+@q [3 marks | Lecture 2 slides 7 and 8] What is the Turing test? What abilities does a computer need to pass it, and why do researchers rarely aim at it?
+Proposed by Alan Turing in 1950. A human interrogator asks written questions; the computer passes if the interrogator cannot tell whether the answers come from a person or from a computer.
+Abilities needed: natural language processing, knowledge representation, automated reasoning, machine learning. The total Turing test adds a video signal and objects passed through a hatch, so it also needs computer vision and robotics.
+Why it is rarely pursued: the test is not reproducible, not constructive and not amenable to mathematical analysis, and researchers consider it more important to study the principles of intelligence than to imitate one example of it.
+@q [2 marks | Lecture 1 slide 15] Differentiate AI, machine learning and deep learning.
+- <b>AI:</b> building intelligent programs and machines that can creatively solve problems. The widest field.
+- <b>Machine learning:</b> systems that learn and improve from experience without being explicitly programmed. A subset of AI.
+- <b>Deep learning:</b> machine learning that uses neural networks. A subset of machine learning.
+@q [2 marks] Define an agent, a percept and a percept sequence. What is the agent function?
+An <b>agent</b> is anything that perceives its environment through sensors and acts on it through actuators. A <b>percept</b> is what its sensors report at one instant; the <b>percept sequence</b> is the complete history of percepts. The <b>agent function</b> maps every possible percept sequence to an action; the agent program is the code that implements it on some architecture.
+@q [2 marks | Lecture 2 slide 18] What is a rational agent? What does rationality depend on?
+For each possible percept sequence, a rational agent selects an action that is expected to maximise its performance measure, given the evidence from the percept sequence and whatever built-in knowledge it has.
+It depends on four things: the performance measure, the agent's prior knowledge of the environment, the actions it can perform, and its percept sequence to date.
+@q [2 marks | Lecture 2 slide 19] Differentiate a rational agent from an omniscient one. Can a rational agent make a mistake?
+A rational agent maximises <b>expected</b> performance using what it has perceived and knows. An omniscient agent knows the <b>actual</b> outcome of its actions in advance, which is impossible.
+A rational agent can be unlucky: a taxi takes the safest known route and an unforeseeable crash delays it. The decision was still rational, because nothing in its percepts could have predicted the crash.
+@q [2 marks] Why does the choice of performance measure matter? Use the vacuum cleaner.
+The performance measure defines what the agent is trying to achieve, so it shapes the behaviour you get. Measured by dirt cleaned in a shift, a vacuum is rewarded for dumping dirt and cleaning it again. Measured by one point per clean square per time step (minus electricity and noise), it is rewarded for keeping the floor clean without wasted moves.
+! Two agents can have the same average cleanliness while one works steadily and one works in bursts with breaks. Which is better depends on the measure you choose.
+@q [4 marks | Past: every midterm] What is PEAS? Why do we specify it before designing an agent?
+PEAS stands for Performance measure, Environment, Actuators, Sensors. It specifies the task environment as fully as possible. It is the first step of designing an agent because it states what success is (P), where the agent works (E), what it can do (A) and what it can sense (S). A missing sensor or actuator is a missing capability: an agent that must avoid blocked corridors needs a sensor to detect blockage.
+~ Do not put the agent's method in P. P is the measurable score of the result, such as safe, fast and low battery use.
+@q [3 marks | Class Test 1] List the seven properties of a task environment and give the easy and hard side of each.
+T| Property | Easy | Hard
+T| Observability | Fully observable | Partially observable
+T| Agents | Single agent | Multi-agent
+T| Outcome | Deterministic | Stochastic
+T| Episodes | Episodic | Sequential
+T| Timing | Static | Dynamic (semi-dynamic: only the score changes with time)
+T| Values | Discrete | Continuous
+T| Rules | Known | Unknown
+! The hardest case is partially observable, multi-agent, stochastic, sequential, dynamic, continuous and unknown. Taxi driving is hard in every way except that the rules are mostly known.
+@q [2 marks | Spring 2026 Q1(a)] A robot arm sorts letters one at a time, and its OCR misreads the district label 15% of the time at random. Why is the environment episodic and stochastic?
+<b>Episodic:</b> each letter is sorted on its own. Where one letter goes does not change the correct bin or the reward for the next letter, so the decisions do not depend on each other.
+<b>Stochastic:</b> the OCR misreads at random 15% of the time, so the same letter, state and action can give different outcomes (+5 or &minus;10). The next state is not fully determined by the current state and the action.
+@q [2 marks | Lecture 2 slide 30] Why is chess with a clock semi-dynamic?
+The board does not change while the player thinks, so the environment is not dynamic. But the player's score depends on time, because the clock runs. When only the performance score changes with time, the environment is semi-dynamic.
+@q [2 marks | Lecture 2 slide 27] Why can an automated car be called a partially competitive multi-agent environment?
+Other drivers are agents whose behaviour affects the car's performance. They cooperate with it (avoiding collisions, keeping lanes) and compete with it (for road space, parking spaces), so the environment is partly cooperative and partly competitive.
+@q [2 marks] Differentiate stochastic from dynamic, and known from observable.
+<b>Stochastic:</b> repeating the same action in the same state does not always give the same result. <b>Dynamic:</b> the world changes while the agent is deliberating. A fair die in a quiet room is stochastic but static.
+<b>Known:</b> the agent knows the rules (how actions change the world). <b>Observable:</b> the agent can see the current state. Poker is known (rules read) but partially observable (hidden cards).
+@q [4 marks | Past: every midterm] What is a search problem? Write the components, and say what a solution and an optimal solution are.
+A search problem has: <b>states</b>, an <b>initial state</b>, <b>actions</b> available in each state, a <b>transition model</b> giving the result of an action, a <b>goal test</b>, and a <b>path cost</b>.
+A <b>solution</b> is a sequence of actions that leads from the initial state to a goal state. An <b>optimal solution</b> is a solution with the lowest path cost.
+@q [2 marks | Lecture 2 slide 5] What is the difference between a world state and a search state?
+The world state contains every detail of the world. The search state keeps only the details needed for planning. For route finding the state is just the position; for eating all dots it is the position plus which dots remain, because the goal depends on the dots. For a battery-limited robot the remaining battery must be in the state.
+@q [3 marks] What are the steps of a problem-solving agent?
+Formulate the goal and the problem, search for a sequence of actions that reaches the goal, then execute the plan. It works in a fully observable, deterministic, known, static, discrete environment, so it can execute the whole plan without new percepts.
+
+@page th-search | Uninformed search | theory for the search algorithms | Complete and optimal, BFS against DFS, tree against graph search, and the properties of UCS, DLS, IDS and bidirectional search, with the reasons examiners want.
+@q [2 marks] Define complete and optimal. What are b, d (or s), m, C* and epsilon?
+<b>Complete:</b> if a solution exists, the algorithm is guaranteed to find one. <b>Optimal:</b> the solution it returns is guaranteed to be the cheapest.
+<b>b</b> is the branching factor (maximum children per node), <b>d</b> or <b>s</b> the depth of the shallowest goal, <b>m</b> the maximum depth of the tree, <b>C*</b> the cost of the optimal solution and <b>&epsilon;</b> the smallest edge cost.
+@q [3 marks] What is the fringe? How does the data structure decide the algorithm?
+The fringe (frontier) is the list of paths that have been generated but not yet expanded. The strategy is the rule for taking one out: a FIFO queue gives BFS, a LIFO stack gives DFS, a priority queue sorted by g gives UCS, by h gives Greedy and by g + h gives A*.
+@q [4 marks] Compare BFS and DFS.
+T| | BFS | DFS
+T| Fringe | FIFO queue | LIFO stack
+T| Expands | Shallowest first | Deepest first
+T| Complete | Yes (finite b) | Only if cycles prevented and depth finite
+T| Optimal | Only if all step costs are equal | No
+T| Time | O(b^s) | O(b^m)
+T| Space | O(b^s), a whole level | O(bm), one path and siblings
+T| Better when | Goal is shallow or the shortest path is needed | Memory is tight or any solution will do, and the tree is deep
+@q [2 marks] Why is DFS not complete? Why is BFS not always optimal?
+<b>DFS</b> can follow one branch forever on an infinite tree, or loop forever on a cycle, so it may never reach a goal that sits on another branch. It is complete only if cycles are prevented and the depth is finite.
+<b>BFS</b> finds the path with the fewest edges, not the lowest cost. It is optimal only when every step costs the same. On Fall 2025 it returns S-C-G with cost 11 while S-A-B-C-G costs 9.
+@q [2 marks | Fall 2025 Q2(b)] Case (i): the shallowest solution is at the leftmost / rightmost node. Which strategy expands the fewest nodes? Case (ii): how do the answers change with infinite depth?
+<b>(i)(a) Leftmost: DFS.</b> It dives straight down the left edge and reaches the goal after about s expansions, while BFS must first expand everything above level s.
+<b>(i)(b) Rightmost: BFS.</b> It stops after finishing level s, while DFS must explore every subtree to the left of the goal down to depth m.
+<b>(ii) Infinite depth:</b> (a) stays DFS, because it still goes straight to the leftmost goal. (b) becomes BFS only, because DFS would follow the first branch downward forever and never return.
+@q [2 marks | Spring 2026 Q2(a, b)] On the printed graph, which algorithm(s) find the least-cost path, and which paths can each algorithm return?
+<b>(b) Only UCS</b> is guaranteed the least-cost path (S-Q-P-R-U-T, cost 13). BFS finds the fewest edges and DFS ignores costs.
+(a) BFS returns S-P-R-T or S-Q-R-T (both have three edges, so the tie-break decides). UCS returns S-Q-P-R-U-T. DFS can return any of the three, depending on how ties are broken.
+@q [3 marks] What is the difference between tree search and graph search? When is graph search unsafe?
+Tree search remembers nothing, so it may expand the same state many times and can loop on cycles. Graph search adds a closed set of expanded states: a path whose last state is already closed is skipped, so each state is expanded at most once.
+Graph search is safe when the first time a state is expanded is by its cheapest path (BFS with equal costs, UCS, A* with a consistent heuristic). It is unsafe for A* with an admissible but inconsistent heuristic, where a cheaper path to a closed state is thrown away (Fall 2025 Q3: cost 7 instead of 6).
+@q [2 marks] Why must the goal test happen when a path is removed from the fringe, not when it is generated?
+A cheaper path to the goal may still be in the fringe. For UCS, S-A-B-G (cost 11) is generated before S-A-B-C-G (cost 9) exists. Only when a goal path reaches the front of the fringe is it certain that nothing cheaper (by the strategy's ordering) remains.
+@q [3 marks] State the properties of UCS and prove that it is optimal.
+Complete if every step cost is at least &epsilon; &gt; 0. Optimal. Time and space O(b^(C*/&epsilon;)). It equals BFS when all step costs are equal, and it is A* with h = 0.
+Proof: paths are removed in non-decreasing g (the fringe is sorted and costs are non-negative). When a goal path with cost g comes out, every path in the fringe costs at least g, and extending a path never lowers its cost, so no cheaper path to the goal exists.
+@q [2 marks | Summer 2026 Q2(b)] Would the algorithm stay the same for minimising steps and for minimising total cost? Justify with the paths of the printed graph.
+<b>No.</b> To minimise the number of edges use BFS or IDS: it returns S-A-D-G with three edges but cost 12. To minimise total cost use UCS: it returns S-A-C-F-G with four edges and cost 7. The two objectives give different paths, so the algorithm must change.
+@q [3 marks] What is depth-limited search? What does it return, and when is it incomplete?
+DLS is depth-first search that does not expand nodes at the limit L. It returns a solution, <b>cutoff</b> (the limit stopped something, so a goal might lie deeper) or <b>failure</b> (nothing was cut off and there is no solution). It is incomplete if the shallowest goal is deeper than L (L &lt; d), and it is not optimal.
+@q [4 marks] Explain iterative deepening search. Why is the repeated work not a problem?
+IDS runs DLS with limits 0, 1, 2, ... until a goal is found, restarting from scratch each time. It finds the shallowest goal like BFS and uses O(bd) memory like DFS, and it is complete; it is optimal only for equal step costs.
+The repeated work is small because most nodes are in the deepest level, which is built only once. With b = 10 and d = 5, IDS generates 123,456 nodes against 111,111 for BFS, about 11% more.
+@q [3 marks] How does bidirectional search work? Give its advantage and its limitations.
+Run one search forward from the start and another backward from the goal, and stop when the two frontiers meet. The advantage is time and space O(b^(d/2)) instead of O(b^d): with b = 10 and d = 6, about 2,000 nodes instead of 1,000,000.
+Limitations: the goal state must be explicit and known (a single state), the actions must be reversible so predecessors can be found, and both frontiers must be stored, so memory is still large.
+@q [3 marks] When would you choose BFS, DFS, UCS or IDS?
+- Shortest path in edges, shallow solution: <b>BFS</b>.
+- Memory very tight, any solution will do: <b>DFS</b>.
+- Different step costs and the cheapest path is needed: <b>UCS</b>.
+- Large space, unknown solution depth, want the shallowest answer with small memory: <b>IDS</b>.
+
+@page th-informed | Informed search | theory for heuristics and best-first search | Heuristics, admissible and consistent, why A* needs each, how Greedy fails, and what IDA*, RBFS and SMA* give up to save memory.
+@q [3 marks] What is a heuristic function? What do g, h and f mean?
+h(n) is an estimate of the cheapest cost from state n to a goal, supplied from problem knowledge. g(n) is the exact cost paid so far from the start to n. f(n) = g(n) + h(n) is the estimated cost of the best solution through n. The goal has h = 0.
+@q [2 marks] Define an admissible heuristic and a consistent heuristic.
+<b>Admissible:</b> h(n) &le; h*(n) for every state, where h* is the true cheapest cost to the goal. It never overestimates.
+<b>Consistent:</b> for every edge u&rarr;v, h(u) &minus; h(v) &le; cost(u, v) (equivalently h(u) &le; cost + h(v)). The estimate never drops by more than the edge costs.
+@q [3 marks] Prove that every consistent heuristic is admissible. Is the reverse true?
+Take a state n with an optimal path n = n0, n1, ..., nk = goal. Applying the edge rule along the path: h(n0) &le; c1 + h(n1) &le; c1 + c2 + h(n2) &le; ... &le; c1 + ... + ck + h(goal) = h*(n), since h(goal) = 0. So h(n) &le; h*(n).
+The reverse is false. Fall 2025 Q3 is admissible but not consistent: on edge A&rarr;B, h(A) &minus; h(B) = 4 &minus; 1 = 3 &gt; cost 1.
+@q [4 marks | Past: Fall 2025 Q3(b)] The printed graph has an admissible but inconsistent heuristic. Will A* graph search be optimal? If not, why?
+<b>No.</b> A* graph search returns S-C-B-G with cost 7, but the optimal path S-A-B-G costs 6.
+The reason is that h is not consistent: on A&rarr;B, h(A) &minus; h(B) = 3 &gt; cost(A, B) = 1. B is first reached through C with g = 4 and put in the closed set. When the cheaper path S-A-B (g = 3) arrives, B is already closed, so it is discarded. A* tree search has no closed set and finds cost 6, since h is admissible.
+@q [2 marks | Past: Spring 2026 Q3(b)] Will A* graph search give the optimal solution on the Spring 2026 graph? What is the reason?
+<b>Yes.</b> The heuristic is consistent: every edge satisfies h(u) &minus; h(v) &le; cost(u, v) (for example S&rarr;C: 8 &minus; 2 = 6 &le; 6, and C&rarr;B: 2 &minus; 1 = 1 &le; 1). With a consistent heuristic A* graph search is optimal, so it returns S-C-D-G with cost 9.
+@q [4 marks] Prove that A* tree search is optimal when h is admissible.
+Suppose A* is about to return a suboptimal goal G' with cost g(G') &gt; C*. Some node n on the optimal path is still in the fringe. Because h is admissible, f(n) = g(n) + h(n) &le; g(n) + h*(n) = C*. But f(G') = g(G') + 0 &gt; C* &ge; f(n). The fringe is sorted by f, so n is taken out before G'. Contradiction, so the first goal taken out is optimal.
+@q [2 marks] Why does A* stop only when the goal is removed from the fringe?
+A cheaper path to the goal might still be in the fringe, with a smaller f. When the goal path reaches the front of an f-sorted fringe with an admissible heuristic, every other path in the fringe has f at least that large, so none can lead to a cheaper solution.
+@q [3 marks] Compare UCS, Greedy best-first and A*.
+T| | UCS | Greedy | A*
+T| Sorts by | g | h | g + h
+T| Looks | backwards only | forwards only | both
+T| Optimal | yes | no | yes (admissible for tree, consistent for graph)
+T| Weakness | explores in all directions | can rush down an expensive path | stores every node
+! On Spring 2026 Q3, Greedy returns S-B-G with cost 14 because h(B) = 1 is smallest, while A* returns S-C-D-G with cost 9.
+@q [2 marks] Why is Greedy best-first search not optimal? Is it complete?
+It ignores the cost already paid, using h alone, so it follows what looks closest to the goal even when that path is expensive. It is not complete in tree search (it can oscillate between two states that both look close); in graph search over a finite space it is complete.
+@q [2 marks] Is h = 0 admissible? Is it useful? What about h = h*?
+h = 0 is admissible (it never overestimates) but useless: A* becomes UCS. h = h* is perfect (A* goes straight to the goal) but computing it is as hard as solving the problem. In practice a good heuristic is close to h* without exceeding it.
+@q [3 marks] How can an admissible heuristic be obtained? What is dominance?
+Solve a <b>relaxed problem</b> (remove a rule) exactly and use its cost as h. For the 8-puzzle, letting tiles jump anywhere gives h1 = misplaced tiles, and letting tiles slide through each other gives h2 = Manhattan distance.
+If h2(n) &ge; h1(n) for all n, h2 <b>dominates</b> h1. Both admissible, so A* with h2 never expands more nodes. The maximum of two admissible heuristics is admissible and dominates both.
+@q [4 marks] What problem do IDA*, RBFS and SMA* solve? Compare them.
+A* stores every generated node, so it runs out of memory before it runs out of time.
+T| | IDA* | RBFS | SMA*
+T| Idea | DFS with an f threshold, raised each round | Recursive best-first with an f limit and backed-up values | A* that drops the worst leaf when memory is full
+T| Memory | O(d) | O(bd) | a fixed limit you choose
+T| Re-expansion | every round, from the root | when it backtracks | when a forgotten branch returns
+T| Optimal | admissible h | admissible h | if the optimal path fits in memory
+@q [3 marks] How does IDA* choose its next threshold, and why?
+It is the smallest f value that was cut off in the failed iteration. A smaller threshold would cut exactly the same nodes and find nothing new; a larger one would admit nodes with a bigger f before the cheaper ones were tried. The first threshold is f(start) = h(start).
+@q [4 marks] In RBFS, what are Best, Alt and f_limit, and why are f values backed up?
+<b>Best</b> is the child with the lowest f, <b>Alt</b> the second lowest, and the limit passed to the next call is <b>min(f_limit, Alt.f)</b>. RBFS goes into Best only while Best.f &le; f_limit.
+When Best.f exceeds the limit the call fails and returns Best.f, which the parent stores as the node's new f (backed up). The subtree is forgotten, but this one number records how good it was, so the search can come back to it if everything else turns out worse. A child's f is max(g + h, f(parent)), so it never looks better than what is already known.
+@q [2 marks | Summer 2026 Q3(c)] Both RBFS and IDA* test whether a generated node is the goal before checking it against the bound. What could go wrong if the goal test were applied only after the bound check?
+The bound only decides whether a node is <b>expanded</b>; a goal has no children to expand. If the goal were tested after the check, a goal whose f is above the current threshold or limit would be cut off instead of recognised. IDA* would then repeat iterations, raising the threshold step by step until it reached f(goal), and RBFS would fail out of a branch that already contained the goal and back up its f. In the deck example the goal (f = 15) is found at threshold 8; with the test after the bound it would not be found until the threshold reached 15.
+@q [3 marks] How does SMA* work? What happens when memory is full?
+SMA* expands the lowest-f leaf as A* does. When memory is full it first deletes the leaf with the highest f, and copies that f onto the parent, so the parent remembers that a forgotten child is worth f. A parent's f is the lowest among its children and its remembered values; if a remembered value becomes the lowest, the forgotten branch is regenerated. It is complete if the shallowest solution fits in memory and optimal if the best solution fits.
+
+@page th-local | Local search | theory for hill climbing and simulated annealing | Where hill climbing fails, why annealing escapes, what temperature does to the probability, and the maximisation against minimisation difference.
+@q [3 marks] How does local search differ from classical search? Give its advantages and disadvantages.
+Classical search keeps paths and returns a path; local search keeps one current state (or a few) and returns a good final state, ignoring the path. <b>Advantages:</b> constant memory, and it works on huge or continuous spaces where systematic search is hopeless. <b>Disadvantages:</b> it is not complete and not optimal: it can stop at a poor state.
+@q [4 marks] Describe hill climbing. What are its problems?
+Hill climbing moves to the best neighbour and stops when no neighbour is strictly better. Problems:
+- <b>Local maximum (minimum):</b> better than all neighbours but not the best, so every move is worse and it stops.
+- <b>Plateau:</b> a flat region with no better neighbour and no direction to go.
+- <b>Ridge:</b> a narrow rising line of local maxima that single moves cannot follow.
+! On random 8-queens boards it succeeds only about 14% of the time.
+@q [3 marks] Name four variants or fixes for hill climbing.
+Sideways moves (accept equal neighbours with a limit, to cross plateaus; 8-queens goes from 14% to 94%), stochastic hill climbing (random choice among uphill moves), first-choice (take the first better random neighbour, for huge neighbourhoods), random restart (restart from a random state when stuck; complete with probability approaching 1), and simulated annealing.
+@q [2 marks | Past: Spring 2026 Q4(c)] Basic hill climbing is applied to a minimisation problem (Figure 4.2, points A to E). Give two scenarios where it has issues.
+- <b>Local minimum at A:</b> the curve rises on both sides of A, so every neighbour has a higher cost and hill climbing stops there, although D is lower (the global minimum).
+- <b>Plateau at E:</b> the curve is flat, so every neighbour has the same value, there is no strictly better neighbour and no direction to move, so it stops or wanders without improving.
+@q [2 marks | Past: Fall 2025 Q4(b)] Which of stochastic hill climbing and simulated annealing can give the best answer for the printed curve?
+<b>Simulated annealing.</b> The start is on the slope of the first, small hill, and the hills get taller to the right. Stochastic hill climbing only moves uphill, so it stops at the first local maximum. Simulated annealing accepts downhill moves with probability e^(dE/T), which is high while T is high, so it can cross the valleys and, with slow cooling, reach the tallest peak. They are not equally good.
+@q [4 marks] Explain simulated annealing: the steps, the formula, and why it works.
+Pick a random neighbour; dE = E(next) &minus; E(current). If it is better, accept it. If it is worse, accept it with probability p = e^(dE/T) for maximisation (e^(&minus;dE/T) for minimisation), by comparing p with a random number N in [0, 1) and accepting when N &lt; p. Then lower T by the schedule.
+It works because accepting some worse moves while T is high lets it escape local optima, and cooling makes it settle into a good region. With slow enough cooling it finds the global optimum with probability approaching 1 (in theory).
+@q [2 marks | Past: Summer 2026 Q4(ii)] If the temperature is gradually decreased, what happens to the probability of accepting a downhill move? Support it with the formula.
+It decreases. For a downhill move dE is negative, so dE/T becomes more negative as T falls and p = e^(dE/T) becomes smaller. With dE = &minus;2: T = 10 gives p = 0.82, T = 5 gives 0.67, T = 1 gives 0.14. As T approaches 0, p approaches 0 and the algorithm behaves like hill climbing, accepting only uphill moves.
+@q [3 marks] What happens when T is very high, and when T is very low?
+Very high T: p is close to 1 for every move, so it accepts almost anything and wanders randomly, ignoring the objective. Very low T: p is close to 0 for every worse move, so it is hill climbing and can be trapped. Annealing uses a high T first and cools gradually to get exploration and then refinement.
+@q [4 marks] What is different when the problem is a minimisation instead of a maximisation?
+- A move is <b>better</b> when dE &lt; 0 (lower cost), not dE &gt; 0, and a better move is always accepted.
+- A worse move has dE &gt; 0 and is accepted with p = e^(&minus;dE/T), not e^(dE/T). In both cases the exponent is negative and p is between 0 and 1.
+- dE is always next minus current, and equal moves (dE = 0) are accepted in both cases.
+- Inverse questions flip accordingly: for a maximisation ask for the largest allowed decrease; for a minimisation ask for the largest allowed increase. The same loss gives the same probability in both.
+@q [3 marks] Why does annealing accept equal moves and worse moves?
+Equal moves let it cross plateaus, where there is no improving neighbour. Worse moves let it leave a local optimum to reach a better one. Both would be impossible for plain hill climbing, which stops at the first state with no strictly better neighbour.
+
+@page th-csp | Constraint satisfaction | theory for CSP | Definitions, why backtracking beats plain search, forward checking against arc consistency, and what MRV, degree and LCV choose.
+@q [3 marks] What is a constraint satisfaction problem? What is a solution?
+A CSP has variables X1...Xn, a domain of allowed values for each variable, and constraints that say which combinations of values are allowed. A solution is a <b>complete</b> (every variable assigned) and <b>consistent</b> (no constraint violated) assignment. Unlike classical search, the path taken is not part of the answer.
+@q [3 marks] Differentiate partial, complete and consistent assignments.
+A partial assignment sets some variables, a complete one sets all of them. An assignment is consistent if it violates no constraint. A solution must be both complete and consistent; a partial assignment can be consistent without being a solution.
+@q [3 marks] How do you draw a constraint graph? What does an independent node mean?
+One node per variable and an edge for each binary constraint between two variables. Nodes are variables, not search states, and edges are restrictions, not moves. A node with no edges (Tasmania) is an independent subproblem that can be solved on its own.
+@q [4 marks] Formulate exam scheduling, Sudoku and n-queens as CSPs.
+T| Problem | Variables | Domains | Constraints
+T| Exam scheduling | One per exam | Time slots | Exams that share students must differ
+T| Sudoku | Each empty cell | 1 to 9 | All different in each row, column and 3x3 box
+T| N-queens | Q1...QN, one per row | Columns 1 to N | Qi &ne; Qj and |Qi &minus; Qj| &ne; |i &minus; j|
+@q [3 marks] Why is backtracking better than plain DFS or BFS on a CSP?
+Assigning variables in a fixed order removes duplicate orderings (n! d^n leaves become d^n), and checking each value against the current assignment makes a branch fail as soon as a constraint is violated instead of at the bottom. It is DFS with one variable per level and fail on violation.
+@q [3 marks] What does it mean to backtrack? What must be restored?
+When a variable has no value left that is consistent, undo the most recent assignment that still has another value to try. If filtering was used, restore every domain value removed by that assignment and by the filtering that followed it, but not values removed by older assignments still on the stack. A value that failed in one context may be legal in another.
+@q [3 marks] What is forward checking?
+After assigning X = v, remove from the domains of X's unassigned neighbours every value that conflicts with v. If any domain becomes empty, undo X = v immediately. It only looks from the assigned variable to its unassigned neighbours.
+@q [4 marks] What is arc consistency? Explain AC-3.
+An arc X&rarr;Y is consistent if every value of X has at least one supporting value in Y satisfying the constraint. REVISE(X, Y) deletes the unsupported values from X.
+AC-3: put every directed arc in a queue; pop X&rarr;Y and revise; if D(X) becomes empty, fail; if D(X) shrank, add arcs Z&rarr;X for the other neighbours Z of X; repeat until the queue is empty.
+! Arc consistency does not guarantee a solution: a two-colour triangle with all domains {R, G} is arc-consistent but cannot be coloured.
+@q [3 marks] Differentiate forward checking from arc consistency. Why can AC-3 detect more failures?
+Forward checking only checks constraints between the newly assigned variable and its unassigned neighbours. AC-3 also checks arcs between unassigned variables and propagates every domain reduction. On the triangle with A = R and domains {R, G}, FC leaves B = {G} and C = {G} (neither empty), while AC-3 finds B has no support in C and fails at once. AC-3 costs more per step but often avoids deeper search.
+@q [4 marks] What are MRV, the degree heuristic and LCV? Which chooses a variable and which a value?
+<b>MRV</b> (minimum remaining values) chooses the <b>variable</b> with the fewest legal values left, to fail fast. <b>Degree</b> breaks MRV ties by choosing the variable with the most constraints on other unassigned variables (SA in Australia). <b>LCV</b> (least constraining value) chooses the <b>value</b> that rules out the fewest values in the neighbours' domains, to keep options open.
+~ MRV and degree choose variables. Only LCV chooses a value.
+@q [2 marks] Why choose the most constrained variable but the least constraining value?
+For a variable you want to find failure as early as possible, so you pick the one most likely to fail (fail first). For a value you only need one solution, so you pick the one that leaves the most freedom to the other variables (succeed first).
+@q [3 marks] Name three kinds of constraints and three kinds of domains.
+Constraints: unary (one variable), binary (two variables, the edges of the graph), higher-order (three or more, such as an all-different or a cryptarithmetic column); also soft constraints, which are preferences with a cost. Domains: discrete finite (colours, Booleans), discrete infinite (integers), continuous (real-valued times).
+
+@page th-games | Adversarial search | theory for minimax and alpha-beta | What a game is, why minimax is optimal only against a perfect opponent, why alpha-beta never changes the answer, and when it prunes nothing.
+@q [3 marks] What is adversarial search? How does it differ from classical search?
+Adversarial search (game playing) is search where another agent with conflicting goals chooses every second move. Classical search finds a path for a single decision-maker; a game needs a <b>strategy</b>, a reply to every legal opponent move, because the opponent may ruin any plan.
+@q [3 marks] What kind of game does minimax apply to? Define zero-sum.
+Two-player, turn-taking, deterministic, fully observable, zero-sum games such as chess and tic-tac-toe. Zero-sum means one player's gain is exactly the other's loss, so the utilities are equal and opposite (+1 win, &minus;1 loss, 0 draw). Poker (hidden information) and backgammon (chance) are outside this model.
+@q [3 marks] Write the six parts of a game as a search problem.
+Initial state, PLAYER(s) (whose turn: MAX or MIN), ACTIONS(s) (legal moves), RESULT(s, a) (the position after a move), TERMINAL-TEST(s) (is the game over), and UTILITY(s, p) (the final score for player p). Utilities are always written from MAX's point of view.
+@q [3 marks] How does minimax work? State its properties.
+The value of a terminal node is its utility; a MAX node takes the maximum of its children, a MIN node takes the minimum. Values are computed depth-first, from the leaves up. The best guaranteed outcome is chosen, not the best imaginable one.
+T| Property | Value
+T| Complete | Yes, if the tree is finite
+T| Optimal | Yes, against an optimal opponent
+T| Time | O(b^m)
+T| Space | O(bm)
+@q [2 marks | Past: Fall 2025 Q5(b)] Does MinMax always provide an optimal solution? If not, give an example.
+<b>No.</b> Minimax is optimal only against an optimal opponent and only when it searches to the end of the game. It guarantees the best worst case, not the best result against a weak player. In the Fall 2025 tree, minimax sends MAX to the right (value 5) assuming MIN plays perfectly; if MIN blundered in the left branch and chose 6 instead of 4, going left would have given MAX 6, more than 5. A depth-limited search is also only as good as its evaluation function.
+@q [1 mark | Games deck slide 43(a)] Minimax cannot reach the leaves when depth and branching factor are large. How can its performance be improved?
+Cut the search off at a fixed depth and score the positions there with a heuristic evaluation function instead of the true utility, and use alpha-beta pruning with good move ordering to skip branches that cannot change the decision.
+@q [3 marks] What is an evaluation function? How is it different from a utility function?
+An evaluation function estimates how good a non-terminal position is, so search can stop at a depth limit. A utility function is the exact payoff of a true terminal state. Example: Eval = MAX's material minus MIN's material (pawn 1, knight or bishop 3, rook 5, queen 9). It is only an estimate, so depth-limited minimax loses the guarantee of optimal play.
+@q [4 marks] Explain alpha-beta pruning: what alpha and beta mean, and when to prune.
+&alpha; is the best value MAX can already guarantee on the path to this node (starts at &minus;&infin;, only rises, updated at MAX nodes). &beta; is the best value MIN can already guarantee (starts at +&infin;, only falls, updated at MIN nodes). Both are passed down; values are returned up. Prune the remaining children as soon as <b>&alpha; &ge; &beta;</b> (equality counts): at a MAX node when v &ge; &beta;, at a MIN node when v &le; &alpha;. v is separate: it is the node's own minimax value so far.
+@q [2 marks | Past: Summer 2026 Q5(b)] Does alpha-beta pruning change the decision obtained by minimax without pruning? Explain.
+<b>No.</b> Alpha-beta only skips branches that provably cannot influence the root decision, because they are already worse for the player choosing than an option found earlier. It returns the same root value and an optimal move (ties may allow a different, equally good move). It saves time, not correctness. A value returned at a cutoff is only a bound, which is enough to reject that branch.
+@q [1 mark | Past: Spring 2026 Q5(b)] Is it possible to have no pruning at all in alpha-beta? When does this happen?
+<b>Yes.</b> When the children are ordered worst-first: at every MAX node the best child comes last and at every MIN node the best (smallest) child also comes last. Then &alpha; and &beta; never cross. Example: MAX root with left MIN (3, 5) and right MIN (8, 7): after the left, &alpha; = 3, and at the right &beta; becomes 8 then 7, never &le; 3, so every leaf is read.
+@q [3 marks] How does move ordering affect alpha-beta? State the best and worst case complexity.
+Ordering changes how much is pruned, never the answer. With perfect ordering (best moves first: highest at MAX nodes, lowest at MIN nodes) alpha-beta examines about O(b^(m/2)) nodes, so it can search twice as deep in the same time. With the worst ordering nothing is pruned and it is O(b^m), the same as minimax. Space is O(bm) in both.
+@q [2 marks] If the root is a MIN node, what changes in alpha-beta?
+Nothing in the algorithm. The root still starts with &alpha; = &minus;&infin; and &beta; = +&infin;; the levels alternate starting with MIN, so the first level is MAX. Read the level labels on the paper and give each node its type by its depth. In Summer 2026 Q5 the root A is MIN, and the answer is 2.

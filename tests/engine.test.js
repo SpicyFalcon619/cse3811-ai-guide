@@ -19,6 +19,9 @@ const cases = [
   ['tA', 'GREEDY', 'tree', 'S-C-E-G', 9],
   ['tR', 'RBFS', 'tree', 'A-D-F-G', 15],      // teacher's and deck's RBFS example
   ['tI', 'IDASTAR', 'tree', 'S-A-C-G', 10],   // teacher's IDA* example
+  ['ct2', 'RBFS', 'tree', 'S-B-E-G', 10],     // Class Test 2, official solution
+  ['ct2', 'IDASTAR', 'tree', 'S-B-E-G', 10],
+  ['ct2', 'ASTAR', 'tree', 'S-B-E-G', 10],
   ['q253u', 'DLS', 'tree', 'S-C-G', 11, { limit: 2 }],        // depth-limited, limit 2
   ['q253u', 'DLS', 'tree', 'S-A-B-G', 11, { limit: 3 }],      // a bigger limit, still not the cheapest
   ['q253u', 'DLS', 'tree', 'S-A-B-C-G', 9, { limit: 4 }],

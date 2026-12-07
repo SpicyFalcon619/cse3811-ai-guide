@@ -36,6 +36,9 @@ var GRAPHS = {
   s18: { name: 'Slide 18: is A* optimal?', dir: true, start: 'S', goal: 'G', vb: '0 0 420 200', inf: true,
     nodes: { S: [50, 140, 7], A: [210, 45, 6], G: [370, 140, 0] },
     edges: [['S', 'A', 1], ['A', 'G', 3], ['S', 'G', 5]] },
+  ct2: { name: 'Class Test 2, Q1', dir: true, start: 'S', goal: 'G', vb: '0 0 440 260', inf: true,
+    nodes: { S: [45, 130, 9], A: [160, 45, 5], B: [160, 130, 5], C: [160, 215, 6], D: [285, 70, 6], E: [285, 190, 3], G: [395, 130, 0] },
+    edges: [['S', 'A', 4], ['S', 'B', 5], ['S', 'C', 6], ['A', 'D', 3], ['B', 'D', 4], ['B', 'E', 2], ['C', 'E', 4], ['D', 'G', 6], ['E', 'G', 3]] },
   tSM: { name: 'Teacher and deck: SMA* example', dir: false, start: 'S', goal: 'G', vb: '0 0 360 250', inf: true,
     nodes: { S: [50, 125, 3], A: [180, 40, 0], B: [180, 125, 2], C: [180, 210, 1], G: [310, 125, 0] },
     edges: [['S', 'A', 4], ['S', 'B', 3], ['S', 'C', 5], ['A', 'G', 2], ['B', 'G', 2], ['C', 'G', 1]] }

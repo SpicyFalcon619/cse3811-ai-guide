@@ -1,0 +1,171 @@
+<!--@local-->
+<section class="lesson deep" data-deep="local">
+<div class="ls-bar"><b>Full lesson</b><span>about 15 minutes &middot; when to stop caring about the path, and how to read a landscape</span></div>
+<div class="ls-grid"><div class="ls-main">
+<div class="beat"><span class="bn">1</span><div><h3>Two different questions</h3>
+<table class="ls-t wrap"><thead><tr><th></th><th>Classical search (BFS to A*)</th><th>Local search</th></tr></thead><tbody>
+<tr><td>What is the answer?</td><td>A <b>path</b> from start to goal</td><td>A good <b>final state</b></td></tr>
+<tr><td>What is remembered?</td><td>A fringe of paths, maybe a closed set</td><td><b>One</b> current state (sometimes a few)</td></tr>
+<tr><td>Memory</td><td>Large</td><td>Almost none (constant)</td></tr>
+<tr><td>Typical use</td><td>Route finding, puzzles</td><td>8-queens, timetables, circuit layout, travelling-salesperson tours, tuning parameters</td></tr>
+<tr><td>Guarantees</td><td>Complete, maybe optimal</td><td>None: it may stop at a poor state</td></tr></tbody></table>
+<p>For 8-queens nobody asks <i>how</i> you moved the queens, only for the final board. The classical machinery would waste memory on paths nobody wants.</p></div></div>
+<div class="beat"><span class="bn">2</span><div><h3>Four ingredients</h3>
+<div class="ls-gh"><div><b>State</b><span>a complete candidate answer, probably bad at first. 8-queens: all eight queens on the board.</span></div><div><b>Neighbours</b><span>states reached by one small change. 8-queens (one queen per column): move one queen within its column. 8 &times; 7 = 56 neighbours.</span></div><div><b>Objective</b><span>a score to maximise (profit, height) or a cost to minimise (8-queens: h = pairs of queens attacking each other).</span></div><div><b>Stopping rule</b><span>no better neighbour (hill climbing) or a cooling schedule ends (annealing).</span></div></div></div></div>
+<div class="beat"><span class="bn">3</span><div><h3>Counting h on 8-queens (and on 4-queens)</h3>
+<p>h counts <b>pairs</b> of queens that attack each other, each pair once. Two queens attack if they share a row or a diagonal (one per column already rules out columns). A smaller version with 4 queens, written as the row of each column: <b>(2, 4, 2, 1)</b>.</p>
+<!--VIS:queens4-->
+<table class="ls-t"><thead><tr><th>Pair of columns</th><th>Rows</th><th>Attack?</th></tr></thead><tbody>
+<tr><td>1, 2</td><td>2, 4</td><td>no (rows differ by 2, columns by 1)</td></tr><tr><td>1, 3</td><td>2, 2</td><td><b>yes</b>, same row</td></tr><tr><td>1, 4</td><td>2, 1</td><td>no</td></tr>
+<tr><td>2, 3</td><td>4, 2</td><td>no</td></tr><tr><td>2, 4</td><td>4, 1</td><td>no</td></tr><tr><td>3, 4</td><td>2, 1</td><td><b>yes</b>, diagonal (1 apart in both)</td></tr></tbody></table>
+<p>So h = 2. Diagonal test: |row difference| = |column difference|. The 8-queens search space has 8<sup>8</sup> &approx; 16.7 million states, far fewer than choosing any 8 of 64 squares (about 4.4 billion). The goal is h = 0.</p></div></div>
+<div class="beat"><span class="bn">4</span><div><h3>The landscape and its named features</h3>
+<!--VIS:landscape-->
+<p>Line the states up and plot the score as height. Local search is a hiker in thick fog who can feel only the ground at their feet.</p>
+<table class="ls-t wrap"><thead><tr><th>Feature</th><th>What it looks like</th><th>Effect on hill climbing</th></tr></thead><tbody>
+<tr><td>Global maximum</td><td>The highest point</td><td>The goal</td></tr>
+<tr><td>Local maximum</td><td>Higher than all neighbours, lower than the global peak</td><td>Gets stuck: every move goes down</td></tr>
+<tr><td>Plateau</td><td>A flat region</td><td>No direction to move: stops or wanders</td></tr>
+<tr><td>Shoulder</td><td>A flat region with a way up at one end</td><td>Progress is possible if it can cross the flat part</td></tr>
+<tr><td>Ridge</td><td>A narrow line of rising points, but every single move goes down</td><td>Hard to climb with one-step moves</td></tr></tbody></table>
+<p>For a <b>minimisation</b> problem (h, cost) the same shapes are turned upside down: local <b>minimum</b>, valley, and so on. Spring 2026 Q4(c) uses this: &ldquo;a basic Hill Climbing algorithm is applied to a minimization problem&rdquo;, so the trap is a local minimum, not a local maximum.</p></div></div>
+<div class="beat"><span class="bn">5</span><div><h3>When to use local search, and when not</h3>
+<ul><li><b>Use</b> when the path is irrelevant and the state space is huge, infinite or continuous (the answer is a configuration).</li><li><b>Avoid</b> when you need a guarantee of the best answer, or when the path itself is the answer.</li><li>It is the right tool for <b>optimisation</b>: find the best state according to an objective, not reach a goal state.</li></ul>
+<p class="note"><b class="k">LINK</b>CSP min-conflicts (the next chapter) is local search applied to constraint problems: start with a full assignment and repair conflicts one variable at a time.</p></div></div>
+</div><aside class="ls-side">
+<div class="ls-card"><b>Say it in one breath</b><p>Keep one state, move to better neighbours, care only about the final state.</p></div>
+<div class="ls-card"><b>8-queens</b><p>State: 8 queens one per column. 56 neighbours. h = attacking pairs. Goal h = 0.</p></div>
+<div class="ls-card"><b>Max vs min</b><p>Higher is better for a score; lower is better for a cost like h.</p></div>
+</aside></div>
+<div class="ls-check"><b class="k">Check yourself</b>
+<details><summary>Why 56 neighbours in 8-queens?</summary><p>Each of the 8 queens can move to any of the 7 other squares in its column: 8 &times; 7 = 56.</p></details>
+<details><summary>Is a plateau a problem for minimisation as well?</summary><p>Yes. A flat region of equal cost has no improving neighbour, so basic hill climbing stops there.</p></details>
+</div></section>
+
+<!--@hill-->
+<section class="lesson deep" data-deep="hill">
+<div class="ls-bar"><b>Full lesson</b><span>about 20 minutes &middot; a full 8-queens run, all the variants, and the statistics</span></div>
+<div class="ls-grid"><div class="ls-main">
+<div class="beat"><span class="bn">1</span><div><h3>The algorithm, with the stopping rule made precise</h3>
+<ol class="ls-ol"><li>current = start state.</li><li>Evaluate all neighbours. Let best = the neighbour with the best score (ties: a fixed rule, e.g. column first, then row).</li><li>If best is <b>not strictly better</b> than current, stop: return current.</li><li>Otherwise current = best; go to step 2.</li></ol>
+<p>&ldquo;Strictly better&rdquo; matters. An equal neighbour does not count, so on a plateau the strict version stops. This is <b>steepest-ascent</b> (also called greedy local search: it never looks back and never plans ahead).</p></div></div>
+<div class="beat"><span class="bn">2</span><div><h3>A real run: 8-queens from the guide&rsquo;s example board</h3>
+<p>Rows of the queens by column: (5, 6, 7, 4, 5, 6, 7, 6), so h = 17. At each step the algorithm tries all 56 moves and takes the lowest h (ties: column first, then row).</p>
+<table class="ls-t"><thead><tr><th>Step</th><th>Rows by column</th><th>h</th><th>Best neighbour h</th><th>Move</th></tr></thead><tbody>
+<tr><td>0</td><td>5 6 7 4 5 6 7 6</td><td>17</td><td>12</td><td>column 2 &rarr; row 1</td></tr>
+<tr><td>1</td><td>5 1 7 4 5 6 7 6</td><td>12</td><td>7</td><td>column 5 &rarr; row 2</td></tr>
+<tr><td>2</td><td>5 1 7 4 2 6 7 6</td><td>7</td><td>3</td><td>column 7 &rarr; row 8</td></tr>
+<tr><td>3</td><td>5 1 7 4 2 6 8 6</td><td>3</td><td>2</td><td>column 1 &rarr; row 3</td></tr>
+<tr><td>4</td><td>3 1 7 4 2 6 8 6</td><td>2</td><td>1</td><td>column 6 &rarr; row 5</td></tr>
+<tr class="win"><td>5</td><td>3 1 7 4 2 5 8 6</td><td>1</td><td>no better neighbour</td><td>stop</td></tr></tbody></table>
+<p>It stops at <b>h = 1</b>, a local minimum: one pair of queens still attacks and no single move reduces it. The goal is h = 0, so hill climbing <b>failed</b> even though it got very close. Fixes: sideways moves, restarts, or annealing.</p>
+<p>One trick for speed: moving one queen changes only the conflicts involving it, so h(new) = h(old) &minus; (old conflicts of that queen) + (new conflicts of that queen).</p></div></div>
+<div class="beat"><span class="bn">3</span><div><h3>How often it fails (textbook figures for 8-queens)</h3>
+<table class="ls-t wrap"><thead><tr><th>Variant</th><th>Success</th><th>Typical cost</th></tr></thead><tbody>
+<tr><td>Steepest ascent from a random board</td><td>about 14%</td><td>about 4 steps when it succeeds, 3 when it gets stuck</td></tr>
+<tr><td>With sideways moves (limit 100)</td><td>about 94%</td><td>about 21 steps on success, 64 on failure</td></tr>
+<tr><td>Random restart</td><td>approaches 100%</td><td>if each run succeeds with probability p, expect 1/p runs; for p = 0.14, about 7 runs, roughly 22 steps in all</td></tr></tbody></table>
+<p>It is fast but unreliable. For 8-queens with 8<sup>8</sup> &approx; 17 million states, finding the goal in about 4 steps is impressive; getting stuck 86% of the time is not.</p></div></div>
+<div class="beat"><span class="bn">4</span><div><h3>The variants, and what problem each fixes</h3>
+<table class="ls-t wrap"><thead><tr><th>Variant</th><th>How it moves</th><th>Fixes / helps</th></tr></thead><tbody>
+<tr><td>Steepest ascent</td><td>Best of all neighbours</td><td>The basic algorithm</td></tr>
+<tr><td>First-choice</td><td>Generates neighbours at random, takes the first that is better</td><td>Huge neighbourhoods (thousands of moves)</td></tr>
+<tr><td>Stochastic</td><td>Picks randomly among uphill moves, steeper ones more likely</td><td>Slower but sometimes finds better peaks</td></tr>
+<tr><td>Sideways moves</td><td>Accepts an equal neighbour, with a limit on how many in a row</td><td>Plateaus and shoulders (but the limit stops infinite wandering on a true flat plateau)</td></tr>
+<tr><td>Random restart</td><td>Start again from a random state when stuck; keep the best result</td><td>Local maxima. Complete with probability approaching 1</td></tr>
+<tr><td>Simulated annealing</td><td>Sometimes accepts a worse neighbour</td><td>Local maxima, by design (next page)</td></tr></tbody></table></div></div>
+<div class="beat"><span class="bn">5</span><div><h3>Worked: a small graph, by hand</h3>
+<p>Maximise. S = 3 connects to A = 5 and B = 8; A connects to C = 20; B connects to D = 12 and E = 10. Start at S. Neighbours of S: A (5), B (8). Best is B (8 &gt; 3): move. Neighbours of B: S (3), D (12), E (10). Best is D (12): move. D&rsquo;s only neighbour is B (8), worse: <b>stop at D = 12</b>. The global maximum is C = 20 (via A), but to reach it you would have to go from S to the <i>lower</i> A first. Hill climbing took the larger immediate improvement and ended on a local maximum.</p></div></div>
+<div class="beat"><span class="bn">6</span><div><h3>Answering &ldquo;where does it go wrong?&rdquo; (Spring 2026 Q4(c))</h3>
+<p>Printed: &ldquo;In Figure 4.2, a basic Hill Climbing algorithm is applied to a minimization problem. Using node annotations, provide any two scenarios where the algorithm may encounter issues.&rdquo; Choose two from the curve and <b>name the labelled points</b>: a <b>local minimum</b> (the bottom of a valley that is not the lowest valley), a <b>plateau</b> (the flat stretch where every neighbour is equal, so there is no improving direction), or a poor starting position that slides into the nearest valley. Always connect the point to its failure: &ldquo;at A the curve rises on both sides, so every neighbour is worse and hill climbing stops, although D is lower.&rdquo;</p></div></div>
+</div><aside class="ls-side">
+<div class="ls-card"><b>Mantra</b><p>Best neighbour, strictly better, stop when none.</p></div>
+<div class="ls-card"><b>Three failures</b><p>Local maximum or minimum, plateau, ridge.</p></div>
+<div class="ls-card"><b>Fixes</b><p>Sideways moves, stochastic or first-choice, random restart, annealing.</p></div>
+</aside></div>
+<div class="ls-check"><b class="k">Check yourself</b>
+<details><summary>Why does restarting help even though each run is unchanged?</summary><p>Each run starts in a different part of the landscape. Different starts end on different peaks, so enough restarts will probably hit the global one.</p></details>
+<details><summary>What does the 8-queens run above show about h = 1?</summary><p>It is a local minimum: every single move gives h &ge; 1, yet the goal is h = 0.</p></details>
+</div></section>
+
+<!--@anneal-->
+<section class="lesson deep" data-deep="anneal">
+<div class="ls-bar"><b>Full lesson</b><span>about 30 minutes &middot; every calculation the three midterms asked, from scratch</span></div>
+<div class="ls-grid"><div class="ls-main">
+<div class="beat"><span class="bn">1</span><div><h3>The one-step rule</h3>
+<ol class="ls-ol"><li>Pick a neighbour (the questions give the order, usually alphabetical, one per time step).</li><li><b>&Delta;E = E(neighbour) &minus; E(current)</b>. Always next minus current.</li><li>For a <b>maximisation</b> problem: &Delta;E &gt; 0 means better, so <b>accept always</b>. &Delta;E &lt; 0 means worse: accept with probability <b>p = e<sup>&Delta;E/T</sup></b>.</li><li>For a <b>minimisation</b> problem: &Delta;E &lt; 0 means better (lower cost), accept always. &Delta;E &gt; 0 means worse: <b>p = e<sup>&minus;&Delta;E/T</sup></b>.</li><li>To <b>decide</b> a worse move, compare with a random number N in [0, 1): <b>accept if N &lt; p</b>, reject otherwise. (If a question says N &le; p, follow the question.)</li><li>Lower T by the schedule and repeat.</li></ol>
+<p>In both cases a worse move has a probability between 0 and 1. If you get p &gt; 1, you have the sign wrong or the move is actually better.</p>
+<p>Why does &ldquo;N &lt; p&rdquo; give the right chance? N is uniform on [0, 1), so the chance that N is below p equals p. If p = 0.70, the interval [0, 0.70) is 70% of all values.</p></div></div>
+<div class="beat"><span class="bn">2</span><div><h3>How p behaves: two rules from one table</h3>
+<!--VIS:p_curves-->
+<table class="ls-t"><thead><tr><th>Loss</th><th>T</th><th>p</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>4</td><td>100</td><td>0.9608</td><td>almost always accepted</td></tr><tr><td>4</td><td>10</td><td>0.6703</td><td>often</td></tr><tr><td>4</td><td>5</td><td>0.4493</td><td>sometimes</td></tr><tr><td>4</td><td>2</td><td>0.1353</td><td>rarely</td></tr><tr><td>4</td><td>1</td><td>0.0183</td><td>almost never</td></tr></tbody></table>
+<p><b>Rule 1:</b> for a fixed loss, lower T means lower p. <b>Rule 2:</b> at a fixed T, a bigger loss means lower p. As T &rarr; 0 every worse move has p &rarr; 0 and annealing turns into hill climbing. As T &rarr; &infin; every move has p &rarr; 1 and it wanders randomly.</p></div></div>
+<div class="beat"><span class="bn">3</span><div><h3>Maximisation or minimisation: what to check, side by side</h3>
+<p>The algorithm is the same. Only the meaning of &ldquo;better&rdquo; and the sign inside the exponent change. Always <b>read the first line of the question</b>: is the number a <i>score to push up</i> (maximisation: utility, energy of food, profit) or a <i>cost to push down</i> (minimisation: h in 8-queens, distance, error)? Then use one subtraction for both: <b>&Delta;E = E(next) &minus; E(current)</b>.</p>
+<!--VIS:sa_flow-->
+<table class="ls-t wrap"><thead><tr><th>&Delta;E</th><th>Maximisation (score)</th><th>Minimisation (cost)</th></tr></thead><tbody>
+<tr><td>&Delta;E &gt; 0</td><td><b>Improvement.</b> Accept, no random number.</td><td><b>Worse.</b> Compute p = e<sup>&minus;&Delta;E/T</sup>, compare with N.</td></tr>
+<tr><td>&Delta;E = 0</td><td>Equal: accept (this is how it crosses plateaus).</td><td>Equal: accept.</td></tr>
+<tr><td>&Delta;E &lt; 0</td><td><b>Worse.</b> Compute p = e<sup>&Delta;E/T</sup>, compare with N.</td><td><b>Improvement.</b> Accept, no random number.</td></tr>
+<tr><td>Probability of a worse move</td><td class="m">p = e<sup>&Delta;E/T</sup></td><td class="m">p = e<sup>&minus;&Delta;E/T</sup></td></tr></tbody></table>
+<p>In both columns the exponent for a worse move is <b>negative</b>, so p is between 0 and 1. If you get p &gt; 1, you picked the wrong formula for the problem type or the move was actually an improvement.</p>
+<div class="ls-gh"><div><b>1. Type</b><span>Score (max) or cost (min)? Check the first sentence and any word like &ldquo;minimise&rdquo;, &ldquo;error&rdquo;, &ldquo;conflicts&rdquo;.</span></div><div><b>2. Sign of &Delta;E</b><span>next &minus; current, always in that order.</span></div><div><b>3. Better?</b><span>Max: &Delta;E &gt; 0. Min: &Delta;E &lt; 0. If better, stop: accept.</span></div><div><b>4. Worse: p</b><span>Max: e<sup>&Delta;E/T</sup>. Min: e<sup>&minus;&Delta;E/T</sup>. Use T at that time step.</span></div><div><b>5. Compare</b><span>Accept if N &lt; p (the paper&rsquo;s rule), else reject and stay.</span></div></div>
+<p><b>The same loss gives the same chance in both types.</b> A drop of 2 in a score and a rise of 2 in a cost are equally bad.</p>
+<table class="ls-t wrap"><thead><tr><th>Case</th><th>Current &rarr; next</th><th>&Delta;E</th><th>T</th><th>Better?</th><th>p</th><th>N</th><th>Result</th></tr></thead><tbody>
+<tr><td>Max</td><td>10 &rarr; 8</td><td>&minus;2</td><td>4</td><td>no</td><td>e<sup>&minus;2/4</sup> = 0.6065</td><td>0.40</td><td>0.40 &lt; 0.6065: accept (with N = 0.80: reject)</td></tr>
+<tr><td>Min</td><td>10 &rarr; 12</td><td>+2</td><td>4</td><td>no</td><td>e<sup>&minus;2/4</sup> = 0.6065</td><td>0.40</td><td>0.40 &lt; 0.6065: accept (same chance)</td></tr>
+<tr><td>Max</td><td>10 &rarr; 15</td><td>+5</td><td>4</td><td><b>yes</b></td><td>not needed</td><td>&ndash;</td><td>accept</td></tr>
+<tr><td>Min</td><td>10 &rarr; 5</td><td>&minus;5</td><td>4</td><td><b>yes</b></td><td>not needed</td><td>&ndash;</td><td>accept</td></tr></tbody></table>
+<p><b>First accepted neighbour, both types</b> (T = 4, current 10, neighbours checked in alphabetical order):</p>
+<table class="ls-t wrap"><thead><tr><th>Max: node (E)</th><th>&Delta;E</th><th>p</th><th>N</th><th>Decision</th><th>Min: node (E)</th><th>&Delta;E</th><th>p</th><th>N</th><th>Decision</th></tr></thead><tbody>
+<tr><td>B (6)</td><td>&minus;4</td><td>0.3679</td><td>0.50</td><td>reject</td><td>B (14)</td><td>+4</td><td>0.3679</td><td>0.50</td><td>reject</td></tr>
+<tr><td>C (8)</td><td>&minus;2</td><td>0.6065</td><td>0.40</td><td><b>accept</b></td><td>C (12)</td><td>+2</td><td>0.6065</td><td>0.40</td><td><b>accept</b></td></tr>
+<tr><td>D (15)</td><td colspan="4">not checked, although it is the best</td><td>D (5)</td><td colspan="4">not checked, although it is the best</td></tr></tbody></table>
+<p>If the question asks for the <b>first accepted</b> neighbour, stop at C. If it is a continuing run, C becomes the current state and the next candidate is compared with C&rsquo;s value.</p>
+<p><b>Inverse questions, both types.</b> Write p with the numbers you know, take the natural log, solve, and read the inequality from the question:</p>
+<table class="ls-t wrap"><thead><tr><th>Find</th><th>Maximisation</th><th>Minimisation</th></tr></thead><tbody>
+<tr><td>Minimum T, current 20, worse neighbour 15, p &ge; 0.50</td><td>&Delta;E = &minus;5: 0.50 = e<sup>&minus;5/T</sup>, T = &minus;5/ln 0.50 = 7.21, so minimum whole T = <b>8</b></td><td>current 15, next 20: &Delta;E = +5: 0.50 = e<sup>&minus;5/T</sup>: the same T = 7.21, so <b>8</b></td></tr>
+<tr><td>Largest allowed change at T = 10, p &ge; 0.90, state value 107</td><td>Largest <b>decrease</b>: &Delta;E/10 &ge; ln 0.90, &Delta;E &ge; &minus;1.054. New energy &ge; 105.95; whole numbers: &ge; 106</td><td>Largest <b>increase</b>: &minus;&Delta;E/10 &ge; ln 0.90, &Delta;E &le; +1.054. New cost &le; 108.05; whole numbers: &le; 108</td></tr></tbody></table>
+<p><b>Time-dependent T and N</b> (like Fall 2025): start A = 10, maximisation, T(t) = 6 &minus; t, N = 0.5. At t = 0, B = 4: T = 6, &Delta;E = &minus;6, p = e<sup>&minus;1</sup> = 0.3679, N &gt; p, reject. At t = 1, C = 8: T = 5, &Delta;E = &minus;2, p = e<sup>&minus;0.4</sup> = 0.6703, N &lt; p, accept. Check whether the question starts counting at t = 0 or t = 1, and use the T and N of <b>that</b> step, not the previous one.</p>
+<p class="note"><b class="k">PAST PAPERS</b>All three midterm annealing questions (Fall 2025, Spring 2026, Summer 2026) are <b>maximisation</b>. The Spring 2026 hill-climbing question (4c) is <b>minimisation</b>. A minimisation annealing question uses the second column of the tables above.</p></div></div>
+
+<div class="beat"><span class="bn">4</span><div><h3>Fall 2025 Q4(a), line by line</h3>
+<p>Printed: &ldquo;Santa Claus is currently at node A &hellip; He used an objective function &hellip; The Temperature at time-step t is T = t &minus; 2t&sup2; + 67. The Random Generator &hellip; N = |cos(185 + 2.7t)| &hellip; cosine is in degrees &hellip; Starting from t = 0, one neighbour is selected for calculation for each time-step (including t = 0) according to the alphabetical order. Which node will he decide to travel to first and at what time-step? Show your calculations.&rdquo; The figure shows A = 22 with neighbours P 17, Q 13, R 20, S 9, T 25, U 21, V 11, W 13.</p>
+<table class="ls-t"><thead><tr><th>t</th><th>Node</th><th>&Delta;E</th><th>T</th><th>p</th><th>N</th><th>Decision</th></tr></thead><tbody>
+<tr><td>0</td><td>P (17)</td><td>&minus;5</td><td>67</td><td>e<sup>&minus;5/67</sup> = 0.928</td><td>|cos 185&deg;| = 0.996</td><td>N &gt; p: reject</td></tr>
+<tr><td>1</td><td>Q (13)</td><td>&minus;9</td><td>66</td><td>0.873</td><td>|cos 187.7&deg;| = 0.991</td><td>reject</td></tr>
+<tr><td>2</td><td>R (20)</td><td>&minus;2</td><td>61</td><td>0.968</td><td>|cos 190.4&deg;| = 0.984</td><td>reject</td></tr>
+<tr><td>3</td><td>S (9)</td><td>&minus;13</td><td>52</td><td>0.779</td><td>|cos 193.1&deg;| = 0.974</td><td>reject</td></tr>
+<tr class="win"><td>4</td><td>T (25)</td><td>+3</td><td>39</td><td>better: always</td><td>not needed</td><td>accept</td></tr></tbody></table>
+<p><b>Santa travels to T, decided at t = 4.</b> Two details to write: T at t = 4 is 4 &minus; 32 + 67 = 39, and U, V, W are never checked because the first acceptance ends the question. Note that the neighbours of a better value (T) are accepted without any random test.</p></div></div>
+<div class="beat"><span class="bn">5</span><div><h3>Spring 2026 Q4(a) and (b)</h3>
+<p>Printed: &ldquo;&hellip; maximization &hellip; Temperature is T = 2 Unit. RNG = |sin(25 + 5t)| &hellip; A is the current node at t = 0. For each node checking, the timestep increases by 1 &hellip; at t = 1 node B is checked. a. Determine the first neighbour node of A that will be accepted/selected. b. Find the minimum Temperature at which node B will be selected.&rdquo; A = 15; B = 12, C = 14, D = 18.</p>
+<table class="ls-t"><thead><tr><th>t</th><th>Node</th><th>&Delta;E</th><th>p = e<sup>&Delta;E/2</sup></th><th>RNG</th><th>Decision</th></tr></thead><tbody>
+<tr><td>1</td><td>B (12)</td><td>&minus;3</td><td>e<sup>&minus;1.5</sup> = 0.223</td><td>|sin 30&deg;| = 0.500</td><td>0.500 &gt; 0.223: reject</td></tr>
+<tr class="win"><td>2</td><td>C (14)</td><td>&minus;1</td><td>e<sup>&minus;0.5</sup> = 0.607</td><td>|sin 35&deg;| = 0.574</td><td>0.574 &lt; 0.607: <b>accept</b></td></tr></tbody></table>
+<p><b>(a) C, at t = 2.</b> D (18) is better than A but is never reached.</p>
+<p><b>(b) Minimum T for B.</b> B is checked at t = 1 with RNG = 0.5 and &Delta;E = &minus;3. Accept needs RNG &lt; p: 0.5 &lt; e<sup>&minus;3/T</sup>. Take natural logs of both sides (ln is increasing, so the inequality keeps its direction): ln 0.5 &lt; &minus;3/T, that is &minus;0.693 &lt; &minus;3/T. Multiply both sides by &minus;1, which flips the inequality: 0.693 &gt; 3/T. Multiply both sides by T/0.693 (positive, so no flip): <b>T &gt; 3/0.693 = 4.33</b>. If temperatures are whole numbers the minimum is <b>T = 5</b>. Check: T = 5 gives p = e<sup>&minus;0.6</sup> = 0.549 &gt; 0.5, accept; T = 4 gives e<sup>&minus;0.75</sup> = 0.472 &lt; 0.5, reject.</p></div></div>
+<div class="beat"><span class="bn">6</span><div><h3>Summer 2026 Q4(i): the inverse problem</h3>
+<p>Printed: &ldquo;Consider a Simulated Annealing algorithm for a maximization problem with an initial temperature of (T = 10) and initial state having energy (E = 107). The temperature is varied over integer values. i. For a downhill move where the minimum acceptance probability is 0.90, estimate the maximum allowed change in energy.&rdquo;</p>
+<p>Set e<sup>&Delta;E/10</sup> &ge; 0.90. Take ln: &Delta;E/10 &ge; ln 0.90 = &minus;0.1054, so &Delta;E &ge; &minus;1.054. The <b>largest allowed drop is about 1.05</b>, so with whole-number energies it is <b>1</b> (new energy at least 106). Check: &Delta;E = &minus;1: p = e<sup>&minus;0.1</sup> = 0.905 &ge; 0.90 (ok); &Delta;E = &minus;2: p = e<sup>&minus;0.2</sup> = 0.819 (no). The method for every inverse question: <b>write p = e<sup>&Delta;E/T</sup> with the known numbers, take ln, solve for the unknown, and read the direction of the inequality from the question.</b></p>
+<p><b>Part (ii):</b> as T falls, &Delta;E/T becomes more negative for a fixed downhill &Delta;E, so p = e<sup>&Delta;E/T</sup> falls. At &Delta;E = &minus;2: T = 10, p = 0.82; T = 5, p = 0.67; T = 1, p = 0.14. As T &rarr; 0, p &rarr; 0 and the algorithm turns into hill climbing.</p></div></div>
+<div class="beat"><span class="bn">7</span><div><h3>Two more patterns to practise</h3>
+<ul><li><b>Minimum integer temperature:</b> worse by 4, require p &ge; 0.80. 0.80 = e<sup>&minus;4/T</sup>, ln 0.80 = &minus;4/T, T = &minus;4/ln 0.80 = 17.93. Probability rises with T, so the minimum whole-number T is <b>18</b>.</li><li><b>Minimisation:</b> current cost 10, next cost 12, T = 4, r = 0.40. &Delta;E = +2 (worse), p = e<sup>&minus;2/4</sup> = 0.6065, r &lt; p, accept. Same loss, same chance as the maximisation case with the sign flipped.</li></ul></div></div>
+<div class="beat"><span class="bn">8</span><div><h3>Fall 2025 Q4(b): which one can give the best answer?</h3>
+<p>Printed: &ldquo;Determine which algorithm between stochastic-hill-climbing and simulated-annealing has the ability to give the best answer or if they are both equally good for the mentioned state-space graph with the given initial state. Include your reasoning.&rdquo; Figure 4(b) is a curve with several peaks that grow taller to the right; the start sits on the first hill.</p>
+<div class="write"><span class="k">WRITE THIS</span><div><b>Simulated annealing.</b> Stochastic hill climbing only moves uphill, so from the start it climbs the first hill and stops on its local maximum. Simulated annealing sometimes accepts downhill moves with probability e<sup>&Delta;E/T</sup>, which is large while T is high, so it can cross the valleys to the taller hills and, with slow cooling, reach the global maximum on the right.</div></div></div></div>
+<div class="beat"><span class="bn">9</span><div><h3>Why and when it works</h3>
+<ul><li><b>Accepting equal moves</b> lets it cross plateaus. <b>Accepting worse moves</b> lets it leave local optima.</li><li><b>Cooling</b> (a schedule that lowers T) gives exploration early, then settles down into a good region. A schedule that cools slowly enough finds the global optimum with probability approaching 1 in theory; a practical finite run has no such guarantee.</li><li><b>Too hot</b> for too long and it just wanders; <b>too cold</b> too early and it is hill climbing.</li></ul>
+<p>Related: <b>local beam search</b> keeps k states and each step keeps the k best of all their neighbours (the states share information, unlike k independent restarts); <b>genetic algorithms</b> (final half) mix pairs of good states.</p></div></div>
+</div><aside class="ls-side">
+<div class="ls-card"><b>The formula</b><p>&Delta;E = next &minus; current. Max: p = e<sup>&Delta;E/T</sup> for worse moves. Min: p = e<sup>&minus;&Delta;E/T</sup>. Accept if N &lt; p.</p></div>
+<div class="ls-card"><b>Inverse problems</b><p>Write p = e<sup>&Delta;E/T</sup>, take ln, solve. Use natural log, not log<sub>10</sub>.</p></div>
+<div class="ls-card"><b>Stop at first accept</b><p>&ldquo;First neighbour accepted&rdquo;: stop. Do not check the rest.</p></div>
+<div class="ls-card"><b>Check</b><p>Always substitute your answer back, for T = 5 or &Delta;E = &minus;1.</p></div>
+</aside></div>
+<div class="ls-check"><b class="k">Check yourself</b>
+<details><summary>Maximise. Current 25, next 20, T = 10, random number 0.65. Move?</summary><p>&Delta;E = &minus;5, p = e<sup>&minus;0.5</sup> = 0.6065. 0.65 &gt; 0.6065, so reject and stay at 25.</p></details>
+<details><summary>Maximise, E = 50, T = 8, minimum p = 0.75. Largest drop?</summary><p>&Delta;E = 8 ln 0.75 = &minus;2.30. The largest allowed drop is 2.30, so with whole numbers new energy &ge; 48 (drop of 2).</p></details>
+<details><summary>Why does a very high T make annealing no better than random?</summary><p>p &rarr; 1 for every move, so it accepts nearly everything and ignores the objective.</p></details>
+</div></section>

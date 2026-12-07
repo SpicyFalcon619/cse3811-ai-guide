@@ -1,0 +1,154 @@
+<!--@games-->
+<section class="lesson deep" data-deep="games">
+<div class="ls-bar"><b>Full lesson</b><span>about 15 minutes &middot; what a game is, formally, and why the answer is a strategy</span></div>
+<div class="ls-grid"><div class="ls-main">
+<div class="beat"><span class="bn">1</span><div><h3>What changes when someone plays against you</h3>
+<p>Until now you controlled every decision: A* chooses a route, hill climbing improves a solution, a CSP fills in values. In chess you choose a move, then <b>your opponent</b> chooses one that may ruin your plan. You cannot plan a path; you must prepare a reply to <b>every</b> legal opponent move.</p>
+<table class="ls-t wrap"><thead><tr><th>Classical search</th><th>Adversarial search</th></tr></thead><tbody>
+<tr><td>One decision-maker</td><td>Two (or more) agents with conflicting goals</td></tr>
+<tr><td>Finds a path or solution</td><td>Finds a <b>strategy</b>: what to do in reply to any legal opponent move</td></tr>
+<tr><td>BFS, DFS, A*</td><td>Minimax and alpha-beta pruning</td></tr></tbody></table></div></div>
+<div class="beat"><span class="bn">2</span><div><h3>The kind of game this chapter covers</h3>
+<p><b>Two-player, turn-taking, deterministic, fully observable, zero-sum.</b> <i>Zero-sum</i>: one player&rsquo;s gain is exactly the other&rsquo;s loss, so the final utilities are equal and opposite (+1 for a win, &minus;1 for a loss, 0 for a draw). Chess and tic-tac-toe fit. <b>Poker</b> (hidden cards, chance) and <b>backgammon</b> (dice) do not, so they are outside minimax. Chess with a clock is fully observable, deterministic, sequential, semi-dynamic, discrete and competitive multi-agent.</p></div></div>
+<div class="beat"><span class="bn">3</span><div><h3>A game as six pieces</h3>
+<table class="ls-t wrap"><thead><tr><th>Piece</th><th>Meaning</th><th>Tic-tac-toe</th></tr></thead><tbody>
+<tr><td>Initial state</td><td>Where the game starts</td><td>Empty board</td></tr>
+<tr><td>PLAYER(s)</td><td>Whose turn</td><td>MAX or MIN</td></tr>
+<tr><td>ACTIONS(s)</td><td>Legal moves</td><td>The empty squares</td></tr>
+<tr><td>RESULT(s, a)</td><td>The position after a move</td><td>Board with the symbol placed</td></tr>
+<tr><td>TERMINAL-TEST(s)</td><td>Is the game over?</td><td>Three in a row, or board full</td></tr>
+<tr><td>UTILITY(s, p)</td><td>Final score for player p</td><td>MAX win +1, draw 0, MIN win &minus;1</td></tr></tbody></table>
+<p>These define the <b>game tree</b>: nodes are positions, edges are moves, levels alternate MAX, MIN, MAX&hellip; A <b>ply</b> is one level (one player&rsquo;s move). <b>Utilities are always written from MAX&rsquo;s point of view</b>, even on MIN&rsquo;s turn: MIN wants the number to be small.</p></div></div>
+<div class="beat"><span class="bn">4</span><div><h3>How big are game trees?</h3>
+<p>Tic-tac-toe has fewer than 9! = 362,880 move orders (and far fewer distinct positions). Chess has about 35 legal moves per position (b &approx; 35) and games last about 100 plies (m &approx; 100): a tree of roughly 35<sup>100</sup> &approx; 10<sup>154</sup> nodes. Searching to the end is impossible, so real programs search to a limited depth and <b>estimate</b> positions with an evaluation function. That is the next two pages.</p></div></div>
+<div class="beat"><span class="bn">5</span><div><h3>MAX and MIN</h3>
+<p><b>MAX</b> is you: you want the highest utility. <b>MIN</b> is the opponent: they want the lowest. Drawn as MAX = upward triangle, MIN = downward triangle, leaf = square (as in Spring 2026 Q5). <b>Exam trap:</b> the root can be MIN (Summer 2026 Q5: A is MIN). Read the level labels, and give each node its type by its depth, not by what is below it.</p></div></div>
+</div><aside class="ls-side">
+<div class="ls-card"><b>Say it in one breath</b><p>Two players, alternating, zero-sum: build the game tree and find a strategy.</p></div>
+<div class="ls-card"><b>Utilities</b><p>Always from MAX&rsquo;s view. MAX high, MIN low.</p></div>
+<div class="ls-card"><b>Size</b><p>Chess: b &approx; 35, m &approx; 100, about 10<sup>154</sup> nodes.</p></div>
+</aside></div>
+<div class="ls-check"><b class="k">Check yourself</b>
+<details><summary>Why is poker outside this chapter?</summary><p>It is partially observable (hidden cards) and stochastic (shuffling). Minimax assumes full observability and determinism.</p></details>
+<details><summary>What does zero-sum mean?</summary><p>One player&rsquo;s gain is the other&rsquo;s loss, so the two utilities add to zero. That lets one number serve both players.</p></details>
+</div></section>
+
+<!--@minimax-->
+<section class="lesson deep" data-deep="minimax">
+<div class="ls-bar"><b>Full lesson</b><span>about 20 minutes &middot; why not pick the biggest leaf, multi-level trees, complexity and depth limits</span></div>
+<div class="ls-grid"><div class="ls-main">
+<div class="beat"><span class="bn">1</span><div><h3>Why you cannot just circle the biggest leaf</h3>
+<!--VIS:minimax_small-->
+<p>MAX is at A with two moves, B and C. After MAX moves, MIN chooses. B has leaves 3 and 8; C has leaves 5 and 9.</p>
+<table class="ls-t"><thead><tr><th>Step</th><th>Operation</th><th>Result</th></tr></thead><tbody>
+<tr><td>1</td><td>B is MIN: min(3, 8)</td><td>3</td></tr><tr><td>2</td><td>C is MIN: min(5, 9)</td><td>5</td></tr><tr class="win"><td>3</td><td>A is MAX: max(3, 5)</td><td>5: choose C</td></tr></tbody></table>
+<p>Why not 9? You do not control the choice after C: MIN would pick 5 over 9. <b>Minimax picks the best guaranteed outcome, not the best imaginable one.</b></p>
+<p class="formula">MINIMAX(n) = UTILITY(n) if n is terminal; max over children if MAX to move; min over children if MIN to move</p></div></div>
+<div class="beat"><span class="bn">2</span><div><h3>A three-level tree, bottom-up</h3>
+<p>Root A (MAX); B and C (MIN); D, E under B and F, G under C (MAX) with leaves D (4, 6), E (7, 9), F (1, 2), G (0, 1).</p>
+<table class="ls-t"><thead><tr><th>Node</th><th>Type</th><th>Calculation</th><th>Value</th></tr></thead><tbody>
+<tr><td>D</td><td>MAX</td><td>max(4, 6)</td><td>6</td></tr><tr><td>E</td><td>MAX</td><td>max(7, 9)</td><td>9</td></tr><tr><td>F</td><td>MAX</td><td>max(1, 2)</td><td>2</td></tr><tr><td>G</td><td>MAX</td><td>max(0, 1)</td><td>1</td></tr>
+<tr><td>B</td><td>MIN</td><td>min(6, 9)</td><td>6</td></tr><tr><td>C</td><td>MIN</td><td>min(2, 1)</td><td>1</td></tr>
+<tr class="win"><td>A</td><td>MAX</td><td>max(6, 1)</td><td>6: choose B</td></tr></tbody></table>
+<p>Do the nodes with <b>leaf children first</b>, then work up. <b>Never change the sign</b> of a leaf when the player changes: leaf numbers are always MAX&rsquo;s utility. Real minimax runs depth-first (dive to the leftmost leaf, pass values up as subtrees finish), which is why its space is small.</p></div></div>
+<div class="beat"><span class="bn">3</span><div><h3>The textbook tree, with the second-best move noted</h3>
+<p>MAX root with MIN children A (3, 12, 8), B (2, 4, 6), C (14, 5, 2): the MIN values are 3, 2, 2, so MAX plays A for 3. In C the leaf 14 is tempting, but MIN would answer with 2. <b>The value of a position is what you get if both sides always play their best move.</b></p></div></div>
+<div class="beat"><span class="bn">4</span><div><h3>Properties, with the reasons</h3>
+<table class="ls-t wrap"><thead><tr><th>Property</th><th>Value</th><th>Reason</th></tr></thead><tbody>
+<tr><td>Complete</td><td>Yes, if the tree is finite</td><td>It looks at every leaf.</td></tr>
+<tr><td>Optimal</td><td>Yes, <b>against an optimal opponent</b></td><td>It assumes MIN always picks the move best for MIN. Against a weaker opponent a different move might score more.</td></tr>
+<tr><td>Time</td><td>O(b<sup>m</sup>)</td><td>It visits every node of a tree with branching factor b and depth m.</td></tr>
+<tr><td>Space</td><td>O(bm)</td><td>Depth-first: one path with siblings (O(m) if moves are generated one at a time).</td></tr></tbody></table>
+<p>Minimax guarantees the <b>best worst case</b>: the best you can do whatever the opponent does. That is the exam answer to Fall 2025 Q5(b), &ldquo;Does MinMax always provide an optimal solution?&rdquo;: it is optimal only against an optimal opponent, and only when the whole tree is searched; a depth-limited search is only as good as its evaluation function.</p></div></div>
+<div class="beat"><span class="bn">5</span><div><h3>Real games: depth limits and evaluation functions</h3>
+<p>You cannot reach the leaves of chess. So <b>stop at a chosen depth</b> and replace the utility by an <b>evaluation function</b> Eval(s) that estimates the position. Material is the classic example: pawn 1, knight or bishop 3, rook 5, queen 9; Eval(s) = MAX&rsquo;s material &minus; MIN&rsquo;s material. If MAX has 20 and MIN 16, Eval = 4. This does not guarantee a win: king safety, mobility and tactics matter too.</p>
+<table class="ls-t wrap"><thead><tr><th>Utility function</th><th>Evaluation function</th></tr></thead><tbody><tr><td>True terminal states</td><td>Non-terminal states at the depth cutoff</td></tr><tr><td>Exact final payoff</td><td>An estimate; can be wrong</td></tr></tbody></table>
+<p>To make minimax practical: limit the depth, evaluate the cutoff positions, use alpha-beta pruning, and order moves well. With 100 seconds at 10,000 positions per second you can examine a million positions per move, which reaches depth about 8 with alpha-beta. Full-tree minimax is exact; depth-limited minimax is not. This is the answer to the deck&rsquo;s question &ldquo;how can the performance of minimax be improved?&rdquo;.</p></div></div>
+</div><aside class="ls-side">
+<div class="ls-card"><b>Rule</b><p>Leaves up. MAX takes the max, MIN takes the min. Leaves are always MAX&rsquo;s utility.</p></div>
+<div class="ls-card"><b>Numbers</b><p>Time O(b<sup>m</sup>), space O(bm). Optimal against an optimal opponent.</p></div>
+<div class="ls-card"><b>Limit</b><p>Depth cutoff + evaluation function: an estimate, not a guarantee.</p></div>
+</aside></div>
+<div class="ls-check"><b class="k">Check yourself</b>
+<details><summary>MAX root, left MIN has leaves 9 and 2, right MIN has leaves 4 and 7. What is chosen?</summary><p>Left = min(9, 2) = 2, right = min(4, 7) = 4. MAX picks the right, value 4.</p></details>
+<details><summary>MIN leaves 8, 3, 6. What does the MIN node return?</summary><p>3.</p></details>
+</div></section>
+
+<!--@alphabeta-->
+<section class="lesson deep" data-deep="alphabeta">
+<div class="ls-bar"><b>Full lesson</b><span>about 35 minutes &middot; the three numbers v, &alpha; and &beta;, both kinds of cutoff, and a full exam trace</span></div>
+<div class="ls-grid"><div class="ls-main">
+<div class="beat"><span class="bn">1</span><div><h3>Three numbers, three jobs</h3>
+<p>The register at each node is written <b>[v | &alpha; | &beta;]</b>. They are not three scores to choose between. They do different jobs:</p>
+<table class="ls-t wrap"><thead><tr><th>Symbol</th><th>Plain English</th><th>Job</th></tr></thead><tbody>
+<tr><td>v</td><td>This node&rsquo;s own current best result</td><td>Calculates <b>minimax</b>: the max or the min of the children returned so far</td></tr>
+<tr><td>&alpha;</td><td>MAX&rsquo;s best known alternative on the path down</td><td>A <b>lower bound</b> for MAX. Starts at &minus;&infin;, only rises</td></tr>
+<tr><td>&beta;</td><td>MIN&rsquo;s best known alternative on the path down</td><td>An <b>upper bound</b> for MIN. Starts at +&infin;, only falls</td></tr></tbody></table>
+<p>v is for minimax. &alpha; and &beta; are for pruning. Fall 2025 asks for &ldquo;utility[&alpha;, &beta;, v]&rdquo; while the deck writes [v | &alpha; | &beta;]: same three numbers, so write the labels.</p></div></div>
+<div class="beat"><span class="bn">2</span><div><h3>Understand pruning before the formulas</h3>
+<p>MAX at A has two MIN children. B has leaves 5 and 8; C has leaves 3 and 9. Solve B first: min(5, 8) = 5, so MAX can already guarantee 5 by choosing B. Now visit C. Its first leaf is 3. Since C is a MIN node, its value can never exceed 3, whatever the next leaf is: if the next leaf were 9, 100, 1 or &minus;100, C would return 3, 3, 1 or &minus;100. MAX already has 5, so the remaining leaf is pointless. <b>Pruning means skipping children that cannot improve an ancestor&rsquo;s choice.</b> It does not delete a move forever, only for this search.</p></div></div>
+<div class="beat"><span class="bn">3</span><div><h3>The only rules you need</h3>
+<table class="ls-t wrap"><thead><tr><th></th><th>At a MAX node</th><th>At a MIN node</th></tr></thead><tbody>
+<tr><td>Start</td><td>v = &minus;&infin;</td><td>v = +&infin;</td></tr>
+<tr><td>Child returns c</td><td>v = max(v, c); &alpha; = max(&alpha;, v)</td><td>v = min(v, c); &beta; = min(&beta;, v)</td></tr>
+<tr><td>Not touched</td><td>&beta; stays</td><td>&alpha; stays</td></tr></tbody></table>
+<ul><li>At the <b>root</b>, whether MAX or MIN: &alpha; = &minus;&infin;, &beta; = +&infin;.</li><li><b>Cut off when &alpha; &ge; &beta;</b>: skip all remaining children. <b>Equality counts.</b> Equivalent forms: at MAX stop when v &ge; &beta;; at MIN stop when v &le; &alpha;.</li><li><b>Pass bounds down, return values up.</b> A child copies the parent&rsquo;s current &alpha; and &beta; but starts its <b>own v</b> from its own player (&minus;&infin; at MAX, +&infin; at MIN). It returns its v. The parent then updates only its own v and its own bound. Never copy a child&rsquo;s whole register into the parent.</li></ul>
+<p><b>MAX touches alpha. MIN touches beta. Both calculate v.</b> There is no separate algorithm for a MIN root.</p></div></div>
+<div class="beat"><span class="bn">4</span><div><h3>The small example, every step</h3>
+<!--VIS:ab_small-->
+<p>A (MAX) over B (5, 8) and C (3, 9).</p>
+<table class="ls-t"><thead><tr><th>Operation</th><th>v</th><th>&alpha;</th><th>&beta;</th></tr></thead><tbody>
+<tr><td>Initialise A</td><td>&minus;&infin;</td><td>&minus;&infin;</td><td>+&infin;</td></tr>
+<tr><td>Enter B (MIN): its own v = +&infin;</td><td>+&infin;</td><td>&minus;&infin;</td><td>+&infin;</td></tr>
+<tr><td>B reads leaf 5</td><td>5</td><td>&minus;&infin;</td><td>5</td></tr>
+<tr><td>B reads leaf 8: min(5, 8) = 5; B returns 5</td><td>5</td><td>&minus;&infin;</td><td>5</td></tr>
+<tr><td>Back at A</td><td>5</td><td>5</td><td>+&infin;</td></tr>
+<tr><td>Enter C: inherits &alpha; = 5, &beta; = +&infin;</td><td>+&infin;</td><td>5</td><td>+&infin;</td></tr>
+<tr class="win"><td>C reads leaf 3: v = 3, &beta; = 3, and &alpha; = 5 &ge; &beta; = 3: <b>prune leaf 9</b></td><td>3</td><td>5</td><td>3</td></tr>
+<tr><td>C returns 3 (a bound, at most 3). A = max(5, 3)</td><td>5</td><td>5</td><td>+&infin;</td></tr></tbody></table>
+<p>Answer: 5, choose B. The 3 returned by C is only an <b>upper bound</b> (&le; 3), not C&rsquo;s true value, but that is enough to reject C. Note that A&rsquo;s &beta; stays +&infin; at the end: C&rsquo;s &beta; = 3 was its own register.</p></div></div>
+<div class="beat"><span class="bn">5</span><div><h3>Why v is separate from &alpha;</h3>
+<p>Enter a MAX node with inherited &alpha; = 5, &beta; = +&infin;, whose children are 2 and 3. It reads 2 (v = 2) then 3 (v = 3). It returns <b>3, not 5</b>. The 5 is an option known to an ancestor; it says nothing about this node&rsquo;s value. Similarly a MIN node can inherit &beta; = 4 while its own v is 6.</p></div></div>
+<div class="beat"><span class="bn">6</span><div><h3>The opposite cutoff: pruning at a MAX node</h3>
+<!--VIS:ab_max_cut-->
+<p>The parent A is MIN. Its left child, a MAX node with leaves 4 and 3, returns 4, so the parent sets &beta; = 4. Its right child (MAX) inherits [&alpha; = &minus;&infin;, &beta; = 4] and reads 6 first: v = 6 and &alpha; = 6 &ge; &beta; = 4, so <b>the leaf 2 is pruned</b>. That MAX node is worth at least 6, and MIN already has an option worth 4 and will never choose a value of 6 or more.</p>
+<table class="ls-t"><thead><tr><th>Operation</th><th>v</th><th>&alpha;</th><th>&beta;</th></tr></thead><tbody>
+<tr><td>Left MAX reads 4, 3</td><td>4</td><td>4</td><td>+&infin;</td></tr><tr><td>Parent MIN receives 4</td><td>4</td><td>&minus;&infin;</td><td>4</td></tr><tr><td>Enter right MAX</td><td>&minus;&infin;</td><td>&minus;&infin;</td><td>4</td></tr><tr><td>Right reads 6: prune 2</td><td>6</td><td>6</td><td>4</td></tr><tr><td>Parent returns min(4, 6)</td><td>4</td><td>&minus;&infin;</td><td>4</td></tr></tbody></table></div></div>
+<div class="beat"><span class="bn">7</span><div><h3>A full exam trace: Fall 2025 Q5(a)</h3>
+<p>Printed: &ldquo;Consider the following game tree. The children of each node must be visited from left to right. a) Apply the MinMax algorithm with alpha-beta pruning to show which nodes will be pruned. Show utility[&alpha;, &beta;, v] values for each node. [left to right] [4]&rdquo; The tree: MAX root A; three MIN children B, C, D; MAX grandchildren E (4, 3), F (6, 2) under B, G (2, 1), H (9, 5), I (3, 1) under C, J (5, 4), K (7, 5) under D.</p>
+<!--VIS:ab_fall2025-->
+<div class="scroll"><table class="ls-t"><thead><tr><th>Operation</th><th>v</th><th>&alpha;</th><th>&beta;</th><th>Pruned</th></tr></thead><tbody>
+<tr><td>Enter A</td><td>&minus;&infin;</td><td>&minus;&infin;</td><td>+&infin;</td><td></td></tr>
+<tr><td>E reads 4, 3: returns 4</td><td>4</td><td>4</td><td>+&infin;</td><td></td></tr>
+<tr><td>B receives E</td><td>4</td><td>&minus;&infin;</td><td>4</td><td></td></tr>
+<tr><td>F (inherits &alpha; = &minus;&infin;, &beta; = 4) reads 6</td><td>6</td><td>6</td><td>4</td><td>leaf 2</td></tr>
+<tr><td>B = min(4, 6); A receives B</td><td>4</td><td>4</td><td>+&infin;</td><td></td></tr>
+<tr><td>G (inherits &alpha; = 4) reads 2, 1: returns 2 (not 4)</td><td>2</td><td>4</td><td>+&infin;</td><td></td></tr>
+<tr><td>C receives G: &beta; = 2 &le; &alpha; = 4</td><td>2</td><td>4</td><td>2</td><td>H and I (9, 5, 3, 1)</td></tr>
+<tr><td>A receives C (keeps 4)</td><td>4</td><td>4</td><td>+&infin;</td><td></td></tr>
+<tr><td>J reads 5, 4: returns 5; D receives it</td><td>5</td><td>4</td><td>5</td><td></td></tr>
+<tr><td>K (inherits [4, 5]) reads 7: &alpha; = 7 &ge; &beta; = 5</td><td>7</td><td>7</td><td>5</td><td>leaf 5</td></tr>
+<tr class="win"><td>D = min(5, 7) = 5; A = max(4, 2, 5)</td><td>5</td><td>5</td><td>+&infin;</td><td></td></tr></tbody></table></div>
+<div class="write"><span class="k">ANSWER</span><div>Root value <b>5</b>: MAX moves to D. Pruned leaves: 2, 9, 5, 3, 1, 5 (six of fourteen; eight are examined). Do not compute the values of pruned nodes, and say that a returned value at a cutoff is a bound.</div></div></div></div>
+<div class="beat"><span class="bn">8</span><div><h3>Move ordering and complexity</h3>
+<table class="ls-t wrap"><thead><tr><th></th><th>Minimax</th><th>Alpha-beta</th></tr></thead><tbody>
+<tr><td>Worst-case time</td><td>O(b<sup>m</sup>)</td><td>O(b<sup>m</sup>): no pruning at all</td></tr>
+<tr><td>Best-case time</td><td>O(b<sup>m</sup>)</td><td>O(b<sup>m/2</sup>): perfect ordering</td></tr>
+<tr><td>Space</td><td>O(bm)</td><td>O(bm)</td></tr>
+<tr><td>Root value and decision</td><td>exact</td><td><b>exactly the same</b></td></tr></tbody></table>
+<p>Ordering affects <b>how much</b> is pruned, never <b>what</b> is returned. At MAX nodes look at the best (highest) moves first; at MIN nodes look at the lowest first. With perfect ordering alpha-beta searches about <b>twice as deep</b> in the same time. If every node&rsquo;s best child comes <b>last</b>, &alpha; and &beta; never cross and nothing is pruned (Spring 2026 Q5(b)): e.g. MAX root with left MIN (3, 5) and right MIN (8, 7): after the left, &alpha; = 3; at the right, &beta; = 8 then 7, never &le; 3, so every leaf is read.</p></div></div>
+<div class="beat"><span class="bn">9</span><div><h3>Does pruning change the decision? (Summer 2026 Q5(b))</h3>
+<!--VIS:ab_summer2026-->
+<div class="write"><span class="k">WRITE THIS</span><div><b>No.</b> Alpha-beta only skips branches that provably cannot influence the root decision, because they are already worse for the player choosing than an option found earlier. It returns the same root value and an optimal move (ties may allow a different, equally good move). It saves time, not correctness.</div></div></div></div>
+</div><aside class="ls-side">
+<div class="ls-card"><b>[v | &alpha; | &beta;]</b><p>v = this node&rsquo;s value. &alpha; = MAX&rsquo;s alternative. &beta; = MIN&rsquo;s alternative.</p></div>
+<div class="ls-card"><b>Rules</b><p>MAX: v = max, update &alpha;. MIN: v = min, update &beta;. Cut when &alpha; &ge; &beta;.</p></div>
+<div class="ls-card"><b>Direction</b><p>Bounds down, values up. Do not copy a child&rsquo;s &alpha; or &beta; into the parent.</p></div>
+<div class="ls-card"><b>Complexity</b><p>Best O(b<sup>m/2</sup>), worst O(b<sup>m</sup>). Same answer as minimax.</p></div>
+</aside></div>
+<div class="ls-check"><b class="k">Check yourself</b>
+<details><summary>MAX node with &alpha; = 4, &beta; = 7; a child returns 9. What happens?</summary><p>v = 9 and &alpha; = 9. Since 9 &ge; &beta; = 7, cut off.</p></details>
+<details><summary>MIN node with &alpha; = 5, &beta; = 5. Cut off?</summary><p>Yes. Equality counts (&alpha; &ge; &beta;).</p></details>
+<details><summary>Can exploration order change the exact root value?</summary><p>No. It can change how many nodes are pruned, not the value.</p></details>
+<details><summary>Slide 42 practice: root value and what is pruned?</summary><p>Root = 8 (move left). Pruned: the leaf 2 beside the 9, and the right MIN&rsquo;s second and third MAX nodes (leaves 2, 3 and 11, 12), because that MIN already has 5 &le; &alpha; = 8.</p></details>
+</div></section>

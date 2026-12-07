@@ -1,0 +1,277 @@
+<!--@ai-views-->
+<section class="lesson deep" data-deep="ai-views">
+<div class="ls-bar"><b>Full lesson</b><span>about 15 minutes &middot; the whole of Lecture 1 and the first slides of Lecture 2</span></div>
+<div class="ls-grid"><div class="ls-main">
+<div class="beat"><span class="bn">1</span><div><h3>Why there are four definitions</h3><p>Nobody agrees on what &ldquo;intelligent&rdquo; means, so AI textbooks sort every definition by two questions. First: is the machine judged on <b>how it thinks</b> (the reasoning inside) or on <b>what it does</b> (its behaviour)? Second: is the yardstick <b>human</b> performance, or an <b>ideal</b> called rationality? Two questions with two answers each give four boxes.</p>
+<table class="ls-t wrap"><thead><tr><th></th><th>Humanly</th><th>Rationally</th></tr></thead><tbody>
+<tr><td>Thinking</td><td>Cognitive modelling: copy how people think</td><td>Laws of thought: reason by correct logic</td></tr>
+<tr><td>Acting</td><td>Turing test: behave like a person</td><td>Rational agent: act to get the best outcome</td></tr></tbody></table>
+<p>The row decides what you look at (thoughts or behaviour). The column decides what you compare against (people or an ideal).</p></div></div>
+<div class="beat"><span class="bn">2</span><div><h3>Box by box, with the lecture&rsquo;s examples</h3>
+<!--VIS:quad-->
+<p><b>Thinking humanly (cognitive modelling).</b> To say a program thinks like a human you must first know how humans think: through introspection, psychology experiments and brain imaging (today called cognitive science and cognitive neuroscience). Once you have a precise theory of the mind you can write it as a program. Success means the program&rsquo;s reasoning matches human reasoning, mistakes included. Example from the deck: an AI that models human memory errors.</p>
+<p><b>Thinking rationally (laws of thought).</b> Aristotle tried to write down &ldquo;right thinking&rdquo;, reasoning that always gives correct conclusions from correct premises: <i>Socrates is a man; all men are mortal; therefore Socrates is mortal.</i> This started the field of logic. Two obstacles: it is hard to turn informal, uncertain knowledge into formal logic, and solving a problem &ldquo;in principle&rdquo; is very different from solving it in practice with limited time and memory. Example: an AI that proves a theorem.</p>
+<p><b>Acting humanly (Turing test).</b> Judge the program by its behaviour: could it pass for a person? Examples: Siri telling a joke, a customer-service bot apologising politely, ChatGPT writing in a friendly tone.</p>
+<p><b>Acting rationally (rational agent).</b> Judge the program by whether it does the best thing it can with what it knows. Examples: a self-driving car deciding when to stop, Google Maps avoiding traffic, Netflix recommending a movie. <b>This is the box the course works in.</b></p></div></div>
+<div class="beat"><span class="bn">3</span><div><h3>The Turing test, in full</h3>
+<p>Alan Turing proposed it in 1950. A human interrogator sends <b>written questions</b> to two hidden parties, one a person and one a computer. If, after the conversation, the interrogator cannot reliably tell which is the machine, the computer <b>passes</b>.</p>
+<p>To pass, the computer needs four abilities, and these four are what exams ask for: <b>natural language processing</b> (to talk in English), <b>knowledge representation</b> (to store what it knows or hears), <b>automated reasoning</b> (to answer questions and draw new conclusions) and <b>machine learning</b> (to adapt and spot patterns). The <b>total Turing test</b> adds a video signal and a hatch for passing physical objects, so it also needs <b>computer vision</b> (to see) and <b>robotics</b> (to move and manipulate).</p>
+<p><b>Why researchers mostly ignore it:</b> the lecture says the test is not <i>reproducible</i>, not <i>constructive</i> and not <i>amenable to mathematical analysis</i>. Researchers care more about the principles of intelligence than about imitating one example of it. Compare aeronautics: engineers did not succeed by building machines that imitate pigeons well enough to fool other pigeons.</p></div></div>
+<div class="beat"><span class="bn">4</span><div><h3>Why this course picks &ldquo;acting rationally&rdquo;</h3>
+<ul><li><b>More general than logic.</b> Correct inference is only one way to behave rationally. A reflex such as pulling your hand off a hot stove is rational but involves no reasoning at all.</li>
+<li><b>Easier to study scientifically.</b> The standard, rationality, is defined mathematically and is completely general. A human standard is vague and tied to one species.</li>
+<li><b>Works under uncertainty.</b> A rational agent maximises <b>expected</b> utility, so it can decide when it is not sure what will happen.</li></ul>
+<p>The lecture&rsquo;s precise meaning: <i>rational means maximally achieving pre-defined goals; it concerns only the decisions made, not the thought process behind them; goals are written as the utility of outcomes; being rational means maximising your expected utility.</i> It even says a better title for the course would be <b>Computational Rationality</b>.</p>
+<p class="note"><b class="k">LIMIT</b>Perfect rationality is usually impossible in complicated worlds because calculating the best action takes too long. The practical aim is <b>limited rationality</b>: act as well as you can within the time and computing you have.</p></div></div>
+<div class="beat"><span class="bn">5</span><div><h3>Lecture 1: what AI is, and what it can do</h3>
+<p>The term <b>artificial intelligence</b> was coined by <b>John McCarthy</b> at the <b>Dartmouth</b> workshop in <b>1956</b>. The goal of the field is to build intelligent entities. Know these three words apart:</p>
+<table class="ls-t wrap"><thead><tr><th>Term</th><th>Meaning (Lecture 1)</th></tr></thead><tbody>
+<tr><td>AI</td><td>Building intelligent programs and machines that can creatively solve problems. The widest term.</td></tr>
+<tr><td>Machine learning</td><td>Letting systems learn and improve from experience without being explicitly programmed. A part of AI.</td></tr>
+<tr><td>Deep learning</td><td>Machine learning that uses neural networks. A part of machine learning.</td></tr></tbody></table>
+<p>They nest like Russian dolls: deep learning inside machine learning inside AI.</p>
+<table class="ls-t wrap"><thead><tr><th>Year</th><th>Milestone from the timeline</th></tr></thead><tbody>
+<tr><td class="m">1956</td><td>Dartmouth conference, McCarthy names the field</td></tr>
+<tr><td class="m">1997</td><td>Deep Blue beats the chess champion Garry Kasparov</td></tr>
+<tr><td class="m">2002</td><td>Roomba brings AI into the home as a vacuum cleaner</td></tr>
+<tr><td class="m">2005</td><td>The driverless STANLEY wins the DARPA Grand Challenge</td></tr>
+<tr><td class="m">2011</td><td>IBM Watson wins the quiz show Jeopardy!</td></tr>
+<tr><td class="m">2016&ndash;17</td><td>AlphaGo beats the human world number one at Go (the 2018 AlphaZero learned chess, Go and shogi by self-play alone)</td></tr>
+<tr><td class="m">2018 on</td><td>Self-driving cars on the roads</td></tr></tbody></table>
+<p><b>What AI does today:</b> robotic vehicles, robots (Roomba, PackBot), game playing, natural language (translation in 100+ languages, speech recognition, spam filtering), code generation, computer vision (captioning, face recognition, OCR), planning (NASA&rsquo;s EUROPA for Mars rovers, Google Maps), recommendations, and medicine. <b>Eight eras</b> from the textbook: inception (1943&ndash;56), early enthusiasm (1952&ndash;69), a dose of reality (1966&ndash;73), expert systems (1969&ndash;86), return of neural networks (1986&ndash;), probabilistic reasoning and machine learning (1987&ndash;), big data (2001&ndash;), deep learning (2011&ndash;).</p>
+<p><b>Risks and benefits:</b> lethal autonomous weapons; surveillance and persuasion (the 2016 US election is the lecture&rsquo;s example); models trained on biased data; impact on employment; safety-critical uses such as driving.</p></div></div>
+</div><aside class="ls-side">
+<div class="ls-card"><b>Say it in one breath</b><p>Four views: think or act, like humans or like an ideal. This course uses acting rationally: the rational agent.</p></div>
+<div class="ls-card"><b>Turing test: four abilities</b><p>NLP, knowledge representation, automated reasoning, machine learning. Total test: add vision and robotics.</p></div>
+<div class="ls-card"><b>Classify an example</b><p>Ask: is it judged on its <i>reasoning</i> or its <i>behaviour</i>? Against <i>people</i> or against <i>the best possible</i>?</p></div>
+<div class="ls-card"><b>Likely theory question</b><p>See the Theory section: &ldquo;What is a rational agent, and why is acting rationally preferred?&rdquo;</p></div>
+</aside></div>
+<div class="ls-check"><b class="k">Check yourself</b>
+<details><summary>A chatbot is built to sound as friendly as a human customer-service agent. Which box?</summary><p>Acting humanly. It is judged on behaviour (how human it sounds), against a human standard.</p></details>
+<details><summary>Why is a reflex that pulls a hand off a hot stove rational even though no reasoning happens?</summary><p>Rationality is about the decision, not the thought process. The action maximises the expected outcome, so it is rational. This is why the rational-agent view is more general than the laws-of-thought view.</p></details>
+<details><summary>Which two abilities does the total Turing test add to the four of the plain test?</summary><p>Computer vision and robotics.</p></details>
+</div></section>
+
+<!--@agents-->
+<section class="lesson deep" data-deep="agents">
+<div class="ls-bar"><b>Full lesson</b><span>about 15 minutes &middot; agents, the vacuum world traced step by step, and the kinds of agent</span></div>
+<div class="ls-grid"><div class="ls-main">
+<div class="beat"><span class="bn">1</span><div><h3>An agent is a box with a sensing end and an acting end</h3>
+<!--VIS:agentloop-->
+<p>An <b>agent</b> is anything that can be viewed as <b>perceiving</b> its environment through <b>sensors</b> and <b>acting</b> on it through <b>actuators</b>. A person, a robot and a program are all agents. The environment is everything outside the agent that it can sense or change.</p>
+<div class="ls-gh"><div><b>Percept</b><span>what the sensors report at one moment. Vacuum: [A, Dirty].</span></div><div><b>Percept sequence</b><span>the whole history of percepts so far. The agent may need it: one percept alone may not say what to do.</span></div><div><b>Action</b><span>what the agent sends to its actuators. Vacuum: Suck, Left, Right or do nothing.</span></div></div>
+<p>The mapping from <b>any percept sequence to an action</b> is the <b>agent function</b>. It is a mathematical idea: you could write it as a giant table. What you actually build is the <b>agent program</b>, the code that runs on some hardware (the <b>architecture</b>) and implements that function. <i>Agent = architecture + program.</i></p></div></div>
+<div class="beat"><span class="bn">2</span><div><h3>The vacuum world, traced one step at a time</h3>
+<p>Two squares, A and B. Each can be clean or dirty. The agent senses its own square and whether it is dirty. Actions: Left, Right, Suck, do nothing. The rule on the slide: <b>if the current square is dirty, suck; otherwise move to the other square.</b> Score: one point per clean square after each step. Start: agent in A, both squares dirty.</p>
+<table class="ls-t"><thead><tr><th>Time</th><th>Before</th><th>Percept</th><th>Action</th><th>After</th><th>Points this step</th><th>Total</th></tr></thead><tbody>
+<tr><td>0</td><td>A: dirty, B: dirty</td><td>[A, Dirty]</td><td>Suck</td><td>A clean, B dirty</td><td>1</td><td>1</td></tr>
+<tr><td>1</td><td>A clean, B dirty</td><td>[A, Clean]</td><td>Right</td><td>in B; A clean, B dirty</td><td>1</td><td>2</td></tr>
+<tr><td>2</td><td>in B; B dirty</td><td>[B, Dirty]</td><td>Suck</td><td>both clean</td><td>2</td><td>4</td></tr>
+<tr><td>3</td><td>both clean, in B</td><td>[B, Clean]</td><td>Left</td><td>in A; both clean</td><td>2</td><td>6</td></tr>
+<tr><td>4</td><td>both clean, in A</td><td>[A, Clean]</td><td>Right</td><td>in B; both clean</td><td>2</td><td>8</td></tr></tbody></table>
+<p>Notice what is wrong from time 3 on: nothing is dirty, yet the agent keeps walking back and forth, so it would be wasting electricity if energy cost a point. The same rule is good under one performance measure and poor under another. That is exactly the point of the next page: <b>the performance measure decides what counts as good behaviour</b>.</p></div></div>
+<div class="beat"><span class="bn">3</span><div><h3>Why not just write the table?</h3>
+<p>The vacuum table has one row for every possible percept sequence, and the sequences get longer forever. With <i>P</i> possible percepts and <i>T</i> time steps there are P + P&sup2; + &hellip; + P<sup>T</sup> rows. Even a tiny world blows up: with 4 possible percepts and 20 steps that is over a trillion rows. A real chess agent&rsquo;s table would be larger than the number of atoms in the universe. The art of AI is writing a <b>short program</b> that produces the right actions without storing the table.</p></div></div>
+<div class="beat"><span class="bn">4</span><div><h3>Kinds of agent program (textbook extra, useful for theory answers)</h3>
+<p>These four are in the textbook chapter the course follows, and they build upwards. They are not on your slides, so treat them as extra depth rather than must-learn.</p>
+<table class="ls-t wrap"><thead><tr><th>Type</th><th>How it decides</th><th>Weakness</th></tr></thead><tbody>
+<tr><td>Simple reflex</td><td>Condition&ndash;action rules on the current percept only: &ldquo;if dirty then suck&rdquo;.</td><td>Fails if the percept does not show the whole situation (partial observability).</td></tr>
+<tr><td>Model-based reflex</td><td>Keeps an internal model of the world so it can track what it cannot see now.</td><td>Still has no idea what it is trying to achieve.</td></tr>
+<tr><td>Goal-based</td><td>Chooses actions by asking &ldquo;will this get me closer to my goal?&rdquo;. This is where <b>search</b> and planning come in.</td><td>Only knows goal reached or not, not how good the route is.</td></tr>
+<tr><td>Utility-based</td><td>Scores outcomes with a utility function and maximises expected utility.</td><td>Needs a good utility function and a model.</td></tr></tbody></table>
+<p>All can be improved by a <b>learning</b> component that changes the program from experience. Everything from the next chapter, BFS to A*, is the machinery of a goal-based agent.</p></div></div>
+<div class="beat"><span class="bn">5</span><div><h3>Human, robot, software: the same design, three bodies</h3>
+<p>The slide table is easy marks: a <b>human</b> has eyes and ears (sensors) and hands, legs, vocal tract (actuators); a <b>robot</b> has cameras and infrared range finders and various motors; a <b>software agent</b> has keystrokes, file contents and network packets as sensors, and displays on a screen, writes files and sends packets as actuators. A program has actuators too, and exams count them: &ldquo;place the order&rdquo; for a shopping agent is an actuator.</p></div></div>
+<div class="beat"><span class="bn">6</span><div><h3>Engineering and where AI sits</h3>
+<p>The lecture&rsquo;s point: all engineering designs artefacts that interact with the world. AI sits at the interesting end, where the artefact has <b>large computational resources</b> and the task needs <b>non-trivial decision making</b>.</p></div></div>
+</div><aside class="ls-side">
+<div class="ls-card"><b>Say it in one breath</b><p>Agent function: percept sequence in, action out. Agent program: the code that does it.</p></div>
+<div class="ls-card"><b>Percept vs percept sequence</b><p>One snapshot vs the whole history. Rational choice may depend on the history.</p></div>
+<div class="ls-card"><b>Trap</b><p>The same program can be rational for one performance measure and foolish for another.</p></div>
+</aside></div>
+<div class="ls-check"><b class="k">Check yourself</b>
+<details><summary>At time 3 of the trace the percept is [B, Clean]. Why does the agent move Left and not stay still?</summary><p>The rule says: if the current square is dirty suck, otherwise move to the other square. It does not know A is clean, because it keeps no memory. A model-based agent that remembered A was clean could stop.</p></details>
+<details><summary>Is the agent function the same thing as the agent program?</summary><p>No. The function is the abstract mapping from percept sequences to actions. The program is the concrete code that implements it on some hardware.</p></details>
+<details><summary>Name one sensor and one actuator of a shopping website agent.</summary><p>Sensor: the page contents (prices, reviews) or the user&rsquo;s keyboard input. Actuator: displaying results, following links, filling forms, placing the order.</p></details>
+</div></section>
+
+<!--@rational-->
+<section class="lesson deep" data-deep="rational">
+<div class="ls-bar"><b>Full lesson</b><span>about 12 minutes &middot; the definition, taken apart word by word</span></div>
+<div class="ls-grid"><div class="ls-main">
+<div class="beat"><span class="bn">1</span><div><h3>Read the definition one phrase at a time</h3>
+<p class="formula">For each possible percept sequence, a rational agent should select an action that is expected to maximise its performance measure, given the evidence provided by the percept sequence and whatever built-in knowledge the agent has.</p>
+<table class="ls-t wrap"><thead><tr><th>Phrase</th><th>What it tells you</th></tr></thead><tbody>
+<tr><td>for each possible percept sequence</td><td>Rationality is judged for every history the agent could face, not for one lucky case.</td></tr>
+<tr><td>an action that is expected to maximise</td><td>Expected: a prediction made <i>before</i> acting, averaged over what might happen. Not a guarantee.</td></tr>
+<tr><td>its performance measure</td><td>The designer&rsquo;s score for the environment, not the agent&rsquo;s own feelings about it.</td></tr>
+<tr><td>given the evidence of the percept sequence</td><td>Only what the agent has actually perceived. It cannot use facts it has not seen.</td></tr>
+<tr><td>and its built-in knowledge</td><td>What it was told or designed to know about the world in advance.</td></tr></tbody></table></div></div>
+<div class="beat"><span class="bn">2</span><div><h3>The four things rationality depends on</h3>
+<p>Slide 18 turns the definition into a checklist. If any one changes, the rational action can change:</p>
+<ol class="ls-ol"><li><b>The performance measure</b> that defines success.</li><li><b>Prior knowledge</b> of the environment.</li><li><b>The actions</b> the agent can perform.</li><li><b>The percept sequence</b> to date.</li></ol>
+<p>Worked through on the vacuum world. Same program (&ldquo;suck if dirty, else move&rdquo;), four different situations:</p>
+<table class="ls-t wrap"><thead><tr><th>Change</th><th>Is the program still rational?</th></tr></thead><tbody>
+<tr><td>Measure: one point per clean square per step</td><td>Yes. It cleans fast. Moving on after cleaning costs nothing.</td></tr>
+<tr><td>Measure: minus one per move</td><td>No. Shuffling between clean squares now loses points. A better agent stops once everything is clean.</td></tr>
+<tr><td>Knowledge: the agent does not know dirt reappears</td><td>Stopping is rational for that agent. If it knew dirt returns, it should keep checking.</td></tr>
+<tr><td>Actions: wheels broken, only Suck available</td><td>The rational action is now different: all it can do is suck.</td></tr></tbody></table></div></div>
+<div class="beat"><span class="bn">3</span><div><h3>Rational is not omniscient, not clairvoyant, not successful</h3>
+<p>Three words that exams mix up on purpose:</p>
+<div class="ls-gh"><div><b>Rational</b><span>maximises <i>expected</i> performance with what it knows.</span></div><div><b>Omniscient</b><span>knows the <i>actual</i> outcome of every action in advance. Impossible.</span></div><div><b>Successful</b><span>happened to get a good outcome. Can be luck.</span></div></div>
+<p>The textbook&rsquo;s example: you cross an empty street to meet a friend, and a cargo door falls off a passing aircraft and hits you. You were not irrational: nothing in your percepts told you to expect it. Same for a taxi that takes the safest known route and is delayed by an unexpected crash. A rational agent can be unlucky; only an omniscient one could never be.</p>
+<p>Rationality also includes <b>information gathering</b>: looking both ways before crossing is rational because it changes the percept sequence, and <b>learning</b>: a rational agent should improve from what it perceives, and be <b>autonomous</b>, using its own experience rather than relying only on the designer&rsquo;s built-in knowledge. A dung beetle that keeps &ldquo;plugging&rdquo; a hole after its ball is taken is following fixed instincts, not learning.</p></div></div>
+<div class="beat"><span class="bn">4</span><div><h3>Choosing the performance measure is a design act</h3>
+<p>The deck gives two candidate measures for the vacuum: dirt cleaned in an eight-hour shift, or one point for each clean square at each time step (perhaps minus electricity and noise). The first rewards a robot that <b>cleans a square, dumps the dirt, cleans it again</b>. The second rewards an agent that keeps the floor clean. And with the second, two agents can have the same average cleanliness while one does a mediocre job all the time and the other cleans in bursts with long breaks. Which is preferable is a question about what you really want. The lesson: <b>measure what you want in the environment, not how you think the agent should behave</b>.</p></div></div>
+<div class="beat"><span class="bn">5</span><div><h3>Writing it in an exam</h3>
+<div class="write"><span class="k">TEMPLATE FOR &ldquo;WAS THE AGENT RATIONAL?&rdquo;</span><div>1. State the performance measure and what the agent knew and could perceive at the time.</div><div>2. Say what action maximised the <i>expected</i> performance given only that.</div><div>3. Say whether the agent chose it. If yes, it was rational whatever the actual outcome.</div></div></div></div>
+</div><aside class="ls-side">
+<div class="ls-card"><b>Four ingredients</b><p>Measure, knowledge, actions, percepts. Change one and the rational choice may change.</p></div>
+<div class="ls-card"><b>Expected, not guaranteed</b><p>Judged by the decision with what was known, never by the lucky or unlucky result.</p></div>
+<div class="ls-card"><b>Likely theory question</b><p>Rational vs omniscient: always one example of a good decision with a bad outcome.</p></div>
+</aside></div>
+<div class="ls-check"><b class="k">Check yourself</b>
+<details><summary>A robot vacuum with no memory keeps cleaning a spotless room all night. Is it irrational?</summary><p>It depends on the performance measure. If electricity and noise cost points, wasting them is not maximising expected performance, so it is not rational. With a measure that only rewards clean squares and ignores cost, it is rational.</p></details>
+<details><summary>A rational agent loses money on a fair coin bet it was right to take. How do you answer &ldquo;was it rational&rdquo;?</summary><p>Yes. It maximised expected performance given what it knew. The outcome was bad luck, and rationality is not omniscience.</p></details>
+</div></section>
+
+<!--@peas-->
+<section class="lesson deep" data-deep="peas">
+<div class="ls-bar"><b>Full lesson</b><span>about 15 minutes &middot; how to build PEAS from any story, with nine worked scenarios</span></div>
+<div class="ls-grid"><div class="ls-main">
+<div class="beat"><span class="bn">1</span><div><h3>What PEAS is for</h3>
+<p>Before designing an agent you must <b>specify its task environment</b> as fully as you can. PEAS is the four-line template: <b>P</b>erformance measure, <b>E</b>nvironment, <b>A</b>ctuators, <b>S</b>ensors. A missing sensor or actuator is a missing capability: if the agent must avoid blocked corridors, something must detect blockage.</p></div></div>
+<div class="beat"><span class="bn">2</span><div><h3>The method: underline, then sort</h3>
+<ol class="ls-ol"><li>Read the story once and underline every <b>goal, cost, penalty or danger</b>. These become <b>P</b>. If the scenario says &ldquo;minimise battery&rdquo;, &ldquo;avoid collisions&rdquo;, or &ldquo;+5 for a correct bin&rdquo;, write it in P with those words.</li>
+<li>Underline every <b>place and thing the agent works among</b>: rooms, corridors, other robots, weather. These become <b>E</b>.</li>
+<li>Underline every <b>verb the agent performs</b>: move, pick up, spray, display, order. Each needs an <b>A</b>ctuator (wheels, gripper, nozzle, screen).</li>
+<li>For every <b>fact the agent must know</b> to act, add an <b>S</b>ensor: camera, GPS, battery monitor, distance sensor, keyboard.</li>
+<li>Check: every actuator has a sensor that tells it what to do; every P item can be measured.</li></ol>
+<p class="note"><b class="k">TIP</b>Use words from the story, then add what a robot of that kind obviously needs. Markers look for items that match the scenario, so a generic &ldquo;camera, GPS&rdquo; list scores less than &ldquo;camera to detect blocked corridors&rdquo;.</p></div></div>
+<div class="beat"><span class="bn">3</span><div><h3>Nine scenarios, built from the stories</h3>
+<div class="scroll"><table class="ls-t wrap"><thead><tr><th>Agent</th><th>Performance</th><th>Environment</th><th>Actuators</th><th>Sensors</th></tr></thead><tbody>
+<tr><td>Taxi driver</td><td>Safety, speed, legal, comfort, profit</td><td>Roads, traffic, pedestrians, passengers</td><td>Steering, accelerator, brake, horn</td><td>Cameras, GPS, speedometer, distance sensors</td></tr>
+<tr><td>Medical diagnosis</td><td>Healthy patient, low cost</td><td>Patient, hospital, staff</td><td>Questions, test or treatment recommendations</td><td>Symptoms, test results, patient&rsquo;s answers</td></tr>
+<tr><td>Part-picking robot</td><td>Percentage of parts in correct bins</td><td>Conveyor belt, parts, bins</td><td>Jointed arm and hand</td><td>Camera, joint-angle sensors</td></tr>
+<tr><td>Refinery controller</td><td>Purity, yield, safety</td><td>Plant, operators</td><td>Valves, pumps, heaters, displays</td><td>Temperature, pressure, chemical sensors</td></tr>
+<tr><td>Interactive English tutor</td><td>Student&rsquo;s test score</td><td>Set of students, testing agency</td><td>Exercises, suggestions, corrections</td><td>Typed answers</td></tr>
+<tr><td>Robot soccer player</td><td>Goals scored, games won</td><td>Field, ball, teammates, opponents</td><td>Wheels or legs, kicker</td><td>Camera, orientation sensor, team signals</td></tr>
+<tr><td>Online shopping agent</td><td>Low price, matches preferences, delivery time</td><td>Websites, vendors, shipping and payment systems</td><td>Display results, follow links, fill forms, place order</td><td>Page contents, the user&rsquo;s preferences</td></tr>
+<tr><td>Hospital robot (Fall 2025)</td><td>Correct delivery, least battery, no collisions</td><td>Pharmacy, corridors, intersections, rooms, blocked corridors</td><td>Wheel motors, gripper</td><td>Camera or ultrasonic sensor, location, battery level</td></tr>
+<tr><td>Postal robot (Spring 2026)</td><td>+5 correct bin, &minus;10 wrong, 1 s per move</td><td>Tray, four bins, letters</td><td>Arm, gripper to pick and drop</td><td>OCR scanner, arm-position sensor</td></tr></tbody></table></div></div></div>
+<div class="beat"><span class="bn">4</span><div><h3>Class Test 1: a scenario with the official answer</h3>
+<p>The farming-robot story in CT1 mentions hidden weeds, wind gusts, mud, a solar battery and a spray tank. The official answer shows exactly the habit above:</p>
+<ul><li><b>P:</b> weeds killed, no crop damage, minimal weed-killer wasted, battery use, not getting stuck &mdash; every item comes from a sentence in the story.</li><li><b>E:</b> corn field, hidden weeds, muddy or blocked tracks, autonomous tractors, farm workers, wind, rain, sunlight.</li><li><b>A:</b> wheels, steering motor, precision spray nozzle, liquid pump.</li><li><b>S:</b> cameras, GPS, wheel-slip sensors, battery monitor, tank-level sensor.</li></ul>
+<p>Notice &ldquo;tank-level sensor&rdquo; and &ldquo;wheel-slip sensors&rdquo;: the story says the tank is limited and wheels slip, so each fact the agent must know got a sensor.</p></div></div>
+<div class="beat"><span class="bn">5</span><div><h3>Mistakes that lose marks</h3>
+<ul><li>Writing the <b>agent&rsquo;s method</b> in P (&ldquo;uses BFS&rdquo;). P is the score of the result, not the algorithm.</li><li>Putting a <b>sensor in E</b> or the <b>agent itself in E</b>.</li><li>Forgetting that a <b>software</b> agent has actuators (display, send, order).</li><li>Leaving out the penalty or cost the scenario states.</li></ul></div></div>
+</div><aside class="ls-side">
+<div class="ls-card"><b>P</b><p>How success is scored: every goal, cost and penalty in the story.</p></div>
+<div class="ls-card"><b>E</b><p>Where it works: places, objects, other agents, weather.</p></div>
+<div class="ls-card"><b>A</b><p>What it acts with: one per action verb.</p></div>
+<div class="ls-card"><b>S</b><p>What it senses with: one per fact it needs.</p></div>
+</aside></div>
+<div class="ls-check"><b class="k">Check yourself</b>
+<details><summary>Fall 2025 says some corridors may be blocked. Which PEAS letter must change because of that sentence?</summary><p>Sensors: a distance or ultrasonic sensor (or camera) to detect a blocked corridor. Environment also mentions blocked corridors.</p></details>
+<details><summary>Is &ldquo;shortest path&rdquo; a performance measure for a taxi?</summary><p>It can be part of one (time, fuel), but P is a list of measurable outcomes: safe, fast, legal, comfortable, profitable. &ldquo;Shortest path&rdquo; alone ignores safety.</p></details>
+</div></section>
+
+<!--@env-->
+<section class="lesson deep" data-deep="env">
+<div class="ls-bar"><b>Full lesson</b><span>about 20 minutes &middot; each property explained with tests, traps and the full ten-example table</span></div>
+<div class="ls-grid"><div class="ls-main">
+<div class="beat"><span class="bn">1</span><div><h3>Seven questions, each with one test</h3>
+<p>The environment decides how hard the agent&rsquo;s job is. For each property below there is one test question to ask. Answer it from the story, then write the property, its definition and one fact from the scenario.</p>
+<div class="scroll"><table class="ls-t wrap"><thead><tr><th>Property</th><th>The test</th><th>Easy side</th><th>Hard side</th></tr></thead><tbody>
+<tr><td>Observable</td><td>Do the sensors give me <i>all</i> the facts I need to decide, every time?</td><td>Fully: chess board, crossword</td><td>Partially: noise, blocked view, hidden cards</td></tr>
+<tr><td>Agents</td><td>Does anyone else&rsquo;s behaviour change my outcome?</td><td>Single: crossword</td><td>Multi: chess (competitive), taxi traffic (cooperative and partly competitive)</td></tr>
+<tr><td>Deterministic</td><td>If I repeat the same action in the same state, always the same result?</td><td>Deterministic: a maze</td><td>Stochastic: dice, wheels that slip, an OCR that misreads at random</td></tr>
+<tr><td>Episodic</td><td>Does this decision affect the next one?</td><td>Episodic: spotting a faulty part on a belt</td><td>Sequential: chess, driving, battery used up</td></tr>
+<tr><td>Static</td><td>If I take time to think, does the world change?</td><td>Static: Sudoku</td><td>Dynamic: driving. Semi-dynamic: only the score changes (chess with a clock)</td></tr>
+<tr><td>Discrete</td><td>Are states, percepts and actions a finite list of separate values?</td><td>Discrete: board games</td><td>Continuous: steering angle, speed, temperature</td></tr>
+<tr><td>Known</td><td>Do I know the rules of how the world works?</td><td>Known: a game whose rules I have read</td><td>Unknown: I must learn how my actions change things</td></tr></tbody></table></div></div></div>
+<div class="beat"><span class="bn">2</span><div><h3>Properties people confuse</h3>
+<div class="ls-gh"><div><b>Stochastic vs dynamic</b><span>Stochastic: same action, different outcomes. Dynamic: the world moves while I think. A fair die in a static room is stochastic and static.</span></div><div><b>Episodic vs deterministic</b><span>Unrelated. Episodic is about whether decisions link up over time; deterministic is about whether one action has one outcome.</span></div><div><b>Known vs observable</b><span>Known: do I know the <i>rules</i>? Observable: can I see the current <i>state</i>? A known game can be partly observable (poker).</span></div><div><b>Single vs multi-agent</b><span>Another agent counts only if my score depends on its behaviour in a way I must predict. The weather is not an agent.</span></div></div>
+<p><b>Semi-dynamic</b> trips everyone. Chess with a clock: the board does not change while you think (so not dynamic), but your score changes with time because the clock runs. That is semi-dynamic. Also ask yourself why the deck calls an automated car a <i>partially competitive</i> multi-agent system: cars cooperate (avoiding crashes) and compete (for the same road space and parking).</p></div></div>
+<div class="beat"><span class="bn">3</span><div><h3>The lecture&rsquo;s table with a reason for every cell</h3>
+<div class="scroll"><table class="ls-t wrap"><thead><tr><th>Task</th><th>Observable</th><th>Agents</th><th>Outcome</th><th>Episodes</th><th>Timing</th><th>Values</th></tr></thead><tbody>
+<tr><td>Crossword puzzle</td><td>Full: every clue and square visible</td><td>Single</td><td>Deterministic</td><td>Sequential: one answer affects crossing words</td><td>Static</td><td>Discrete</td></tr>
+<tr><td>Chess with a clock</td><td>Full: all pieces visible</td><td>Multi: an opponent</td><td>Deterministic</td><td>Sequential</td><td>Semi-dynamic: clock</td><td>Discrete</td></tr>
+<tr><td>Poker</td><td>Partial: hidden cards</td><td>Multi</td><td>Stochastic: shuffled deal</td><td>Sequential</td><td>Static</td><td>Discrete</td></tr>
+<tr><td>Backgammon</td><td>Full: board visible</td><td>Multi</td><td>Stochastic: dice</td><td>Sequential</td><td>Static</td><td>Discrete</td></tr>
+<tr><td>Taxi driving</td><td>Partial: blind spots, unknown intentions</td><td>Multi</td><td>Stochastic: traffic</td><td>Sequential</td><td>Dynamic</td><td>Continuous: steering, speed</td></tr>
+<tr><td>Medical diagnosis</td><td>Partial: symptoms show part of the state</td><td>Single (usually)</td><td>Stochastic</td><td>Sequential if tests and treatment follow</td><td>Dynamic: patient changes</td><td>Continuous</td></tr>
+<tr><td>Image analysis</td><td>Full: the whole image given</td><td>Single</td><td>Deterministic</td><td>Episodic: each image alone</td><td>Semi-dynamic (if timed)</td><td>Continuous: pixel values</td></tr>
+<tr><td>Part-picking robot</td><td>Partial: limited sensors</td><td>Single</td><td>Stochastic: parts slip</td><td>Episodic: each part separate</td><td>Dynamic: belt moves</td><td>Continuous</td></tr>
+<tr><td>Refinery controller</td><td>Partial: hidden process variables</td><td>Single</td><td>Stochastic</td><td>Sequential</td><td>Dynamic</td><td>Continuous</td></tr>
+<tr><td>English tutor</td><td>Partial: student&rsquo;s knowledge hidden</td><td>Multi: the student</td><td>Stochastic</td><td>Sequential</td><td>Dynamic</td><td>Discrete</td></tr></tbody></table></div>
+<p>The deck warns: <b>answers depend on how the task is defined.</b> Medical diagnosis is <i>episodic</i> if the task is &ldquo;pick a diagnosis from a list of symptoms&rdquo; but <i>sequential</i> if it includes tests and treatment over time. It is single-agent because the disease is not usefully modelled as an agent, yet it has a multi-agent side if the system must deal with stubborn patients and sceptical staff. State your assumption in the exam.</p>
+<p class="note"><b class="k">THE HARDEST CASE</b>Partially observable, multi-agent, stochastic, sequential, dynamic, continuous and unknown. Taxi driving is hard in every one of these senses except that the driver mostly knows the rules.</p></div></div>
+<div class="beat"><span class="bn">4</span><div><h3>Class Test 1: five properties, five one-line reasons</h3>
+<p>The official CT1 answer for the farming robot is a model of the length expected: one label and one reason that quotes the story.</p>
+<table class="ls-t wrap"><tbody>
+<tr><td>Partially observable</td><td>Thick corn leaves hide weeds, and future weather is unknown.</td></tr>
+<tr><td>Multi-agent</td><td>It shares the field with autonomous irrigation tractors and farm workers.</td></tr>
+<tr><td>Stochastic</td><td>Wind gusts blow the spray off target and wheels slip in mud at random.</td></tr>
+<tr><td>Dynamic</td><td>Weather changes, mud forms, tractors and workers move all the time.</td></tr>
+<tr><td>Sequential</td><td>Wasting battery or weed-killer now leaves less for the rest of the field.</td></tr></tbody></table>
+<p>The drone question (Set B) is the same shape: hills and canopies block the view (partial), park-ranger drones and birds (multi-agent), wind gusts and fog (stochastic), moving fog and other flyers (dynamic), headwinds and detours drain the battery needed to return home (sequential).</p></div></div>
+<div class="beat"><span class="bn">5</span><div><h3>Spring 2026 Q1(a), the way to write it</h3>
+<div class="write"><span class="k">EPISODIC</span><div>Each letter is sorted on its own. Where one letter goes does not change the correct bin or the reward of the next letter, so decisions do not link up over time.</div></div>
+<div class="write"><span class="k">STOCHASTIC</span><div>The OCR misreads the district 15% of the time, at random. The same letter, state and action can therefore give different outcomes (+5 or &minus;10), so the next state is not fully determined.</div></div>
+<p>Each answer has the shape <b>property &rarr; its definition &rarr; the fact from the story</b>.</p></div></div>
+</div><aside class="ls-side">
+<div class="ls-card"><b>Answer shape</b><p>Property, definition in your own words, one fact from the scenario. If you had to assume something, say so.</p></div>
+<div class="ls-card"><b>Clue words</b><p>hidden, fog, blind corner &rarr; partial. Slip, random, wind, dice &rarr; stochastic. Moving crowds, weather &rarr; dynamic. Battery, fuel, long-term &rarr; sequential. Steering angle &rarr; continuous.</p></div>
+<div class="ls-card"><b>Never forget</b><p>Chess with a clock is semi-dynamic, and the hardest case is all seven hard sides at once.</p></div>
+</aside></div>
+<div class="ls-check"><b class="k">Check yourself</b>
+<details><summary>A robot sorts parts on a moving belt. Episodic or sequential? Static or dynamic?</summary><p>Episodic: each part is judged on its own. Dynamic: the belt keeps moving while the robot decides.</p></details>
+<details><summary>Why is poker partially observable but still &ldquo;known&rdquo;?</summary><p>You cannot see the other players&rsquo; cards (partial), yet you know the rules of the game (known). The two properties are independent.</p></details>
+<details><summary>If dirt appears randomly in the vacuum world, is it deterministic?</summary><p>No. Even with full knowledge of the state and your action, the next state is not fixed, because dirt may appear.</p></details>
+</div></section>
+
+<!--@problem-->
+<section class="lesson deep" data-deep="problem">
+<div class="ls-bar"><b>Full lesson</b><span>about 20 minutes &middot; how a problem-solving agent works, and how to formulate any problem</span></div>
+<div class="ls-grid"><div class="ls-main">
+<div class="beat"><span class="bn">1</span><div><h3>The problem-solving agent: formulate, search, execute</h3>
+<p>A goal-based agent in a fully observable, deterministic, known, static world follows a three-step loop. Because it knows exactly what each action does, it can find a whole plan <b>in its head</b> before moving a wheel.</p>
+<ol class="ls-ol"><li><b>Formulate</b> the goal (be in Bucharest) and the problem (which states and actions to think about).</li><li><b>Search</b> for a sequence of actions that reaches the goal. This is what the rest of the course is about.</li><li><b>Execute</b> the plan, one action at a time, with its eyes closed: it does not need new percepts because nothing can surprise it.</li></ol>
+<p>That is why this chapter assumes the environment is <b>fully observable, deterministic, discrete, known and static</b>. If the world could surprise the agent, the plan could break.</p></div></div>
+<div class="beat"><span class="bn">2</span><div><h3>The six parts of a formulation</h3>
+<div class="scroll"><table class="ls-t wrap"><thead><tr><th>Part</th><th>What to write</th><th>Test it</th></tr></thead><tbody>
+<tr><td>States</td><td>Everything that can change and matters for the goal or the cost.</td><td>Can I describe any situation of the problem with it?</td></tr>
+<tr><td>Initial state</td><td>The starting values of those things.</td><td>One specific state, not a set.</td></tr>
+<tr><td>Actions</td><td>What can be done in a state, with restrictions.</td><td>Say &ldquo;ACTIONS(s)&rdquo; for each s: which are legal?</td></tr>
+<tr><td>Transition model</td><td>The state that results from an action: RESULT(s, a).</td><td>Deterministic: one answer.</td></tr>
+<tr><td>Goal test</td><td>A yes/no condition on a state.</td><td>For any state, I can answer it.</td></tr>
+<tr><td>Path cost</td><td>The cost of each action. Total cost = sum along the path.</td><td>Matches the performance measure (time, battery, distance).</td></tr></tbody></table></div>
+<p>A <b>solution</b> is a sequence of actions from the initial state to a goal state, and an <b>optimal solution</b> is the one with the lowest path cost. Some books combine the states, initial state, actions and transitions into the <b>state space</b>, which you can picture as a graph: nodes are states, arrows are actions.</p></div></div>
+<div class="beat"><span class="bn">3</span><div><h3>What goes into the state: world state vs search state</h3>
+<p>The <b>world state</b> has every detail (the colour of the corridors, the time of day). The <b>search state</b> keeps only what planning needs. A useful rule: <i>a fact belongs in the state if it can change and the goal or the cost depends on it.</i></p>
+<table class="ls-t wrap"><thead><tr><th>Problem</th><th>State</th><th>Why</th></tr></thead><tbody>
+<tr><td>Route finding (Romania)</td><td>The town you are in</td><td>Only position matters.</td></tr>
+<tr><td>Eat all dots (Pacman)</td><td>(x, y) plus a true/false for every dot</td><td>The goal depends on which dots remain.</td></tr>
+<tr><td>Hospital robot with limited battery</td><td>Location + remaining battery</td><td>The battery limits which journeys are possible.</td></tr>
+<tr><td>8-puzzle</td><td>The arrangement of the 8 tiles and the blank</td><td>Nothing else matters.</td></tr></tbody></table></div></div>
+<div class="beat"><span class="bn">4</span><div><h3>The real exam questions, written out in full</h3>
+<!--VIS:puzzle8-->
+<p><b>Summer 2026 Q1(a): the 8-puzzle.</b> The printed question gives an initial and a goal board and says &ldquo;formulate solving this puzzle as a search problem mentioning all the basic components&rdquo;.</p>
+<div class="write"><span class="k">WRITE THIS [2]</span><div><b>States:</b> every arrangement of tiles 1&ndash;8 and the blank on the 3&times;3 board. <b>Initial state:</b> 1 2 3 / 8 _ 4 / 7 6 5. <b>Actions:</b> move the blank up, down, left or right, if it stays on the board (equivalently slide a neighbouring tile into the blank). <b>Transition model:</b> the blank swaps places with that tile. <b>Goal test:</b> is the board 2 8 1 / _ 4 3 / 7 6 5? <b>Path cost:</b> 1 per move, so the cost of a solution is its number of moves.</div></div>
+<p>From the initial state the blank is in the centre, so all four moves are legal and the start has 4 successors. A corner blank would have 2, an edge blank 3.</p>
+<p><b>Spring 2026 Q1(b): the postal robot.</b> The wording to use: states are the robot&rsquo;s position (tray or one of four bins) and the letter&rsquo;s status (on the tray, held, dropped); initial state: robot at the tray, letter on it; actions: pick up and read the label, move to an adjacent position, drop; goal: the letter is in the bin of its district; cost: 1 second per move. The +5 and &minus;10 are about the <b>outcome</b>, so mention them as a reward you maximise or as a cost you minimise, and say that the OCR may misread so the real district is not directly known. State your assumption, as the question gives no single right answer.</p>
+<p><b>Fall 2025 Q1(b): the hospital robot.</b> States: location and remaining battery. Actions: move to an adjacent <i>unblocked</i> corridor. Transition: new location, battery minus one. Goal: medicine delivered at the right room. Cost: one battery unit per move. The reason the battery is in the state: the question says it is limited and every move uses one unit.</p></div></div>
+<div class="beat"><span class="bn">5</span><div><h3>Abstraction: leaving things out on purpose</h3>
+<p>The real world is too detailed to search. <b>Abstraction</b> removes detail that does not change the answer. Driving from Arad to Bucharest, you ignore the weather, the radio and the other cars: the state is just the town. The test of a good abstraction: every abstract solution can be turned back into a real one, and carrying it out is easier than solving the original problem.</p>
+<p>Romania example: Arad&rarr;Sibiu&rarr;Rimnicu Vilcea&rarr;Pitesti&rarr;Bucharest costs 140 + 80 + 97 + 101 = 418. Via Fagaras: 140 + 99 + 211 = 450. Both are <b>solutions</b>; only the first is <b>optimal</b>.</p></div></div>
+</div><aside class="ls-side">
+<div class="ls-card"><b>Six lines to write</b><p>States, initial state, actions, transition model, goal test, path cost. Label each one.</p></div>
+<div class="ls-card"><b>State it if it changes</b><p>If a resource limits the plan (battery, fuel, money), put it in the state.</p></div>
+<div class="ls-card"><b>Solution vs optimal</b><p>Any path to the goal is a solution. Optimal means the cheapest solution.</p></div>
+</aside></div>
+<div class="ls-check"><b class="k">Check yourself</b>
+<details><summary>In the 8-puzzle, how many successors does the start state of Summer 2026 have, and why?</summary><p>Four. The blank is in the middle square, so it can move up, down, left or right and all stay on the board.</p></details>
+<details><summary>Why must the state of the eat-all-dots problem include which dots remain?</summary><p>Because the goal test (all dots eaten) depends on them, and the same position with different dots left is a different situation.</p></details>
+<details><summary>Is a path cost needed if every action costs the same?</summary><p>You still state it (usually 1 per action). It makes the optimal solution the one with the fewest actions.</p></details>
+</div></section>

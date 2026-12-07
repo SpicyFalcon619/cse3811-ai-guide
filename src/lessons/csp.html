@@ -1,0 +1,203 @@
+<!--@csp-->
+<section class="lesson deep" data-deep="csp">
+<div class="ls-bar"><b>Full lesson</b><span>about 20 minutes &middot; how to formulate any CSP, with the formulations most likely to be asked</span></div>
+<div class="ls-grid"><div class="ls-main">
+<div class="beat"><span class="bn">1</span><div><h3>Start from a timetable</h3>
+<p>You must give three exams, AI, CA and SE, a time each. AI and CA share students, and so do CA and SE, so those pairs cannot overlap. You do not care in what order you fill the timetable, only that the final one has no clash. That is a <b>constraint satisfaction problem</b>: the answer is the filled-in values, not a path.</p>
+<table class="ls-t wrap"><thead><tr><th>Part</th><th>Plain English</th><th>Timetable</th></tr></thead><tbody>
+<tr><td>Variables X</td><td>What must I decide?</td><td>AI, CA, SE</td></tr>
+<tr><td>Domains D</td><td>What options does each have?</td><td>9 AM, 11 AM, 2 PM</td></tr>
+<tr><td>Constraints C</td><td>Which combinations are allowed?</td><td>AI &ne; CA, CA &ne; SE</td></tr></tbody></table>
+<p>AI and SE may share 9 AM: no rule forbids it. Constraints only restrict what you wrote.</p></div></div>
+<div class="beat"><span class="bn">2</span><div><h3>Assignments: partial, complete, consistent</h3>
+<table class="ls-t wrap"><thead><tr><th>Assignment</th><th>Complete?</th><th>Consistent?</th></tr></thead><tbody>
+<tr><td>AI = 9</td><td>no (CA, SE unset)</td><td>yes, nothing broken yet</td></tr>
+<tr><td>AI = 9, CA = 9</td><td>no</td><td><b>no</b>: AI &ne; CA broken</td></tr>
+<tr class="win"><td>AI = 9, CA = 11, SE = 9</td><td>yes</td><td>yes: <b>a solution</b></td></tr></tbody></table>
+<p>A <b>solution</b> is a complete and consistent assignment. A <b>partial</b> assignment sets some variables; <b>consistent</b> means it breaks no constraint (so far). Unlike BFS or A*, the order in which you filled in the values is not part of the answer.</p></div></div>
+<div class="beat"><span class="bn">3</span><div><h3>Constraint graph: nodes are variables, edges are rules</h3>
+<!--VIS:triangle-->
+<p>For binary constraints draw one node per variable and one edge between two variables that appear in a constraint. For Australia (WA, NT, SA, Q, NSW, V, T) with domain {red, green, blue}, neighbouring regions differ, giving nine edges: WA&ndash;NT, WA&ndash;SA, NT&ndash;SA, NT&ndash;Q, SA&ndash;Q, SA&ndash;NSW, SA&ndash;V, Q&ndash;NSW, NSW&ndash;V. <b>T has no edges</b> (Tasmania touches nothing), so it is an independent subproblem. You do <b>not</b> travel along these edges as in route finding: they are restrictions, not moves, and the nodes are variables, not search states. A missing edge means no direct binary restriction.</p>
+<p>The number of complete assignments is d<sup>n</sup> (d values, n variables) before any constraint is applied: 3<sup>7</sup> = 2,187 for Australia. The techniques of this chapter avoid checking them all.</p></div></div>
+<div class="beat"><span class="bn">4</span><div><h3>Kinds of constraints and of domains</h3>
+<table class="ls-t wrap"><thead><tr><th>Constraint</th><th>Involves</th><th>Example</th></tr></thead><tbody>
+<tr><td>Unary</td><td>one variable</td><td>SA &ne; green: just remove green from SA&rsquo;s domain</td></tr>
+<tr><td>Binary</td><td>two variables</td><td>WA &ne; SA (the edges of the constraint graph)</td></tr>
+<tr><td>Higher-order</td><td>three or more</td><td>A + B + C = 10; a Sudoku &ldquo;all different&rdquo;; a cryptarithmetic column</td></tr>
+<tr><td>Soft (preference)</td><td>any</td><td>prefer morning classes: a cost, not a rule</td></tr></tbody></table>
+<p><b>Domains:</b> discrete finite (colours, Booleans), discrete infinite (integers, strings: job start times), continuous (real-valued times; linear constraints can be solved by linear programming).</p></div></div>
+<div class="beat"><span class="bn">5</span><div><h3>Formulations to be able to write cold</h3>
+<table class="ls-t wrap"><thead><tr><th>Problem</th><th>Variables</th><th>Domains</th><th>Constraints</th></tr></thead><tbody>
+<tr><td>Map colouring</td><td>One per region</td><td>The colours</td><td>Adjacent regions differ</td></tr>
+<tr><td>Exam scheduling</td><td>One per exam</td><td>The time slots</td><td>Exams sharing students differ; room capacity if stated</td></tr>
+<tr><td>Sudoku</td><td>Each empty cell (clues fixed)</td><td>1 to 9</td><td>All different in each row, column and 3&times;3 box</td></tr>
+<tr><td>N-queens (row model)</td><td>Q<sub>1</sub>&hellip;Q<sub>N</sub>, one per row</td><td>1 to N: the column</td><td>Q<sub>i</sub> &ne; Q<sub>j</sub> and |Q<sub>i</sub> &minus; Q<sub>j</sub>| &ne; |i &minus; j|</td></tr>
+<tr><td>N-queens (square model)</td><td>X<sub>ij</sub> for each of N&sup2; squares</td><td>{0, 1}</td><td>Exactly N ones; no two in a row, column or diagonal</td></tr></tbody></table>
+<p><b>Cryptarithmetic TWO + TWO = FOUR.</b> Variables: letters T, W, O, F, U, R and carries C<sub>1</sub>, C<sub>2</sub>, C<sub>3</sub>. Domains: letters 0&ndash;9 (T and F not 0, as leading digits), carries {0, 1}. Constraints: all letters different, and one per column:</p>
+<table class="ls-t"><thead><tr><th>Column</th><th>Constraint</th></tr></thead><tbody><tr><td>Ones</td><td>2&middot;O = R + 10&middot;C<sub>1</sub></td></tr><tr><td>Tens</td><td>C<sub>1</sub> + 2&middot;W = U + 10&middot;C<sub>2</sub></td></tr><tr><td>Hundreds</td><td>C<sub>2</sub> + 2&middot;T = O + 10&middot;C<sub>3</sub></td></tr><tr><td>Thousands</td><td>C<sub>3</sub> = F</td></tr></tbody></table>
+<p>One solution to verify: 734 + 734 = 1468, so T = 7, W = 3, O = 4, F = 1, U = 6, R = 8 and carries C<sub>1</sub> = 0, C<sub>2</sub> = 0, C<sub>3</sub> = 1. You never need to memorise it, only to write the variables, domains and constraints and check an assignment.</p></div></div>
+<div class="beat"><span class="bn">6</span><div><h3>Why a CSP is easier than a general search problem</h3>
+<p>A general search problem treats states as black boxes. A CSP&rsquo;s state has structure: variables with domains and constraints that name <b>which variables interact</b>. That lets us detect early that a partial assignment cannot be completed (a violated constraint, an empty domain) and prune the whole branch, and to split independent parts (Tasmania). Real uses: timetabling, scheduling, hardware configuration, circuit layout, fault diagnosis.</p></div></div>
+</div><aside class="ls-side">
+<div class="ls-card"><b>Three headings</b><p>Variables, Domains, Constraints. Then the constraint graph.</p></div>
+<div class="ls-card"><b>Solution</b><p>Complete and consistent. The order you filled it is not part of the answer.</p></div>
+<div class="ls-card"><b>Numbers</b><p>d<sup>n</sup> complete assignments before constraints.</p></div>
+</aside></div>
+<div class="ls-check"><b class="k">Check yourself</b>
+<details><summary>Is {A = R, B = G} (C unset) a solution of triangle colouring?</summary><p>No. It is a consistent <i>partial</i> assignment but not complete.</p></details>
+<details><summary>Formulate scheduling four lectures in two rooms with two lecturers who each teach two lectures.</summary><p>Variables: one per lecture. Domain: (room, time slot) pairs. Constraints: no two lectures in the same room at the same time; no lecturer teaches two lectures at the same time.</p></details>
+</div></section>
+
+<!--@backtrack-->
+<section class="lesson deep" data-deep="backtrack">
+<div class="ls-bar"><b>Full lesson</b><span>about 20 minutes &middot; backtracking as a depth-first search over assignments</span></div>
+<div class="ls-grid"><div class="ls-main">
+<div class="beat"><span class="bn">1</span><div><h3>Search over partial assignments</h3>
+<p>Treat the CSP as a search problem: a state is a partial assignment, the start is the empty assignment, an action assigns one value to one unassigned variable, and the goal is a complete consistent assignment. Run DFS on it. Two improvements make it practical:</p>
+<ul><li><b>One variable per level.</b> Assignments commute: WA = red then NT = green is the same as NT = green then WA = red. If you allowed every order, the tree would have n! &middot; d<sup>n</sup> leaves; fixing the order of variables gives only d<sup>n</sup>.</li><li><b>Check as you go.</b> Try only values that do not conflict with the values already assigned. A branch dies the moment it breaks a rule, not at the bottom.</li></ul>
+<p class="formula">Backtracking = DFS + one variable per level + fail as soon as a constraint is violated</p></div></div>
+<div class="beat"><span class="bn">2</span><div><h3>The smallest example, exactly</h3>
+<!--VIS:bt_tree-->
+<p>X &ne; Y, D(X) = {1, 2}, D(Y) = {1}. Order: X, then Y; values ascending.</p>
+<table class="ls-t wrap"><thead><tr><th>Step</th><th>Do</th><th>Why</th></tr></thead><tbody>
+<tr><td>1</td><td>X = 1</td><td>No assigned neighbour yet: allowed.</td></tr>
+<tr><td>2</td><td>Try Y = 1</td><td>Rejected: X = Y.</td></tr>
+<tr><td>3</td><td>Y has no value left: backtrack, undo X = 1</td><td>Return to the most recent decision that has another option.</td></tr>
+<tr><td>4</td><td>X = 2</td><td>Its next unused value.</td></tr>
+<tr class="win"><td>5</td><td>Y = 1</td><td>2 &ne; 1: complete and consistent. Solution.</td></tr></tbody></table>
+<p>Two rules to remember: <b>go back to the most recent variable that still has a value to try</b>, not to the start. And a value that failed once is not forbidden forever: Y = 1 failed under X = 1 but is perfect under X = 2.</p></div></div>
+<div class="beat"><span class="bn">3</span><div><h3>How big is the tree?</h3>
+<p>At level l (l variables already assigned) there are (n &minus; l)&middot;d choices if you may pick any variable, but only d if the order is fixed. Without any pruning, the tree has d<sup>n</sup> leaves. Backtracking cuts a branch as soon as a constraint is violated, which is why it solves 25-queens where blind DFS cannot. It still has an exponential worst case. It is <b>complete</b> (it tries every assignment unless a constraint rules it out), and it needs only O(n) memory (the current assignment and the stack).</p></div></div>
+<div class="beat"><span class="bn">4</span><div><h3>Plain backtracking has no look-ahead</h3>
+<p>It only notices a problem when it tries a value and finds a clash <b>with an already-assigned variable</b>. The unassigned variables&rsquo; domains stay full. So it can waste a lot of time: if WA = red and Q = green make NT impossible, backtracking does not find out until it reaches NT, possibly after assigning several unrelated variables in between. The next two pages add that look-ahead (filtering) and a smarter order (MRV, LCV).</p></div></div>
+<div class="beat"><span class="bn">5</span><div><h3>Writing a backtracking answer in the exam</h3>
+<p>One row per attempt: the variable, the value tried, accepted or rejected with the constraint that rejected it, and the word <b>backtrack</b> where you undo. At the end write the complete assignment and check every constraint, naming each one (for example &ldquo;R &ne; G, R &ne; B, G &ne; B&rdquo;). State the variable order and the value order you used; if the question gives them, use exactly those.</p></div></div>
+</div><aside class="ls-side">
+<div class="ls-card"><b>Mantra</b><p>DFS over assignments. Fail early. Undo the latest choice with an option left.</p></div>
+<div class="ls-card"><b>Memory</b><p>Only the current assignment: O(n).</p></div>
+<div class="ls-card"><b>Weak</b><p>No look-ahead. Domains stay full until a clash is hit.</p></div>
+</aside></div>
+<div class="ls-check"><b class="k">Check yourself</b>
+<details><summary>Why are the variables assigned in a fixed order?</summary><p>Because assignment order does not change the solution (commutativity). Allowing every order multiplies the search tree by n! for no benefit.</p></details>
+<details><summary>When a value fails, do you remove it from the variable&rsquo;s domain permanently?</summary><p>No. It failed only in that context. After backtracking to an earlier variable and trying another value, the same value may be perfectly legal.</p></details>
+</div></section>
+
+<!--@filtering-->
+<section class="lesson deep" data-deep="filtering">
+<div class="ls-bar"><b>Full lesson</b><span>about 30 minutes &middot; forward checking, arc consistency and AC-3, worked step by step</span></div>
+<div class="ls-grid"><div class="ls-main">
+<div class="beat"><span class="bn">1</span><div><h3>Why filter at all?</h3>
+<p>Backtracking only learns a branch is dead when it collides with it. <b>Filtering</b> keeps a domain for every unassigned variable and crosses off values that can no longer work. If any domain becomes <b>empty</b>, the branch is dead, and you know it <i>now</i>. Two strengths of filtering: forward checking (cheap) and arc consistency (stronger).</p></div></div>
+<div class="beat"><span class="bn">2</span><div><h3>Forward checking, step by step</h3>
+<p>After assigning X = v, visit <b>only the unassigned neighbours</b> of X and remove every value that conflicts with v. Fail immediately if any neighbour&rsquo;s domain is empty; otherwise continue. Triangle colouring with {R, G, B}:</p>
+<table class="ls-t"><thead><tr><th>Step</th><th>D(A)</th><th>D(B)</th><th>D(C)</th><th>Note</th></tr></thead><tbody>
+<tr><td>start</td><td>RGB</td><td>RGB</td><td>RGB</td><td>all options</td></tr>
+<tr><td>A = R</td><td>R</td><td>GB</td><td>GB</td><td>remove R from B and C</td></tr>
+<tr><td>B = G</td><td>R</td><td>G</td><td>B</td><td>remove G from C</td></tr>
+<tr><td>C = B</td><td>R</td><td>G</td><td>B</td><td>all assigned</td></tr></tbody></table>
+<p>A <b>singleton domain</b> (like C = {B}) only says one value is left; it is not an assignment until you choose it. If B originally had only {R}, then A = R would leave D(B) empty: fail at once, restore B = {R}, undo A = R and try another value for A.</p>
+<p><b>The Australia example from the slides:</b> WA = R removes R from NT and SA. Then Q = G removes G from NT, SA and NSW.</p>
+<table class="ls-t"><thead><tr><th>After</th><th>WA</th><th>NT</th><th>SA</th><th>Q</th><th>NSW</th><th>V</th><th>T</th></tr></thead><tbody>
+<tr><td>start</td><td>RGB</td><td>RGB</td><td>RGB</td><td>RGB</td><td>RGB</td><td>RGB</td><td>RGB</td></tr>
+<tr><td>WA = R</td><td>R</td><td>GB</td><td>GB</td><td>RGB</td><td>RGB</td><td>RGB</td><td>RGB</td></tr>
+<tr><td>Q = G</td><td>R</td><td>B</td><td>B</td><td>G</td><td>RB</td><td>RGB</td><td>RGB</td></tr></tbody></table>
+<p>NT and SA are both left with just {B}, but they are neighbours: a contradiction. Forward checking does not see it, because it only looks from an assigned variable to its unassigned neighbours, never between two unassigned ones.</p></div></div>
+<div class="beat"><span class="bn">3</span><div><h3>Arc consistency: one arc, one question</h3>
+<p>An <b>arc</b> X&rarr;Y is a constraint seen from X. It is <b>consistent</b> if for <b>every</b> value x in D(X) there is <b>at least one</b> value y in D(Y) with the constraint satisfied. <b>REVISE(X, Y)</b> deletes the unsupported values <b>from X</b> (never from Y).</p>
+<table class="ls-t wrap"><thead><tr><th>Constraint</th><th>Domains</th><th>REVISE(X, Y)</th></tr></thead><tbody>
+<tr><td>X &ne; Y</td><td>D(X) = {1, 2, 3}, D(Y) = {2}</td><td>1 has support (2). <b>2</b> has none: delete. 3 has support. D(X) = {1, 3}.</td></tr>
+<tr><td>X &lt; Y</td><td>D(X) = {1, 2, 3}, D(Y) = {2, 3}</td><td>1&lt;2 ok, 2&lt;3 ok, <b>3</b> has nothing bigger: delete. D(X) = {1, 2}.</td></tr>
+<tr><td>X = Y</td><td>D(X) = {1, 2, 3}, D(Y) = {2, 3}</td><td>Delete <b>1</b>. D(X) = {2, 3}.</td></tr>
+<tr><td>X &ne; Y</td><td>D(X) = {1, 2}, D(Y) = {1, 2}</td><td>x = 1 can use y = 2; x = 2 can use y = 1. Nothing deleted, though (1,1) and (2,2) are illegal.</td></tr></tbody></table>
+<p>The last row is the common misunderstanding: a value needs only <b>one</b> supporter, not agreement with every value of Y. The reverse arc Y&rarr;X is a separate question: in the first row, Y = {2} still has support from 1 or 3.</p></div></div>
+<div class="beat"><span class="bn">4</span><div><h3>FC against AC on a chain and a triangle</h3>
+<!--VIS:fc_chain-->
+<p><b>Chain A&ndash;B&ndash;C</b>, adjacent values must differ, all domains {R, G}. Assign A = R. FC removes R from B: B = {G}. FC stops: B is not assigned so it does not look from B to C, and C stays {R, G}. AC propagates B = {G} to C: C = G has no support (C &ne; B), so C = {R}. More pruned, with no extra assignment.</p>
+<p><b>Triangle with two colours</b>, A = R, D(B) = D(C) = {R, G}. FC: remove R from B and C, leaving G and G. Neither is empty, so FC thinks it is fine. AC-3 checks B&rarr;C: G in B needs a different value in C, but C = {G}: no support, so B becomes empty: <b>fail now</b>. FC checks neighbours of the assigned variable; AC-3 propagates support checks between unassigned variables as well, at a higher cost per step.</p></div></div>
+<div class="beat"><span class="bn">5</span><div><h3>AC-3 by hand: the queue</h3>
+<ol class="ls-ol"><li>Put every directed arc in a queue (both X&rarr;Y and Y&rarr;X for each binary constraint).</li><li>Pop X&rarr;Y. Run REVISE: delete the values of X with no support in Y.</li><li>If D(X) is empty: <b>fail</b>.</li><li>If D(X) shrank: add every arc Z&rarr;X back to the queue (for each other neighbour Z of X, not Y). Z may have relied on a value you just removed.</li><li>Repeat until the queue is empty.</li></ol>
+<p>Triangle, A = R (assigned), B and C start {R, G}. Write each arc as a pair, for instance BA = B&rarr;A:</p>
+<div class="scroll"><table class="ls-t"><thead><tr><th>Step</th><th>Pop</th><th>Domains after</th><th>Queue after</th></tr></thead><tbody>
+<tr><td>0</td><td>initialise</td><td>A = R, B = RG, C = RG</td><td>BA, CA, BC, CB, AB, AC</td></tr>
+<tr><td>1</td><td>B&rarr;A: R has no support</td><td>A = R, B = G, C = RG</td><td>CA, BC, CB, AB, AC, CB</td></tr>
+<tr><td>2</td><td>C&rarr;A: R has no support</td><td>A = R, B = G, C = G</td><td>BC, CB, AB, AC, CB, BC</td></tr>
+<tr class="win"><td>3</td><td>B&rarr;C: G has no support</td><td>B = &empty;</td><td>FAIL, stop</td></tr></tbody></table></div>
+<p>At step 1 B shrank, so C&rarr;B was re-queued. The arc from A (the one that caused the shrink) is skipped. A queue that suppresses duplicates is shorter but finds the same failure. <b>When the queue empties with no empty domain, the CSP is arc-consistent, which does not mean solved</b>: a triangle with every domain {R, G} is arc-consistent but cannot be coloured. An empty domain proves <i>this branch</i> fails, not that the original CSP has no solution.</p></div></div>
+<div class="beat"><span class="bn">6</span><div><h3>MAC and choosing a filter</h3>
+<p>Maintaining arc consistency after each assignment (<b>MAC</b>) starts the queue with only the arcs into the newly assigned variable and propagates outwards. In an exam: if the question says &ldquo;with forward checking&rdquo;, do FC; &ldquo;with arc consistency&rdquo; or &ldquo;AC-3&rdquo;, do that; do not run both. AC-3 does everything FC does and more.</p>
+<p><b>Restoring on failure.</b> Take a snapshot of all domains before each assignment, and restore it when the branch fails. Never restore values deleted by an <i>older</i> decision still on the stack.</p></div></div>
+</div><aside class="ls-side">
+<div class="ls-card"><b>FC</b><p>Cross off the assigned value in its unassigned neighbours. Fail on an empty domain.</p></div>
+<div class="ls-card"><b>AC-3</b><p>Queue of arcs. REVISE removes unsupported values from the first variable. Requeue arcs into it.</p></div>
+<div class="ls-card"><b>Direction</b><p>REVISE(X, Y) deletes from X only.</p></div>
+<div class="ls-card"><b>Not enough</b><p>Arc-consistent is not the same as solved.</p></div>
+</aside></div>
+<div class="ls-check"><b class="k">Check yourself</b>
+<details><summary>X &ne; Y, D(X) = {1, 2, 3}, D(Y) = {2}. Revise X&rarr;Y.</summary><p>D(X) = {1, 3}. Value 2 has no different partner in Y.</p></details>
+<details><summary>Triangle RGB, A = R then B = G. What is D(C) after forward checking?</summary><p>{B}. R was removed by A and G by B.</p></details>
+<details><summary>Why can AC-3 detect failures that FC misses?</summary><p>It checks arcs between unassigned variables and propagates every domain reduction, while FC only looks at neighbours of the newest assignment.</p></details>
+</div></section>
+
+<!--@ordering-->
+<section class="lesson deep" data-deep="ordering">
+<div class="ls-bar"><b>Full lesson</b><span>about 25 minutes &middot; MRV, degree, LCV, and everything together on a real map</span></div>
+<div class="ls-grid"><div class="ls-main">
+<div class="beat"><span class="bn">1</span><div><h3>Five names, three different jobs</h3>
+<table class="ls-t wrap"><thead><tr><th>Technique</th><th>Question it answers</th></tr></thead><tbody>
+<tr><td>Backtracking</td><td>What do I do when a choice turns out impossible?</td></tr>
+<tr><td>MRV</td><td>Which <b>variable</b> next?</td></tr>
+<tr><td>Degree</td><td>MRV ties: which variable constrains the most unassigned neighbours?</td></tr>
+<tr><td>LCV</td><td>Which <b>value</b> first?</td></tr>
+<tr><td>FC / AC-3</td><td>After this assignment, what can I delete from the neighbours?</td></tr></tbody></table>
+<p>Backtracking is the search. MRV, degree and LCV are <b>ordering</b>. FC and AC-3 are <b>filtering</b>. They are combined, not alternatives. Which to use is stated in the question; a question about backtracking and MRV does not ask for AC-3.</p></div></div>
+<div class="beat"><span class="bn">2</span><div><h3>MRV: the variable in most danger</h3>
+<p>Choose the unassigned variable with the <b>fewest legal values left</b>. Why: if the branch is going to fail, it is most likely to fail at the variable with the fewest options, so find out now. Example: D(A) = {1,2,3}, D(B) = {2}, D(C) = {1,3}. Counts 3, 1, 2: pick <b>B</b>. If its single value cannot work, the whole branch is doomed whatever A does.</p>
+<p>Count the <b>current</b> domain (after filtering), not the original. With no filtering, current = stored domain.</p></div></div>
+<div class="beat"><span class="bn">3</span><div><h3>Degree: breaking MRV ties</h3>
+<p>If two variables tie on MRV, pick the one with the largest number of constraints to <b>other unassigned</b> variables. Australia at the start, every domain has 3 values, so MRV ties and degree decides:</p>
+<!--VIS:australia-->
+<table class="ls-t"><thead><tr><th>Region</th><th>WA</th><th>NT</th><th>SA</th><th>Q</th><th>NSW</th><th>V</th><th>T</th></tr></thead><tbody><tr><td>Degree</td><td>2</td><td>3</td><td>5</td><td>3</td><td>3</td><td>2</td><td>0</td></tr></tbody></table>
+<p><b>SA</b> (5) goes first. After SA is assigned, recount using only edges to still-unassigned variables. If still tied, use the question&rsquo;s tie order, or state your own consistent one.</p></div></div>
+<div class="beat"><span class="bn">4</span><div><h3>LCV: leave the most freedom</h3>
+<p>Variable chosen; now try first the value that <b>removes the fewest values</b> from its unassigned neighbours&rsquo; domains. You only need one solution, so keep options open. Example: X = {R, B}, Y = {R, G}, Z = {R, G, B}; X differs from Y and Z.</p>
+<table class="ls-t"><thead><tr><th>Try</th><th>Y</th><th>Z</th><th>Values removed</th></tr></thead><tbody>
+<tr><td>X = R</td><td>RG &rarr; G (1 removed)</td><td>RGB &rarr; GB (1 removed)</td><td>2</td></tr>
+<tr class="win"><td>X = B</td><td>RG stays (0)</td><td>RGB &rarr; RG (1)</td><td>1: try B first</td></tr></tbody></table>
+<p>Do not count a removal of a value that was never in the neighbour&rsquo;s domain (B was not in Y). LCV counts <b>deletions</b>, not the number of neighbours.</p>
+<p class="note"><b class="k">ASYMMETRY</b>Variables: <b>most</b> constrained first (fail fast). Values: <b>least</b> constraining first (succeed fast). MRV picks a variable, LCV picks a value, degree only breaks variable ties.</p></div></div>
+<div class="beat"><span class="bn">5</span><div><h3>Everything together: the triangle</h3>
+<p>Colours R, G, B; variable tie order A, B, C; value order R, G, B; backtracking + MRV + degree + LCV + forward checking.</p>
+<table class="ls-t wrap"><thead><tr><th>Decision</th><th>MRV / degree</th><th>LCV</th><th>Assign and filter</th></tr></thead><tbody>
+<tr><td>1</td><td>A, B, C all 3 values, degree 2: tie, take A</td><td>every colour removes 2: tie, take R</td><td>A = R; remove R from B, C: R, GB, GB</td></tr>
+<tr><td>2</td><td>B and C both 2 values, degree 1: tie, take B</td><td>G removes 1 from C, B removes 1: tie, take G</td><td>B = G; remove G from C: R, G, B</td></tr>
+<tr class="win"><td>3</td><td>C has 1 value</td><td>only B: removes 0</td><td>C = B: complete</td></tr></tbody></table>
+<p>No backtracking happened, but this was still backtracking search: backtracking only triggers when a branch fails. Check all three constraints: R&ne;G, R&ne;B, G&ne;B.</p></div></div>
+<div class="beat"><span class="bn">6</span><div><h3>A failed branch: what to restore</h3>
+<p>X &ne; Y, D(X) = {1, 2}, D(Y) = {1}; fixed order X then Y; forward checking.</p>
+<table class="ls-t"><thead><tr><th>Step</th><th>Do</th><th>D(X)</th><th>D(Y)</th><th>Note</th></tr></thead><tbody>
+<tr><td>0</td><td>start</td><td>12</td><td>1</td><td></td></tr><tr><td>1</td><td>X = 1</td><td>1</td><td>&empty;</td><td>FC removes Y = 1: empty, fail</td></tr><tr><td>2</td><td>undo X = 1</td><td>12</td><td>1</td><td>restore the saved domains</td></tr><tr><td>3</td><td>X = 2</td><td>2</td><td>1</td><td>Y = 1 is legal again</td></tr><tr class="win"><td>4</td><td>Y = 1</td><td>2</td><td>1</td><td>solution</td></tr></tbody></table>
+<p>With MRV, Y (one value) goes first: Y = 1 then FC removes 1 from D(X), X = 2 is forced: no failure at all. With full AC-3 first, X = 1 is deleted before any assignment. These techniques find failures early; they do not change what a solution is.</p></div></div>
+<div class="beat"><span class="bn">7</span><div><h3>Australia, seven assignments in exam format</h3>
+<p>MRV + degree + forward checking, colours R, G, B; one valid run (ties: NT before other equal-degree variables, WA before V):</p>
+<div class="scroll"><table class="ls-t"><thead><tr><th>Assign</th><th>WA</th><th>NT</th><th>SA</th><th>Q</th><th>NSW</th><th>V</th><th>T</th></tr></thead><tbody>
+<tr><td>start</td><td>RGB</td><td>RGB</td><td>RGB</td><td>RGB</td><td>RGB</td><td>RGB</td><td>RGB</td></tr>
+<tr><td>SA = R</td><td>GB</td><td>GB</td><td>R</td><td>GB</td><td>GB</td><td>GB</td><td>RGB</td></tr>
+<tr><td>NT = G</td><td>B</td><td>G</td><td>R</td><td>B</td><td>GB</td><td>GB</td><td>RGB</td></tr>
+<tr><td>Q = B</td><td>B</td><td>G</td><td>R</td><td>B</td><td>G</td><td>GB</td><td>RGB</td></tr>
+<tr><td>NSW = G</td><td>B</td><td>G</td><td>R</td><td>B</td><td>G</td><td>B</td><td>RGB</td></tr>
+<tr><td>WA = B</td><td>B</td><td>G</td><td>R</td><td>B</td><td>G</td><td>B</td><td>RGB</td></tr>
+<tr><td>V = B</td><td>B</td><td>G</td><td>R</td><td>B</td><td>G</td><td>B</td><td>RGB</td></tr>
+<tr class="win"><td>T = R</td><td>B</td><td>G</td><td>R</td><td>B</td><td>G</td><td>B</td><td>R</td></tr></tbody></table></div>
+<p>Check every edge: WA&ndash;NT B/G, WA&ndash;SA B/R, NT&ndash;SA G/R, NT&ndash;Q G/B, SA&ndash;Q R/B, SA&ndash;NSW R/G, SA&ndash;V R/B, Q&ndash;NSW B/G, NSW&ndash;V G/B: all different. T is independent and can take any colour.</p></div></div>
+<div class="beat"><span class="bn">8</span><div><h3>What a CSP question looks like</h3>
+<p>CSP has not appeared in the last three midterms, but it is in the outline, so expect these shapes: <b>formulate</b> (variables, domains, constraints, graph); <b>trace</b> backtracking with forward checking, showing domains after each step; <b>revise</b> an arc or run AC-3 on a small graph; <b>explain</b> MRV and LCV with a small example. State the variable and value order every time.</p></div></div>
+</div><aside class="ls-side">
+<div class="ls-card"><b>MRV vs LCV</b><p>MRV counts values left in a variable. LCV counts values a choice would remove from neighbours.</p></div>
+<div class="ls-card"><b>Degree</b><p>Tie-breaker for variables only: most constraints to unassigned neighbours.</p></div>
+<div class="ls-card"><b>Combine</b><p>Backtracking + the ordering you are told + the one filter you are told. Do not run both filters.</p></div>
+</aside></div>
+<div class="ls-check"><b class="k">Check yourself</b>
+<details><summary>MRV: A = 123, B = 12, C = 3. Which variable?</summary><p>C: its domain has one value.</p></details>
+<details><summary>Why does LCV not count a neighbour whose domain lacks the value?</summary><p>Choosing that value removes nothing from that neighbour, so there is no deletion to count.</p></details>
+<details><summary>Does the degree heuristic choose between colours?</summary><p>No. It only breaks ties between variables.</p></details>
+</div></section>

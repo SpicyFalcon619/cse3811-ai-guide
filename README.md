@@ -21,7 +21,9 @@ Learn to formulate search problems, trace algorithms by hand, and check each ste
 | [Constraint satisfaction](https://spicyfalcon619.github.io/cse3811-ai-guide/#csp) | Trace map colouring with backtracking, forward checking, arc consistency, and the MRV and LCV heuristics. |
 | [Games](https://spicyfalcon619.github.io/cse3811-ai-guide/#games) | Evaluate a game tree with minimax and watch alpha-beta pruning skip branches. |
 
-The simulator lab runs all ten algorithms (BFS, DFS, UCS, DLS, IDS, Greedy, A\*, IDA\*, RBFS and SMA\*) on any example graph or one you draw, and SMA\* adds a memory limit you choose, with the memory slots and the values each parent remembers. The visualisers let you step forward and back to see which path the algorithm expands, how the queue or stack changes, and how to write the final path, cost and expansion order. The guide saves your progress and theme choice in your browser.
+Every topic page has a quick lesson and a full lesson with diagrams, worked traces and the reasoning behind each result. A separate [Theory section](https://spicyfalcon619.github.io/cse3811-ai-guide/#th-map) has model answers for the short written questions, including every past theory question word for word. The [past paper answers](https://spicyfalcon619.github.io/cse3811-ai-guide/#papers) show the question exactly as printed, for all three midterms and both class tests.
+
+The simulator lab runs all ten algorithms (BFS, DFS, UCS, DLS, IDS, Greedy, A\*, IDA\*, RBFS and SMA\*) on any example graph or one you draw, and has click-to-build editors for your own game trees (minimax and alpha-beta) and your own constraint problems, and SMA\* adds a memory limit you choose, with the memory slots and the values each parent remembers. The visualisers let you step forward and back to see which path the algorithm expands, how the queue or stack changes, and how to write the final path, cost and expansion order. The guide saves your progress and theme choice in your browser.
 
 ## Build and test locally
 
@@ -39,7 +41,9 @@ Open `dist/index.html` in your browser. The build bundles the lessons, styles an
 
 | Path | Purpose |
 | --- | --- |
-| `src/pages.html`, `src/data.js` | Lessons, worked past papers, quiz and walkthrough data |
+| `src/pages.html`, `src/data.js` | Pages, worked past papers, quiz and walkthrough data |
+| `src/lessons/`, `src/theory.txt` | The full lessons (one block per page) and the theory questions and model answers |
+| `visuals.py`, `theorygen.py` | The SVG diagrams in the lessons and the generator for the theory pages |
 | `src/engine.js`, `src/ui.js` | Path search, navigation and search visualisers |
 | `src/beyond-engine.js`, `src/beyond-ui.js` | Games, constraint satisfaction and local-search visualisers |
 | `src/editor.js` | Graph and tree editor |

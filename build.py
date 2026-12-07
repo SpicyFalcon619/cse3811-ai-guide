@@ -6,6 +6,11 @@ static host. Run:  python build.py
 """
 import os
 import re
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import theorygen
+import visuals
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(ROOT, "src")
@@ -15,6 +20,39 @@ DIST = os.path.join(ROOT, "dist")
 def read(name):
     with open(os.path.join(SRC, name), encoding="utf-8") as f:
         return f.read()
+
+
+def lesson_blocks():
+    """Full lessons live in src/lessons/*.html, one block per page, each opened by a <!--@page-id--> line."""
+    blocks = {}
+    folder = os.path.join(SRC, "lessons")
+    for name in sorted(os.listdir(folder)):
+        if not name.endswith(".html"):
+            continue
+        with open(os.path.join(folder, name), encoding="utf-8") as f:
+            parts = re.split(r"^<!--@([a-z0-9-]+)-->[ ]*\r?\n", f.read(), flags=re.M)
+        for pid, body in zip(parts[1::2], parts[2::2]):
+            assert pid not in blocks, f"lesson {pid} is written twice"
+            blocks[pid] = body.strip()
+    return blocks
+
+
+
+def inject(pages):
+    """Put each full lesson at its <!--DEEP:id--> marker and the theory pages at <!--THEORY-->."""
+    blocks = lesson_blocks()
+    for pid, body in blocks.items():
+        marker = f"<!--DEEP:{pid}-->"
+        assert pages.count(marker) == 1, f"no place for the lesson {pid}"
+        pages = pages.replace(marker, body)
+    left = re.findall(r"<!--DEEP:([a-z0-9-]+)-->", pages)
+    if os.environ.get("PARTIAL"):  # while writing: leave the unwritten lessons out
+        pages = re.sub(r"<!--DEEP:[a-z0-9-]+-->", "", pages)
+    else:
+        assert not left, f"lessons not written yet: {left}"
+    assert pages.count("<!--THEORY-->") == 1
+    pages = re.sub(r"<!--VIS:([a-z0-9_]+)-->", lambda m: visuals.render(m.group(1)), pages)
+    return pages.replace("<!--THEORY-->", theorygen.theory_pages(read("theory.txt")))
 
 
 def order_pages(pages):
@@ -45,7 +83,7 @@ HEAD = f"""<!doctype html>
 <meta name="description" content="An interactive guide to the first half of artificial intelligence: agents, uninformed and informed search, local search, constraint satisfaction and game playing, with step-by-step visualisers and worked exam answers.">
 <meta name="theme-color" content="#16223A">
 <meta property="og:title" content="CSE 3811 AI Guide">
-<meta property="og:description" content="Learn the first half of the AI course step by step: search, local search, CSP and games, with visualisers, a graph editor and worked exam answers.">
+<meta property="og:description" content="Learn the first half of the AI course in full: search, local search, CSP and games, with diagrams, visualisers you build by clicking, a theory section and the exact past exam questions solved.">
 <meta property="og:type" content="website">
 <link rel="icon" href="{FAVICON}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -64,7 +102,7 @@ def build():
         HEAD
         + read("style.css")
         + "</style>\n</head>\n<body>\n"
-        + order_pages(read("pages.html"))
+        + order_pages(inject(read("pages.html")))
         + "\n<script>\n"
         + engine + "\n" + read("data.js") + "\n" + read("ui.js")
         + "</script>\n</body>\n</html>\n"

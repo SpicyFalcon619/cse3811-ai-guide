@@ -879,3 +879,102 @@
 /* SMA* inside the simulator: the memory slots sit in the side panel, so they drop the page's own box. */
 .side .smamem { padding: 0; border-bottom: 0; background: none; }
 .side .smaforg { margin-top: 10px; }
+
+  /* ---- Full lessons, verbatim exam questions and theory answers ---- */
+  .lesson.deep .ls-bar { background: var(--top-2); }
+  .lesson.deep .ls-main { padding-bottom: 26px; }
+  .lesson.deep .beat h3 + p, .lesson.deep .beat h3 + .ls-gh { margin-top: 2px; }
+  .ls-t.wrap { display: table; width: 100%; }
+  .ls-t.wrap th, .ls-t.wrap td { white-space: normal; vertical-align: top; }
+  .ls-t.wrap td:first-child { font-family: var(--body); font-weight: 700; }
+  .ls-t td.m, .ls-t th.m { font-family: var(--mono); }
+  .beat ul { margin: 6px 0; padding-left: 22px; max-width: 68ch; } .beat ul li { margin: 4px 0; }
+  .beat .formula { max-width: 68ch; margin: 8px 0; }
+  .beat .write, .beat .trap, .beat .note { max-width: 74ch; margin: 8px 0; }
+  .beat details.exam { max-width: 74ch; border: 1px solid var(--rule); border-radius: var(--r); background: var(--bg); margin: 8px 0; }
+  .qtext { border: 1px solid var(--line); border-left: 4px solid var(--ink); border-radius: 0 var(--r) var(--r) 0; background: var(--surface); padding: 12px 18px 14px; display: flex; flex-direction: column; gap: 8px; }
+  .qtext > .k { display: flex; justify-content: space-between; gap: 12px; font: 700 .64rem var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .qtext p { margin: 0; max-width: 96ch; line-height: 1.55; }
+  .qtext .qp { display: grid; grid-template-columns: 2.4em minmax(0, 1fr) auto; gap: 4px 8px; align-items: baseline; max-width: 100ch; }
+  .qtext .qp.s2 { margin-left: 2.4em; grid-template-columns: 2em minmax(0, 1fr) auto; }
+  .qtext .qp b { font-weight: 700; }
+  .qtext .qp i { font: 700 .8rem var(--mono); font-style: normal; color: var(--muted); white-space: nowrap; }
+  .qtext .qfig { font: .86rem var(--mono); color: var(--muted); }
+  .tq { gap: 12px; }
+  .tq .hd h3 { font-size: 1.08rem; line-height: 1.35; max-width: 80ch; }
+  .tq .tags { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tq .write ul, .tq .write ol { margin: 2px 0; padding-left: 1.25em; display: flex; flex-direction: column; gap: 3px; }
+  .tq .cmp { margin: 4px 0; }
+  .pill.o { background: var(--Wbg); color: var(--W); border: 1px solid var(--W); }
+  .pill.a { background: var(--Abg); color: var(--A); border: 1px solid var(--A); }
+  .toc { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+  .toc a { display: flex; flex-direction: column; gap: 3px; padding: 14px 16px; border: 1px solid var(--rule); border-radius: var(--r-lg); background: var(--surface); text-decoration: none; color: var(--ink); transition: border-color .2s, transform .2s; }
+  .toc a:hover { border-color: var(--S); transform: translateY(-2px); }
+  .toc a b { font-family: var(--display); font-weight: 400; font-size: 1.1rem; }
+  .toc a span { font-size: .9rem; color: var(--muted); }
+
+  /* ---- Figures in the lessons ---- */
+  figure.vis { margin: 14px 0; padding: 12px 10px 10px; background: var(--bg); border: 1px solid var(--rule); border-radius: var(--r-lg); max-width: 100%; overflow-x: auto; }
+  figure.vis svg { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+  figure.vis figcaption { font-size: .86rem; color: var(--muted); text-align: center; margin: 8px auto 0; max-width: 78ch; line-height: 1.45; }
+  .vis text { font-family: var(--mono); font-size: 12px; fill: var(--ink); text-anchor: middle; dominant-baseline: central; }
+  .vis text.l { font-weight: 700; }
+  .vis text.h { font-family: var(--display); font-size: 15px; }
+  .vis text.s { font-size: 10.5px; fill: var(--muted); }
+  .vis text.w { font-size: 10px; fill: var(--muted); paint-order: stroke; stroke: var(--bg); stroke-width: 3px; }
+  .vis text.on { fill: var(--on-fill); font-weight: 700; }
+  .vis text.bad { fill: var(--R); font-weight: 700; }
+  .vis text.bt { font-size: 9px; font-weight: 700; fill: var(--on-fill); }
+  .vis text.q { font-family: var(--display); font-size: 24px; fill: var(--S); }
+  .vis text.c1t { fill: var(--R); } .vis text.c2t { fill: var(--W); } .vis text.c3t { fill: var(--A); }
+  .vis .e { stroke: var(--line); stroke-width: 1.6; fill: none; }
+  .vis .e.cut { stroke: var(--R); stroke-dasharray: 5 3; }
+  .vis .e.a { stroke: var(--S); stroke-width: 2; }
+  .vis .e.dots { stroke-dasharray: 2 4; }
+  .vis .e.atk { stroke: var(--R); stroke-width: 2.5; }
+  .vis .x { stroke: var(--R); stroke-width: 2.2; }
+  .vis .ah { fill: var(--S); }
+  .vis .n { fill: var(--surface); stroke: var(--ink); stroke-width: 1.6; }
+  .vis .n.open { fill: var(--Wbg); stroke: var(--W); }
+  .vis .n.done { fill: var(--Abg); stroke: var(--A); }
+  .vis .n.cur { fill: var(--S); stroke: var(--S); }
+  .vis .n.sol { fill: var(--G); stroke: var(--G); }
+  .vis .n.cut { fill: var(--Rbg); stroke: var(--R); stroke-dasharray: 4 3; }
+  .vis .n.leaf { fill: var(--surface); }
+  .vis .n.leaf.cut { fill: var(--Rbg); }
+  .vis .bd { fill: var(--S); }
+  .vis .box { fill: var(--surface); stroke: var(--line); stroke-width: 1.4; }
+  .vis .box.hl { fill: var(--Sbg); stroke: var(--S); stroke-width: 2; }
+  .vis .box.warn { fill: var(--Wbg); stroke: var(--W); }
+  .vis .box.blank { fill: var(--tint); stroke: var(--rule); stroke-dasharray: 3 3; }
+  .vis .cone { fill: var(--Abg); stroke: var(--A); stroke-width: 1.5; }
+  .vis .cone.big { fill: var(--Wbg); stroke: var(--W); }
+  .vis .cone.alt { fill: var(--Sbg); stroke: var(--S); }
+  .vis .curve { fill: none; stroke: var(--S); stroke-width: 2.4; }
+  .vis .curve.c1 { stroke: var(--R); } .vis .curve.c2 { stroke: var(--W); } .vis .curve.c3 { stroke: var(--A); }
+  .vis .area { fill: var(--Sbg); opacity: .55; stroke: none; }
+  .vis .bg { fill: var(--S); } .vis .bh { fill: var(--Wbg); stroke: var(--W); stroke-width: 1.5; }
+  .vis .sq { fill: var(--surface); stroke: var(--line); } .vis .sq.d { fill: var(--tint); }
+  .vis .flow { fill: var(--surface); stroke: var(--line); stroke-width: 1.5; }
+  .vis .flow.yes { fill: var(--Gbg); stroke: var(--G); } .vis .flow.no { fill: var(--Rbg); stroke: var(--R); } .vis .flow.q { fill: var(--Sbg); stroke: var(--S); }
+
+  .labin { display: flex; flex-direction: column; gap: 10px; }
+  .labin textarea { min-height: 0; line-height: 1.5; }
+  .labrow { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .labcols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+  .lab-ta { display: flex; flex-direction: column; gap: 4px; }
+  .cspg .cval { font: 700 11px var(--mono); fill: var(--ink); text-anchor: middle; dominant-baseline: central; }
+
+  .ged-svg .gl { stroke: var(--muted); stroke-width: 2; }
+  .ged-svg .gn { cursor: pointer; }
+  .ged-svg .gn path, .ged-svg .gn rect { fill: var(--surface); stroke: var(--ink); stroke-width: 2; transition: stroke .15s; }
+  .ged-svg .gn.max path { fill: var(--Sbg); } .ged-svg .gn.min path { fill: var(--Wbg); }
+  .ged-svg .gn.sel path, .ged-svg .gn.sel rect { stroke: var(--hl); stroke-width: 3.5; }
+  .ged-svg .gn:hover path, .ged-svg .gn:hover rect { stroke: var(--hl); }
+  .ged-svg .gn .nt { font: 700 8.5px var(--mono); fill: var(--muted); text-anchor: middle; dominant-baseline: middle; pointer-events: none; }
+  .ged-svg .gn .nv { font: 700 14px var(--mono); fill: var(--ink); text-anchor: middle; dominant-baseline: middle; pointer-events: none; }
+  .ged-svg.tool-add .gn { cursor: copy; } .ged-svg.tool-del .gn { cursor: not-allowed; }
+  .ged-bar .valin { width: 8.5em; border: 1px solid rgba(237, 241, 248, .3); border-radius: var(--r); background: transparent; color: #EEF2F8; padding: 6px 9px; font: 600 .82rem var(--mono); }
+  .ged-insp .doms { display: flex; flex-wrap: wrap; gap: 8px 14px; }
+  .ged-insp .doms .chk { border: 0; padding: 0; }
+  .ged .ged-btns .btn[disabled] { opacity: .45; }

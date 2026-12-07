@@ -1,0 +1,242 @@
+<!--@heuristic-->
+<section class="lesson deep" data-deep="heuristic">
+<div class="ls-bar"><b>Full lesson</b><span>about 25 minutes &middot; what a heuristic is, how to check one, and how to invent one</span></div>
+<div class="ls-grid"><div class="ls-main">
+<div class="beat"><span class="bn">1</span><div><h3>From blind search to guided search</h3>
+<p>Uninformed search knows only the problem&rsquo;s rules: it cannot tell a promising state from a hopeless one, so it explores in every direction. <b>Informed</b> (heuristic) search is given extra knowledge in the form of a function <b>h(n)</b>: an estimate of the cheapest cost from state n to a goal. A good estimate steers the search to the goal and cuts the number of nodes dramatically. The heuristic is <b>problem-specific knowledge</b>, supplied by the designer. In exam graphs it is the number written next to each node.</p></div></div>
+<div class="beat"><span class="bn">2</span><div><h3>Admissible: never too pessimistic</h3>
+<p class="formula">0 &le; h(n) &le; h*(n) for every state n &nbsp;&nbsp;(h*(n) = the true cheapest cost from n to a goal)</p>
+<p>To <b>check admissibility</b> you must compute h* for every state, by working backwards from the goal. Do it on Class Test 2, whose official solution is a table:</p>
+<table class="ls-t"><thead><tr><th>Node</th><th>h(n)</th><th>cheapest route to G</th><th>h*(n)</th><th>h &le; h*?</th></tr></thead><tbody>
+<tr><td>S</td><td>9</td><td>S-B-E-G = 5 + 2 + 3</td><td>10</td><td>9 &le; 10 yes</td></tr>
+<tr><td>A</td><td>5</td><td>A-D-G = 3 + 6</td><td>9</td><td>5 &le; 9 yes</td></tr>
+<tr><td>B</td><td>5</td><td>B-E-G = 2 + 3</td><td>5</td><td>5 &le; 5 yes</td></tr>
+<tr><td>C</td><td>6</td><td>C-E-G = 4 + 3</td><td>7</td><td>6 &le; 7 yes</td></tr>
+<tr><td>D</td><td>6</td><td>D-G</td><td>6</td><td>6 &le; 6 yes</td></tr>
+<tr><td>E</td><td>3</td><td>E-G</td><td>3</td><td>3 &le; 3 yes</td></tr>
+<tr><td>G</td><td>0</td><td>already there</td><td>0</td><td>0 &le; 0 yes</td></tr></tbody></table>
+<p>Every row passes, so h is admissible. <b>One failing row is enough to make h inadmissible.</b> The picture to keep: h may be too hopeful (too low) but never too gloomy (too high). Optimistic estimates only make A* work harder; pessimistic ones can hide the best path.</p></div></div>
+<div class="beat"><span class="bn">3</span><div><h3>Consistent: no sudden drops along any edge</h3>
+<p class="formula">h(u) &le; cost(u, v) + h(v) for every edge u&rarr;v &nbsp;&nbsp;&hArr;&nbsp;&nbsp; h(u) &minus; h(v) &le; cost(u, v)</p>
+<p>Read it as the triangle rule: your estimate from u may not be more than what one step to v costs plus your estimate from v. Check <b>every edge</b>, with the subtraction written out. On Spring 2026 Q3:</p>
+<table class="ls-t"><thead><tr><th>Edge</th><th>h(u) &minus; h(v)</th><th>cost</th><th>ok?</th></tr></thead><tbody>
+<tr><td>S&rarr;A</td><td>8 &minus; 5 = 3</td><td>4</td><td>yes</td></tr><tr><td>S&rarr;B</td><td>8 &minus; 1 = 7</td><td>11</td><td>yes</td></tr><tr><td>S&rarr;C</td><td>8 &minus; 2 = 6</td><td>6</td><td>yes (tight)</td></tr>
+<tr><td>A&rarr;C</td><td>5 &minus; 2 = 3</td><td>3</td><td>yes (tight)</td></tr><tr><td>C&rarr;B</td><td>2 &minus; 1 = 1</td><td>1</td><td>yes (tight)</td></tr><tr><td>C&rarr;D</td><td>2 &minus; 1 = 1</td><td>2</td><td>yes</td></tr>
+<tr><td>C&rarr;G</td><td>2 &minus; 0 = 2</td><td>5</td><td>yes</td></tr><tr><td>B&rarr;G</td><td>1 &minus; 0 = 1</td><td>3</td><td>yes</td></tr><tr><td>D&rarr;G</td><td>1 &minus; 0 = 1</td><td>1</td><td>yes (tight)</td></tr></tbody></table>
+<p>All nine edges pass: consistent. Compare Fall 2025: the edge A&rarr;B has h(A) &minus; h(B) = 4 &minus; 1 = 3 but costs 1. One failure: <b>inconsistent</b>.</p></div></div>
+<div class="beat"><span class="bn">4</span><div><h3>The relationship, proved</h3>
+<p><b>Consistent &rArr; admissible.</b> Take a state n with an optimal path n = n<sub>0</sub>&rarr;n<sub>1</sub>&rarr;&hellip;&rarr;n<sub>k</sub> = goal. Apply the edge rule step by step: h(n<sub>0</sub>) &le; c<sub>1</sub> + h(n<sub>1</sub>) &le; c<sub>1</sub> + c<sub>2</sub> + h(n<sub>2</sub>) &le; &hellip; &le; c<sub>1</sub> + &hellip; + c<sub>k</sub> + h(goal) = h*(n) since h(goal) = 0. So h(n) &le; h*(n).</p>
+<p><b>Admissible does not imply consistent</b>: Fall 2025 is admissible but fails on A&rarr;B. Consistency also means <b>f never decreases along a path</b>: f(v) = g(u) + c + h(v) &ge; g(u) + h(u) = f(u). That is what makes A* graph search safe.</p>
+<p class="note"><b class="k">MEMORY AID</b>Admissible compares one number with the <i>truth</i> at one node. Consistent compares two neighbouring numbers with an <i>edge</i>. Consistent is the stronger claim.</p></div></div>
+<div class="beat"><span class="bn">5</span><div><h3>Where heuristics come from: relax the problem</h3>
+<p>The standard recipe: remove some rule of the problem to get an easier <b>relaxed problem</b> whose exact solution cost is cheap to compute, and use that cost as h. It is always admissible, because the real problem is at least as hard as the relaxed one. Two relaxations of the 8-puzzle:</p>
+<!--VIS:puzzle_h-->
+<ul><li><b>h<sub>1</sub> = number of misplaced tiles</b> (blank not counted). Relaxation: a tile can jump anywhere in one move.</li><li><b>h<sub>2</sub> = total Manhattan distance</b> (sum over tiles of rows apart + columns apart). Relaxation: a tile can slide onto any adjacent square, even an occupied one.</li></ul>
+<p>Worked on <b>Summer 2026 Q1</b>: initial 1 2 3 / 8 _ 4 / 7 6 5, goal 2 8 1 / _ 4 3 / 7 6 5.</p>
+<table class="ls-t"><thead><tr><th>Tile</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>total</th></tr></thead><tbody>
+<tr><td>misplaced?</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td><td>no</td><td>no</td><td>no</td><td>yes</td><td>h<sub>1</sub> = 5</td></tr>
+<tr><td>Manhattan</td><td>2</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>2</td><td>h<sub>2</sub> = 7</td></tr></tbody></table>
+<p>(Tile 1 moves from the top-left to the top-right: 2 columns. Tile 8 goes from the middle-left to the top-middle: 1 row + 1 column = 2.)</p></div></div>
+<div class="beat"><span class="bn">6</span><div><h3>Dominance: bigger (but still admissible) is better</h3>
+<p>If h<sub>2</sub>(n) &ge; h<sub>1</sub>(n) for every n, then <b>h<sub>2</sub> dominates h<sub>1</sub></b>. A* with h<sub>2</sub> never expands more nodes than with h<sub>1</sub>, because A* expands every node with f(n) &lt; C*, i.e. h(n) &lt; C* &minus; g(n), and a bigger h means fewer nodes pass that test. The deck&rsquo;s numbers for 12-step solutions: 227 nodes with h<sub>1</sub>, 73 with h<sub>2</sub>. The <b>maximum of two admissible heuristics is admissible</b> and dominates both. The two extremes: h = 0 (admissible, useless: A* becomes UCS) and h = h* (perfect: A* walks straight to the goal, but computing h* is as hard as the problem).</p></div></div>
+</div><aside class="ls-side">
+<div class="ls-card"><b>Admissible</b><p>h(n) &le; h*(n) at every node. Needs h* from the goal backwards.</p></div>
+<div class="ls-card"><b>Consistent</b><p>h(u) &minus; h(v) &le; cost(u, v) on every edge. Implies admissible.</p></div>
+<div class="ls-card"><b>Exam table</b><p>Admissible: node, h, h*, yes/no. Consistent: edge, difference, cost, yes/no.</p></div>
+<div class="ls-card"><b>Summer 2026 Q1</b><p>h<sub>1</sub> = 5, h<sub>2</sub> = 7. h<sub>2</sub> dominates h<sub>1</sub>.</p></div>
+</aside></div>
+<div class="ls-check"><b class="k">Check yourself</b>
+<details><summary>Can a heuristic be consistent but not admissible?</summary><p>No. Consistency forces h(goal) = 0 and, by the telescoping argument, h(n) &le; h*(n). So consistent always implies admissible.</p></details>
+<details><summary>h(D) = 6 but the cheapest route from D to the goal costs 4. Admissible?</summary><p>No: h overestimates at D. It is therefore not consistent either.</p></details>
+<details><summary>Why is h = 0 for all states admissible, and why is it unhelpful?</summary><p>0 never exceeds the true cost. But it gives no direction, so A* with it is just UCS.</p></details>
+</div></section>
+
+<!--@greedy-->
+<section class="lesson deep" data-deep="greedy">
+<div class="ls-bar"><b>Full lesson</b><span>about 12 minutes &middot; why trusting h alone is fast and risky</span></div>
+<div class="ls-grid"><div class="ls-main">
+<div class="beat"><span class="bn">1</span><div><h3>One number decides everything</h3>
+<p>Greedy best-first search takes out the path whose <b>last state has the smallest h(n)</b>, and ignores g completely. It is UCS&rsquo;s opposite: UCS only looks back at what has been paid, Greedy only looks forward at what it hopes remains. The state that <i>looks</i> nearest the goal always wins.</p></div></div>
+<div class="beat"><span class="bn">2</span><div><h3>Spring 2026 Q3(a)(ii), traced</h3>
+<p>The printed question: &ldquo;Simulate &hellip; Greedy Best First Search &hellip; show the solution path and cost (in case of ties, consider alphabetical order)&rdquo;. Graph: S&rarr;A 4, S&rarr;B 11, S&rarr;C 6, A&rarr;C 3, C&rarr;B 1, C&rarr;D 2, C&rarr;G 5, B&rarr;G 3, D&rarr;G 1; h: S 8, A 5, B 1, C 2, D 1, G 0.</p>
+<table class="ls-t"><thead><tr><th>Take out (h)</th><th>Queue after, sorted by h</th></tr></thead><tbody>
+<tr><td>S (8)</td><td>S-B 1, S-C 2, S-A 5</td></tr>
+<tr><td>S-B (1)</td><td>S-B-G 0, S-C 2, S-A 5</td></tr>
+<tr class="win"><td>S-B-G (0)</td><td>goal. S-B-G, cost 11 + 3 = 14</td></tr></tbody></table>
+<p>Greedy was <b>very quick</b> (three removals) and <b>very wrong</b>: the cheapest path, S-C-D-G, costs 9. The 11-cost edge S&rarr;B never entered the decision, because Greedy does not read edge costs.</p></div></div>
+<div class="beat"><span class="bn">3</span><div><h3>Properties, with the reasons</h3>
+<ul><li><b>Not optimal:</b> it ignores the cost already paid. See above.</li><li><b>Complete?</b> In tree search, no: it can oscillate between two states that both look close (A&rarr;B&rarr;A&hellip;). In graph search on a finite space it is complete.</li><li><b>Time and space:</b> O(b<sup>m</sup>) in the worst case, like a badly guided DFS. A good heuristic cuts this a lot in practice.</li><li><b>Good at</b> finding <i>a</i> goal quickly when you do not care about its cost.</li></ul>
+<p>A heuristic that never lies (h = h*) would make Greedy perfect; that is not available in real problems, which is why Greedy can be fooled by a state that looks close but is a dead end.</p></div></div>
+<div class="beat"><span class="bn">4</span><div><h3>Greedy, UCS and A* side by side</h3>
+<table class="ls-t wrap"><thead><tr><th>Algorithm</th><th>Sorts by</th><th>Looks</th><th>Optimal?</th></tr></thead><tbody>
+<tr><td>UCS</td><td>g</td><td>backwards only</td><td>yes</td></tr><tr><td>Greedy</td><td>h</td><td>forwards only</td><td>no</td></tr><tr><td>A*</td><td>g + h</td><td>both ways</td><td>yes with admissible (tree) or consistent (graph) h</td></tr></tbody></table></div></div>
+</div><aside class="ls-side">
+<div class="ls-card"><b>Mantra</b><p>Priority queue by h. Fast, not optimal, can loop in tree search.</p></div>
+<div class="ls-card"><b>Spring 2026</b><p>Greedy: S-B-G, 14. A*: S-C-D-G, 9.</p></div>
+</aside></div>
+<div class="ls-check"><b class="k">Check yourself</b>
+<details><summary>Greedy returns a path that costs more than another path. Is that a bug?</summary><p>No. Greedy never promised the cheapest path, only the one that looked closest at every step.</p></details>
+<details><summary>Which edge costs does Greedy use when ordering the fringe?</summary><p>None. It uses h only. Costs matter only for the total at the end.</p></details>
+</div></section>
+
+<!--@astar-->
+<section class="lesson deep" data-deep="astar">
+<div class="ls-bar"><b>Full lesson</b><span>about 25 minutes &middot; a full trace, both optimality proofs, and the two ways A* fails</span></div>
+<div class="ls-grid"><div class="ls-main">
+<div class="beat"><span class="bn">1</span><div><h3>f = g + h, and what each part means</h3>
+<p>g(n) is exact: what has been paid. h(n) is a guess: what remains. f(n) is therefore the <b>estimated cost of the best solution that passes through n</b>. A* always takes out the path with the lowest f, and (like UCS) tests for the goal on removal.</p>
+<!--VIS:fgh_bars--></div></div>
+<div class="beat"><span class="bn">2</span><div><h3>Full trace: Spring 2026 Q3(a)(i), A* tree search</h3>
+<p>Same graph as Greedy. Each entry shows g + h = f.</p>
+<table class="ls-t"><thead><tr><th>Take out</th><th>Queue after, sorted by f (ties: last state alphabetically)</th></tr></thead><tbody>
+<tr><td>S (0+8=8)</td><td>S-C 6+2=8, S-A 4+5=9, S-B 11+1=12</td></tr>
+<tr><td>S-C (8)</td><td>S-C-B 7+1=8, S-A 9, S-C-D 8+1=9, S-C-G 11+0=11, S-B 12</td></tr>
+<tr><td>S-C-B (8)</td><td>S-A 9, S-C-D 9, S-C-B-G 10+0=10, S-C-G 11, S-B 12</td></tr>
+<tr><td>S-A (9)</td><td>S-A-C 7+2=9, S-C-D 9, S-C-B-G 10, S-C-G 11, S-B 12</td></tr>
+<tr><td>S-A-C (9)</td><td>S-A-C-B 8+1=9, S-C-D 9, S-A-C-D 9+1=10, S-C-B-G 10, S-C-G 11, S-B 12, S-A-C-G 12</td></tr>
+<tr><td>S-A-C-B (9)</td><td>S-C-D 9, S-A-C-D 10, S-C-B-G 10, S-C-G 11, S-A-C-B-G 11, S-B 12, S-A-C-G 12</td></tr>
+<tr><td>S-C-D (9)</td><td>S-C-D-G 9+0=9, S-A-C-D 10, S-C-B-G 10, &hellip;</td></tr>
+<tr class="win"><td>S-C-D-G (9)</td><td>goal: S-C-D-G, cost 6 + 2 + 1 = 9</td></tr></tbody></table>
+<p>A* explores widely at f = 8 and f = 9 and never looks at anything above 9, then returns the optimum. Compare Greedy: 3 removals, cost 14. A* needs 8 removals but gets cost 9. Notice the goal S-C-G (f = 11) and S-C-B-G (f = 10) were <b>created</b> early but never taken out: a worse goal sits in the fringe behind cheaper-looking paths.</p></div></div>
+<div class="beat"><span class="bn">3</span><div><h3>Why A* tree search is optimal (admissible h)</h3>
+<ol class="ls-ol"><li>Let C* be the optimal cost. Suppose A* is about to return a <b>worse</b> goal G&prime; with g(G&prime;) &gt; C*.</li><li>Some node n on the optimal path must still be in the fringe (the optimal path has not been fully expanded, otherwise the optimal goal would be in the fringe already).</li><li>f(n) = g(n) + h(n) &le; g(n) + h*(n) = C*, because h is admissible and n is on the optimal path.</li><li>But f(G&prime;) = g(G&prime;) + 0 &gt; C* &ge; f(n).</li><li>The fringe is sorted by f, so n comes out before G&prime;. Contradiction.</li></ol>
+<p>So the first goal taken out has cost C*. That is why the goal test must be on removal.</p></div></div>
+<div class="beat"><span class="bn">4</span><div><h3>Why graph search needs consistency</h3>
+<p>With a consistent h, f never decreases along a path. So the sequence of f values taken out of the fringe never decreases, and the <b>first time any state is taken out, it is reached by the cheapest path</b>. Throwing away later arrivals (the closed set) is safe. With an inconsistent h, a state can be taken out via a more expensive path first, closed, and the cheaper path is later rejected.</p></div></div>
+<div class="beat"><span class="bn">5</span><div><h3>Failure 1: an inadmissible h (slide 18)</h3>
+<p>Graph: S&rarr;A 1, A&rarr;G 3, S&rarr;G 5; h(S) = 7, h(A) = 6, h(G) = 0. The true cost from A is 3, but h(A) = 6 overestimates. f(S-A) = 1 + 6 = 7 and f(S-G) = 5 + 0 = 5. A* takes out S-G first and returns cost 5 although S-A-G costs only 4. The overestimate made the good branch look too expensive and A* never explored it.</p></div></div>
+<div class="beat"><span class="bn">6</span><div><h3>Failure 2: Fall 2025 Q3, the real question</h3>
+<p>Printed: &ldquo;Consider the graph at figure 3(a) as state space graph where S is the start state and G is the goal state. h represents the heuristic values. a) Show the solution paths and the associated actual path costs for A* Tree Search and A* Graph Search. b) Will A* graph search provide an optimal solution for the given state-space graph? If not, what is the particular reason?&rdquo; Graph: S&rarr;A 2, S&rarr;C 2, A&rarr;B 1, C&rarr;B 2, C&rarr;D 2, B&rarr;G 3, D&rarr;G 3; h: S 6, A 4, C 3, B 1, D 1, G 0.</p>
+<!--VIS:astar_fail-->
+<table class="ls-t"><thead><tr><th>Step</th><th>Tree search</th><th>Graph search</th></tr></thead><tbody>
+<tr><td>S (6)</td><td>A 2+4=6, C 2+3=5</td><td>same</td></tr>
+<tr><td>S-C (5)</td><td>B 4+1=5, D 4+1=5</td><td>same; closed: S, C</td></tr>
+<tr><td>S-C-B (5)</td><td>G 7</td><td>same; closed: S, C, B</td></tr>
+<tr><td>S-C-D (5)</td><td>G 7</td><td>same; closed adds D</td></tr>
+<tr><td>S-A (6)</td><td>B 3+1=4</td><td>B is closed: nothing added</td></tr>
+<tr><td>next</td><td>S-A-B (4), then S-A-B-G (6)</td><td>S-C-B-G (7)</td></tr>
+<tr class="win"><td>answer</td><td>S-A-B-G, cost 2 + 1 + 3 = 6</td><td>S-C-B-G, cost 2 + 2 + 3 = 7</td></tr></tbody></table>
+<div class="write"><span class="k">PART (b)</span><div><b>No.</b> The heuristic is admissible but not consistent: on A&rarr;B, h(A) &minus; h(B) = 4 &minus; 1 = 3 &gt; cost 1. Graph search reaches B first via C (g = 4) and closes it. When S-A-B (g = 3) arrives, B is already closed, so the cheaper path is discarded. Tree search has no closed set and finds cost 6.</div></div></div></div>
+<div class="beat"><span class="bn">7</span><div><h3>Properties and cost</h3>
+<ul><li><b>Complete</b> (finite branching, step costs &ge; &epsilon; &gt; 0). <b>Optimal</b> with admissible h (tree) or consistent h (graph).</li><li><b>Time:</b> exponential in the error of the heuristic; <b>space:</b> exponential too, because it keeps every generated node. <b>Memory, not time, is what usually stops A*.</b></li><li><b>Optimally efficient:</b> among algorithms using the same h, no other optimal one expands fewer nodes (apart from ties).</li></ul>
+<p>The three algorithms after this page (IDA*, RBFS, SMA*) exist only to fix the memory problem.</p></div></div>
+</div><aside class="ls-side">
+<div class="ls-card"><b>Mantra</b><p>f = g + h. Lowest f first. Stop when the goal comes out.</p></div>
+<div class="ls-card"><b>Tree needs</b><p>Admissible h.</p></div>
+<div class="ls-card"><b>Graph needs</b><p>Consistent h. Fall 2025 breaks it: 6 vs 7.</p></div>
+<div class="ls-card"><b>Weak spot</b><p>Memory: it stores every node.</p></div>
+</aside></div>
+<div class="ls-check"><b class="k">Check yourself</b>
+<details><summary>Spring 2026 Q3(b): will A* graph search be optimal, and why?</summary><p>Yes. The heuristic is consistent (all nine edges satisfy h(u) &minus; h(v) &le; cost), so graph search returns the optimum S-C-D-G, cost 9.</p></details>
+<details><summary>Why is the goal tested on removal in A*, not on generation?</summary><p>A cheaper goal path may still be waiting. When the goal path reaches the front of an f-sorted fringe, nothing in the fringe can lead to a cheaper solution (admissible h).</p></details>
+</div></section>
+
+<!--@idastar-->
+<section class="lesson deep" data-deep="idastar">
+<div class="ls-bar"><b>Full lesson</b><span>about 20 minutes &middot; thresholds, the exam table format, and the goal-test rule</span></div>
+<div class="ls-grid"><div class="ls-main">
+<div class="beat"><span class="bn">1</span><div><h3>The idea in one line</h3>
+<p>IDA* is to A* what IDS is to BFS. Run a depth-first search that refuses to expand any node whose f exceeds a <b>threshold</b>. If it fails, raise the threshold to the <b>smallest f value that was cut off</b> and start again from the root. Memory is just the current path: <b>O(d)</b>.</p></div></div>
+<div class="beat"><span class="bn">2</span><div><h3>Why &ldquo;smallest cut-off f&rdquo; is the right next threshold</h3>
+<p>Any threshold below the smallest cut-off value would cut the same nodes again and find nothing new. Any threshold above it would let in nodes with a larger f before the cheaper ones were tried, risking a worse answer. The smallest cut-off is the <b>next f contour</b>: the cheapest estimate that was just out of reach.</p></div></div>
+<div class="beat"><span class="bn">3</span><div><h3>Summer 2026 Q3(b), the real question</h3>
+<p>Printed: &ldquo;The search tree below is already labeled with f(n) = g(n) + h(n) for every node. Children are always expanded left to right. Trace IDA* on this tree. Show the threshold used in each iteration, which nodes get cut off, and how the next threshold is derived. State the iteration at which the goal is found, the solution path, and its path cost.&rdquo; Tree: root f = 3; L f = 6, R f = 5; LL f = 9, LG f = 6 (goal), RL f = 8, RR f = 7.</p>
+<!--VIS:ida_thresholds-->
+<table class="ls-t"><thead><tr><th>Iteration</th><th>Threshold</th><th>Visited and expanded</th><th>Cut off (f)</th><th>Next threshold</th></tr></thead><tbody>
+<tr><td>1</td><td>3 = f(root)</td><td>root</td><td>L (6), R (5)</td><td>min(6, 5) = 5</td></tr>
+<tr><td>2</td><td>5</td><td>root, R</td><td>L (6), RL (8), RR (7)</td><td>min(6, 8, 7) = 6</td></tr>
+<tr class="win"><td>3</td><td>6</td><td>root, L</td><td>LL (9)</td><td>goal LG found</td></tr></tbody></table>
+<div class="write"><span class="k">ANSWER</span><div>The goal is found in <b>iteration 3</b> (threshold 6). Solution path root &rarr; L &rarr; LG. Cost = f(LG) = 6, since h(goal) = 0 means g = f.</div></div>
+<p>Notice the first iteration does not even enter L or R (f = 6 and 5 are above 3), and the second never goes below R. This is why the search is called <i>iterative</i>: each pass reveals the next level of the f contours.</p></div></div>
+<div class="beat"><span class="bn">4</span><div><h3>Class Test 2 in the teacher&rsquo;s format</h3>
+<p>The graph: S&rarr;A 4, S&rarr;B 5, S&rarr;C 6, A&rarr;D 3, B&rarr;D 4, B&rarr;E 2, C&rarr;E 4, D&rarr;G 6, E&rarr;G 3; h: S 9, A 5, B 5, C 6, D 6, E 3, G 0. Then f(S) = 9, f(A) = 4 + 5 = 9, f(B) = 5 + 5 = 10, f(C) = 6 + 6 = 12, f(D via A) = 7 + 6 = 13, f(D via B) = 9 + 6 = 15, f(E) = 7 + 3 = 10, f(G) = 10.</p>
+<table class="ls-t"><thead><tr><th>Iteration</th><th>Threshold</th><th>Expanded</th><th>Cut off (f)</th><th>Next threshold</th></tr></thead><tbody>
+<tr><td>1</td><td>9</td><td>S, A</td><td>D via A (13), B (10), C (12)</td><td>min(13, 10, 12) = 10</td></tr>
+<tr class="win"><td>2</td><td>10</td><td>S, A, B, E</td><td>D via A (13), D via B (15)</td><td>goal found at E&rarr;G</td></tr></tbody></table>
+<p>Path <b>S-B-E-G, cost 10</b>. The official sheet lists each <i>node expansion</i> as its own row and numbers the rows 1 to 5 with the limit written beside them. These row numbers are not IDA* iterations. A real iteration is one complete depth-first pass with one threshold, and there are two here (thresholds 9 and 10). Write the threshold at the top of each pass and you satisfy both the sheet and the algorithm.</p></div></div>
+<div class="beat"><span class="bn">5</span><div><h3>The goal-test rule, and why Summer 2026 Q3(c) asks about it</h3>
+<p>In the solved deck, IDA* and RBFS test whether a newly <b>generated</b> node is the goal <b>before</b> comparing it with the threshold or f_limit. Reason: the threshold exists to decide whether to <b>expand</b> a node. A goal has no children, so there is nothing to expand, and rejecting it for a large f would be pointless. Deck example: the goal leaf has f = 15, the threshold is only 8, and it is still accepted.</p>
+<p>If the goal test came <b>after</b> the bound check: IDA* would cut off the goal and have to repeat iterations until the threshold reached f(goal), doing a lot of wasted work (iterations at 8, 9, &hellip;, 15 in the deck example). RBFS would fail out of a branch that already contains the goal, backing up its f and revisiting.</p></div></div>
+<div class="beat"><span class="bn">6</span><div><h3>Properties</h3>
+<ul><li><b>Complete and optimal</b> with an admissible h and step costs bounded below.</li><li><b>Memory O(d)</b>: only the current path, no priority queue.</li><li><b>Price:</b> the shallow nodes are regenerated every iteration. If every node has a different f (real-valued costs), each iteration may add only one new node and the number of iterations can approach the number of nodes: O(N<sup>2</sup>). With integer-like costs this is rarely a problem.</li></ul></div></div>
+</div><aside class="ls-side">
+<div class="ls-card"><b>Mantra</b><p>DFS with an f limit. Next limit = smallest f that was cut off.</p></div>
+<div class="ls-card"><b>Write per iteration</b><p>Threshold, nodes expanded, cut-off f values, next threshold.</p></div>
+<div class="ls-card"><b>Goal test</b><p>On generation, before the bound check. Say why.</p></div>
+</aside></div>
+<div class="ls-check"><b class="k">Check yourself</b>
+<details><summary>First threshold on CT2?</summary><p>f(S) = 0 + 9 = 9.</p></details>
+<details><summary>Why does IDA* use less memory than A*?</summary><p>It never stores a priority queue of all generated nodes; each iteration is DFS holding one path.</p></details>
+<details><summary>In Summer 2026, which nodes are cut at threshold 5?</summary><p>L (f = 6), RL (8) and RR (7). R (f = 5) is expanded.</p></details>
+</div></section>
+
+<!--@rbfs-->
+<section class="lesson deep" data-deep="rbfs">
+<div class="ls-bar"><b>Full lesson</b><span>about 25 minutes &middot; Best, Alt, f_limit and the backed-up value, in the exam table format</span></div>
+<div class="ls-grid"><div class="ls-main">
+<div class="beat"><span class="bn">1</span><div><h3>What each number means</h3>
+<div class="ls-gh"><div><b>f(s)</b><span>For a child s: max(g(s) + h(s), f(parent)). A child can never look better than its parent&rsquo;s stored value.</span></div><div><b>Best</b><span>the child with the lowest f.</span></div><div><b>Alt</b><span>the child with the second-lowest f (&infin; if only one child).</span></div><div><b>f_limit</b><span>how high f may go in this call. Passed down as min(inherited limit, Alt.f).</span></div></div>
+<p>One call of RBFS: generate the children, compute their f values, pick Best and Alt, then go into Best <b>only while Best.f &le; f_limit</b>. If Best.f exceeds the limit the call <b>fails</b> and returns Best.f, which the caller stores as the new f of that node (the <b>backed-up value</b>).</p></div></div>
+<div class="beat"><span class="bn">2</span><div><h3>Why f(s) = max(g + h, f(parent))</h3>
+<p>When a branch was abandoned its f was raised to its best descendant&rsquo;s value. If, after returning later, a child showed a smaller g + h, it would look better than what is already known about its parent&rsquo;s subtree. Taking the max keeps f from going backwards, so remembered information is never lost.</p></div></div>
+<div class="beat"><span class="bn">3</span><div><h3>Summer 2026 Q3(a), the real question</h3>
+<p>Printed: &ldquo;The state-space graph below has P as the start state and G as the goal state. Each directed edge is labeled with its path cost, and h(n) is written below each node. Trace RBFS on this graph. At each recursive call, show the f-value of every successor using f(s) = max(g(s)+h(s), f(parent)), identify Best and Alt, and state the f_limit passed to the next call. Give the final solution path and its path cost.&rdquo; Graph: P&rarr;Q 2, P&rarr;R 3, Q&rarr;G 6, R&rarr;G 2; h: P 4, Q 2, R 2, G 0.</p>
+<div class="scroll"><table class="ls-t"><thead><tr><th>Call</th><th>Successor f values</th><th>Best</th><th>Alt</th><th>f_limit passed on</th></tr></thead><tbody>
+<tr><td>RBFS(P, &infin;), f(P) = 4</td><td>Q = max(2+2, 4) = 4, R = max(3+2, 4) = 5</td><td>Q (4)</td><td>R (5)</td><td>min(&infin;, 5) = 5</td></tr>
+<tr><td>RBFS(Q, 5)</td><td>G = max(8+0, 4) = 8</td><td>G (8)</td><td>none</td><td>8 &gt; 5, fails: return 8, Q backed up to 8</td></tr>
+<tr><td>back in P</td><td>Q = 8, R = 5</td><td>R (5)</td><td>Q (8)</td><td>min(&infin;, 8) = 8</td></tr>
+<tr><td>RBFS(R, 8)</td><td>G = max(5+0, 5) = 5</td><td>G (5)</td><td>none</td><td>5 &le; 8: recurse into G</td></tr>
+<tr class="win"><td>RBFS(G, 8)</td><td colspan="4">G is the goal. Path P-R-G, cost 3 + 2 = 5.</td></tr></tbody></table></div></div></div>
+<div class="beat"><span class="bn">4</span><div><h3>Class Test 2, the official table</h3>
+<!--VIS:rbfs_ct2-->
+<div class="scroll"><table class="ls-t"><thead><tr><th>Best</th><th>Alt</th><th>Best.f &gt; f_limit?</th><th>f_limit</th><th>Expansion</th></tr></thead><tbody>
+<tr><td>S (9)</td><td>none</td><td>9 &gt; &infin;? false</td><td>&infin;</td><td>S&rarr;A 9, B 10, C 12</td></tr>
+<tr><td>A (9)</td><td>B (10)</td><td>9 &gt; &infin;? false</td><td>min(&infin;, 10) = 10</td><td>A&rarr;D 13</td></tr>
+<tr><td>D (13)</td><td>B (10)</td><td>13 &gt; 10? <b>true</b></td><td>fails: A backed up to 13</td><td></td></tr>
+<tr><td>B (10)</td><td>C (12)</td><td>10 &gt; &infin;? false</td><td>min(&infin;, 12) = 12</td><td>B&rarr;D 15, E 10</td></tr>
+<tr><td>E (10)</td><td>D (15)</td><td>10 &gt; 12? false</td><td>min(12, 15) = 12</td><td>E&rarr;G 10</td></tr>
+<tr class="win"><td>G (10)</td><td>D (15)</td><td>10 &gt; 12? false</td><td colspan="2">goal found: S-B-E-G, cost 10</td></tr></tbody></table></div>
+<p>The important step is the third row. A looked best (9), but its only child D has f = 13, above the limit 10 set by B. So A is abandoned and stored with f = 13. The search then switches to B, whose subtree contains the goal.</p></div></div>
+<div class="beat"><span class="bn">5</span><div><h3>What RBFS forgets and what it remembers</h3>
+<p>When a call fails, all its descendants are <b>deleted</b> from memory. Only one number survives: the backed-up f stored on the node. If the search later returns to that node, it re-expands the subtree it forgot. This is the price of low memory: <b>re-expansion</b>. Memory is O(bd): the current path plus the siblings on it.</p>
+<p>Compared with IDA*: RBFS does <b>less re-expansion</b> because it keeps a backed-up value for abandoned branches, instead of regenerating from the root every iteration. Both use too little of the available memory: they cannot exploit extra RAM. SMA* can.</p></div></div>
+</div><aside class="ls-side">
+<div class="ls-card"><b>Write per call</b><p>Successor f values, Best, Alt, f_limit passed on, and what is returned.</p></div>
+<div class="ls-card"><b>Fail rule</b><p>Best.f &gt; f_limit: stop, return Best.f, store it on the parent.</p></div>
+<div class="ls-card"><b>Memory</b><p>O(bd). Re-expands forgotten branches.</p></div>
+</aside></div>
+<div class="ls-check"><b class="k">Check yourself</b>
+<details><summary>Best is the only child. What is Alt, and what limit is passed on?</summary><p>Alt = &infin;, so the passed limit is min(f_limit, &infin;) = f_limit.</p></details>
+<details><summary>A call returns because Best.f &gt; f_limit. What does the caller do with the returned number?</summary><p>It becomes the new f of the failed node (backed up), then the caller re-sorts its children and picks Best and Alt again.</p></details>
+</div></section>
+
+<!--@smastar-->
+<section class="lesson deep" data-deep="smastar">
+<div class="ls-bar"><b>Full lesson</b><span>about 20 minutes &middot; SMA* with the teacher&rsquo;s example, a memory of 3 nodes</span></div>
+<div class="ls-grid"><div class="ls-main">
+<div class="beat"><span class="bn">1</span><div><h3>The problem it solves</h3>
+<p>A* runs out of memory. IDA* and RBFS use almost none, but they cannot use extra memory when it is available. <b>SMA*</b> (simplified memory-bounded A*) uses <b>all the memory you give it</b>, and when that is full it throws away the least promising node.</p></div></div>
+<div class="beat"><span class="bn">2</span><div><h3>The four rules</h3>
+<ol class="ls-ol"><li>Expand the <b>leaf with the lowest f</b>, as A* does, generating its successors one at a time.</li><li>If memory is full, first <b>delete the leaf with the highest f</b> (the worst leaf).</li><li>Before it disappears, copy its f to its <b>parent</b>: the parent remembers &ldquo;a forgotten child is worth f&rdquo;.</li><li>A parent&rsquo;s f is always the lowest f among its children and the values it remembers. If a remembered value later becomes the lowest, the forgotten branch is <b>regenerated</b>.</li></ol>
+<p>A path that needs more nodes than the memory can hold can never be found: SMA* reports failure.</p></div></div>
+<div class="beat"><span class="bn">3</span><div><h3>Teacher&rsquo;s example with memory M = 3</h3>
+<p>Graph (undirected): S&ndash;A 4, S&ndash;B 3, S&ndash;C 5, A&ndash;G 2, B&ndash;G 2, C&ndash;G 1; h: S 3, A 0, B 2, C 1, G 0. The numbers f = g + h: S = 3; A = 4 + 0 = 4; B = 3 + 2 = 5; C = 5 + 1 = 6.</p>
+<table class="ls-t wrap"><thead><tr><th>Step</th><th>What happens</th><th>Memory (f)</th></tr></thead><tbody>
+<tr><td>1</td><td>Start with S.</td><td>S (3)</td></tr>
+<tr><td>2&ndash;3</td><td>Expand S: generate A (4), then B (5). Memory now holds 3 nodes: full.</td><td>S (3), A (4), B (5)</td></tr>
+<tr><td>4</td><td>To generate C (6) there is no room: delete the worst leaf B (5); S remembers B = 5. Add C.</td><td>S, A (4), C (6)</td></tr>
+<tr><td>5</td><td>S&rsquo;s f becomes the lowest of its children: A = 4.</td><td>S (4), A (4), C (6)</td></tr>
+<tr><td>6&ndash;7</td><td>Expand A (lowest f): its child G via A costs f = 6. Delete C (6), S remembers C = 6. A&ndash;G enters.</td><td>S, A (6), A-G (6)</td></tr>
+<tr><td>8&ndash;9</td><td>A&rsquo;s f is now 6. S&rsquo;s best is its remembered B = 5, lower than A (6). So drop A-G, A remembers G = 6, and regenerate B.</td><td>S (5), A (6), B (5)</td></tr>
+<tr class="win"><td>10&ndash;13</td><td>Expand B. Memory is full again, so the worst leaves are forgotten as needed (A, then C, each remembered by its parent). Generate B-G (f = 3 + 2 + 0 = 5): the lowest f and a goal, so <b>S-B-G, cost 5</b>.</td><td>S (5), B (5), B-G (5)</td></tr></tbody></table>
+<p>The point to see: when A&rsquo;s subtree looked bad (6), SMA* did not lose B; S remembered <b>5</b>, and that remembered number pulled the search back. Try the simulator below with memory 3, and then with memory 2: the solution S-B-G needs three nodes in memory at once, so it cannot be found.</p></div></div>
+<div class="beat"><span class="bn">4</span><div><h3>Properties</h3>
+<ul><li><b>Complete</b> if the shallowest solution path fits in memory. <b>Optimal</b> if the cheapest solution path fits. Otherwise it returns the best it can reach.</li><li>With <b>enough memory</b> it behaves exactly like A*.</li><li>On problems where memory is tight it may <b>thrash</b>, repeatedly forgetting and regenerating the same nodes; the time then grows a lot.</li></ul></div></div>
+</div><aside class="ls-side">
+<div class="ls-card"><b>Mantra</b><p>A* that drops the worst leaf when full, and the parent remembers the dropped f.</p></div>
+<div class="ls-card"><b>Memory rule</b><p>Path needs more nodes than M: no answer.</p></div>
+</aside></div>
+<div class="ls-check"><b class="k">Check yourself</b>
+<details><summary>Why does S&rsquo;s f drop from remembering B (5) after A rises to 6?</summary><p>A parent&rsquo;s f is the lowest among its children and the values it remembers, so S takes 5. It then prefers to regenerate B rather than keep exploring A.</p></details>
+<details><summary>Which node does SMA* delete first?</summary><p>The leaf with the highest f among those in memory.</p></details>
+</div></section>

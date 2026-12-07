@@ -1,0 +1,294 @@
+<!--@loop-->
+<section class="lesson deep" data-deep="loop">
+<div class="ls-bar"><b>Full lesson</b><span>about 20 minutes &middot; the loop, the fringe, and the four ways to judge any search algorithm</span></div>
+<div class="ls-grid"><div class="ls-main">
+<div class="beat"><span class="bn">1</span><div><h3>Search is bookkeeping about unfinished journeys</h3>
+<p>Picture yourself exploring a map for a route to the goal. At any moment you have some routes you have started but not finished. You need two things: a <b>list of the unfinished routes</b> (the <b>fringe</b>, also called the frontier or open list), and a <b>rule for which one to continue next</b>. That rule is the only difference between the algorithms.</p>
+<p>Every entry in the fringe is a whole route from the start, like <code>S-B-C</code>, together with the numbers you need to rank it (g, h or f). Taking an entry out and adding its one-step continuations is called <b>expanding</b> it. The new entries are <b>generated</b>.</p></div></div>
+<div class="beat"><span class="bn">2</span><div><h3>The loop, line by line</h3>
+<table class="ls-t wrap"><thead><tr><th>Line</th><th>What it does</th><th>Why</th></tr></thead><tbody>
+<tr><td>1. fringe = [start]</td><td>Begin with one route: just the start state.</td><td>Nothing explored yet.</td></tr>
+<tr><td>3. empty? FAILURE</td><td>If no unfinished routes remain, there is no solution.</td><td>Every route has been tried.</td></tr>
+<tr><td>4. take one path out</td><td>The <b>strategy</b>: oldest, newest, cheapest, closest-looking&hellip;</td><td>The only line that differs between algorithms.</td></tr>
+<tr><td>5. goal test</td><td>Is the last state of this path the goal?</td><td>Done on <b>removal</b>, not when the path is created.</td></tr>
+<tr><td>6. closed set (graph search)</td><td>Skip a path whose last state was expanded before.</td><td>Avoid repeating work and avoid cycles.</td></tr>
+<tr><td>7. expand</td><td>Add one new path for each action from the last state.</td><td>Grow the set of unfinished routes.</td></tr></tbody></table></div></div>
+<div class="beat"><span class="bn">3</span><div><h3>Why the goal test waits until removal</h3>
+<p>When a path to the goal is <i>created</i>, you only know a route exists. A cheaper route to the goal may still be sitting in the fringe. Only when the goal path comes to the <b>front</b> does the strategy certify it is the best by that strategy&rsquo;s own ranking. For BFS the front means the shallowest; for UCS the cheapest; for A* the lowest f. Testing at creation would make UCS return wrong answers. Fall 2025 shows this: S-A-B-G (cost 11) is created before S-A-B-C-G (cost 9) exists, and UCS must wait.</p>
+<p class="note"><b class="k">EXCEPTION</b>The solved IDA* and RBFS deck tests the goal when a node is <i>generated</i>, before the bound check. That is a rule of those two algorithms; see their pages. Everywhere else, goal test on removal.</p></div></div>
+<div class="beat"><span class="bn">4</span><div><h3>The four questions you ask of every algorithm</h3>
+<div class="ls-gh"><div><b>Complete?</b><span>If a solution exists, is it guaranteed to find one?</span></div><div><b>Optimal?</b><span>Is the solution it returns guaranteed to be the cheapest?</span></div><div><b>Time</b><span>How many nodes does it generate or expand?</span></div><div><b>Space</b><span>How many nodes must it hold in memory at once?</span></div></div>
+<p>Time and space are written with the size of the tree:</p>
+<ul><li><b>b</b>, the branching factor: the largest number of children a node has.</li><li><b>d</b> (the slides write <b>s</b>), the depth of the <b>shallowest</b> goal. Depth counts edges from the root: the root is depth 0.</li><li><b>m</b>, the maximum depth of the tree. Can be infinite when cycles exist.</li><li><b>C*</b>, the cost of the cheapest solution, and <b>&epsilon;</b>, the smallest edge cost, used for UCS.</li></ul>
+<p>A tree with branching factor b has 1 node at depth 0, b at depth 1, b&sup2; at depth 2, and so on, so depth d holds b<sup>d</sup> nodes. That doubling-like growth is why uninformed search explodes: with b = 10, depth 6 already has a million nodes.</p></div></div>
+<div class="beat"><span class="bn">5</span><div><h3>Tie-breaking: the rule behind most &ldquo;wrong&rdquo; answers</h3>
+<p>Two paths with the same priority? The course rule: <b>alphabetical order</b>, applied to the last state of the path (and, if still tied, to the whole path left to right). Two other conventions to watch for:</p>
+<ul><li>Children are generated in alphabetical order. BFS adds them to the back in that order. DFS pushes them in <b>reverse</b> so the first alphabetical child is on top.</li><li>If a question says &ldquo;left to right&rdquo; (for a tree drawing), that is the order children are expanded.</li></ul>
+<p>When a question says &ldquo;mention <i>all</i> possible paths&rdquo; (Spring 2026 Q2), it is telling you the tie-break is not given: run the algorithm under every legal order and list each answer.</p></div></div>
+<div class="beat"><span class="bn">6</span><div><h3>Two things every fringe entry must carry</h3>
+<p>If you write only the last state in your fringe (just <code>C</code>), you lose which route got you there and what it cost. Write the whole path, and next to it the number the strategy sorts by. Then, when the goal comes out, the answer is already on the page: the path is the entry, the cost is its g. That is the habit behind every trace in this guide.</p></div></div>
+</div><aside class="ls-side">
+<div class="ls-card"><b>One loop</b><p>Take a path out by the strategy, goal-test it, expand it. Only the strategy changes.</p></div>
+<div class="ls-card"><b>Notation</b><p>b: children per node. d (or s): depth of the shallowest goal. m: maximum depth. C*: cheapest cost. &epsilon;: smallest edge.</p></div>
+<div class="ls-card"><b>Tie rule</b><p>Alphabetical. &ldquo;All possible paths&rdquo; means try every tie-break.</p></div>
+</aside></div>
+<div class="ls-check"><b class="k">Check yourself</b>
+<details><summary>What is the difference between generating and expanding a node?</summary><p>Expanding takes a path out of the fringe and makes its children. Generating is making each child. A node can be generated and never expanded.</p></details>
+<details><summary>A tree has b = 3. How many nodes are at depth 4?</summary><p>3<sup>4</sup> = 81.</p></details>
+<details><summary>Why can the goal test not happen when the goal path is created?</summary><p>A better path to the goal may still be in the fringe. Waiting until it reaches the front makes the strategy&rsquo;s guarantee hold (shallowest for BFS, cheapest for UCS, lowest f for A*).</p></details>
+</div></section>
+
+<!--@tree-graph-->
+<section class="lesson deep" data-deep="tree-graph">
+<div class="ls-bar"><b>Full lesson</b><span>about 15 minutes &middot; exactly what graph search changes, and when it is unsafe</span></div>
+<div class="ls-grid"><div class="ls-main">
+<div class="beat"><span class="bn">1</span><div><h3>Same algorithm, two bookkeeping styles</h3>
+<table class="ls-t wrap"><thead><tr><th></th><th>Tree search</th><th>Graph search</th></tr></thead><tbody>
+<tr><td>Remembers</td><td>Nothing except the fringe</td><td>The fringe and a <b>closed set</b> of expanded states</td></tr>
+<tr><td>A state reached twice</td><td>Treated as two different nodes. Expanded twice.</td><td>Second arrival is thrown away (skipped).</td></tr>
+<tr><td>Cycles (A&rarr;B&rarr;A)</td><td>Can loop forever (DFS) unless you also refuse to revisit a state on the same path</td><td>Cannot loop: every state is expanded at most once</td></tr>
+<tr><td>Memory</td><td>The fringe only</td><td>Fringe + one entry for every expanded state</td></tr>
+<tr><td>Search tree size</td><td>Can be exponentially bigger than the graph</td><td>At most one expansion per state</td></tr></tbody></table></div></div>
+<div class="beat"><span class="bn">2</span><div><h3>A concrete count: Summer 2026 Q2(a)</h3>
+<p>The graph has 8 states. Written out as a tree (every route from S), it has <b>16 nodes</b>, and the goal G appears <b>six times</b>. D appears three times and F three times, once for each different way of reaching them. Graph search expands each of the 8 states at most once. This is not a small saving: add one more layer to this graph and the tree grows again, while the graph stays the same size.</p></div></div>
+<div class="beat"><span class="bn">3</span><div><h3>Exactly when does a path get skipped?</h3>
+<ol class="ls-ol"><li>Take a path out of the fringe.</li><li>Is its last state the goal? Then stop (the goal test comes <b>first</b>).</li><li>Is its last state already in the closed set? <b>Skip it</b>: do not expand, add no children, and do not add anything to the closed set.</li><li>Otherwise add the last state to the closed set and expand it.</li></ol>
+<p>Two details that decide marks. First, a state enters the closed set when it is <b>expanded</b>, not when it is put in the fringe. Second, skipped entries are still <i>taken out</i>: write them in your table as &ldquo;skipped&rdquo; so the examiner can see you noticed the repeat.</p></div></div>
+<div class="beat"><span class="bn">4</span><div><h3>Spring 2026 Q2: graph search with BFS</h3>
+<p>The printed question says &ldquo;We can apply Graph Search Strategy&rdquo;. BFS on that graph, ties alphabetical:</p>
+<table class="ls-t"><thead><tr><th>Take out</th><th>What happens</th></tr></thead><tbody>
+<tr><td>S</td><td>expand: P, Q</td></tr><tr><td>S-P</td><td>expand: Q, R (P is closed)</td></tr><tr><td>S-Q</td><td>expand: R (Q is closed)</td></tr>
+<tr><td>S-P-Q</td><td>Q already closed: <b>skip</b></td></tr><tr><td>S-P-R</td><td>expand: T, U, V</td></tr><tr><td>S-Q-R</td><td>R already closed: <b>skip</b></td></tr><tr class="win"><td>S-P-R-T</td><td>goal, cost 4 + 3 + 9 = 16</td></tr></tbody></table>
+<p>Without the closed set, BFS would also expand S-P-Q and S-Q-R. They add nothing: the answer is the same here. Graph search saves work, not correctness, for BFS.</p></div></div>
+<div class="beat"><span class="bn">5</span><div><h3>When graph search is safe, and when it is not</h3>
+<p>Skipping a repeat throws away a <i>second</i> route to a state. That is safe only if the <b>first</b> route to it was <b>at least as good</b> as any later one.</p>
+<table class="ls-t wrap"><thead><tr><th>Algorithm</th><th>Is the first arrival the best?</th><th>Graph search</th></tr></thead><tbody>
+<tr><td>BFS, unit costs</td><td>Yes: first arrival is the shallowest.</td><td>Safe</td></tr>
+<tr><td>UCS</td><td>Yes: paths come out in order of g, so the first arrival has the least g.</td><td>Safe and optimal</td></tr>
+<tr><td>DFS</td><td>Not necessarily, but DFS does not promise optimality anyway.</td><td>Safe for completeness (finite graph)</td></tr>
+<tr><td>A* with <b>consistent</b> h</td><td>Yes: f never decreases along a path, so the first arrival has the least g.</td><td>Safe and optimal</td></tr>
+<tr><td>A* with admissible but <b>inconsistent</b> h</td><td><b>No.</b> A later, cheaper arrival can exist.</td><td><b>Can lose the optimum</b></td></tr></tbody></table>
+<p>This is the whole of Fall 2025 Q3(b): B is reached first through C (g = 4) and closed; the cheaper S-A-B (g = 3) arrives later and is skipped, giving cost 7 instead of 6.</p></div></div>
+<div class="beat"><span class="bn">6</span><div><h3>A middle option: only avoid loops on the current path</h3>
+<p>Some questions say &ldquo;tree search, but do not revisit a state on the same path&rdquo;. That removes cycles and keeps every distinct route, so it is still tree search. The papers use it for undirected graphs: otherwise S-P-S-P-&hellip; goes on forever.</p></div></div>
+</div><aside class="ls-side">
+<div class="ls-card"><b>One extra rule</b><p>Skip a path whose last state is already closed. Goal test first, then the closed check.</p></div>
+<div class="ls-card"><b>Cost of memory</b><p>The closed set can hold every state of the graph.</p></div>
+<div class="ls-card"><b>When it breaks</b><p>A* with admissible-but-inconsistent h. Everything else here is safe.</p></div>
+</aside></div>
+<div class="ls-check"><b class="k">Check yourself</b>
+<details><summary>Does a skipped path go into the closed set?</summary><p>No. Its state is already there. Nothing is added and nothing is expanded.</p></details>
+<details><summary>Why is UCS graph search always optimal?</summary><p>UCS takes paths out in increasing g, so the first time any state is taken out, its g is the smallest possible. A later arrival can never be cheaper.</p></details>
+</div></section>
+
+<!--@graph-tree-->
+<section class="lesson deep" data-deep="graph-tree">
+<div class="ls-bar"><b>Full lesson</b><span>about 15 minutes &middot; draw the full tree for the Summer 2026 graph, and read answers off it</span></div>
+<div class="ls-grid"><div class="ls-main">
+<div class="beat"><span class="bn">1</span><div><h3>Building the tree of Summer 2026 Q2(a) level by level</h3>
+<!--VIS:graph_tree-->
+<p>The graph: S&rarr;A 1, S&rarr;B 4, A&rarr;C 2, A&rarr;D 5, B&rarr;D 1, B&rarr;E 3, C&rarr;F 3, D&rarr;F 2, D&rarr;G 6, E&rarr;G 2, F&rarr;G 1. Directed edges only go forward, so there are no cycles. Follow the five drawing steps, writing g under every node:</p>
+<table class="ls-t"><thead><tr><th>Level</th><th>Nodes (path, g)</th></tr></thead><tbody>
+<tr><td>0</td><td>S (0)</td></tr>
+<tr><td>1</td><td>S-A (1), S-B (4)</td></tr>
+<tr><td>2</td><td>S-A-C (3), S-A-D (6), S-B-D (5), S-B-E (7)</td></tr>
+<tr><td>3</td><td>S-A-C-F (6), S-A-D-F (8), S-A-D-G (12), S-B-D-F (7), S-B-D-G (11), S-B-E-G (9)</td></tr>
+<tr><td>4</td><td>S-A-C-F-G (7), S-A-D-F-G (9), S-B-D-F-G (8)</td></tr></tbody></table>
+<p>Total <b>16 nodes</b>. The goal appears six times, so the tree has <b>six solutions</b>. Each node&rsquo;s g is the parent&rsquo;s g plus the edge cost, for example S-A-D-F is 6 + 2 = 8.</p></div></div>
+<div class="beat"><span class="bn">2</span><div><h3>Read every algorithm&rsquo;s answer from the one tree</h3>
+<table class="ls-t wrap"><thead><tr><th>Algorithm</th><th>Which of the six solutions</th><th>Why</th></tr></thead><tbody>
+<tr><td>BFS</td><td>S-A-D-G, cost 12</td><td>Three edges is the fewest, and S-A-D-G is the first level-3 goal reached in alphabetical order. (S-B-D-G and S-B-E-G also have 3 edges.)</td></tr>
+<tr><td>DFS</td><td>S-A-C-F-G, cost 7</td><td>Dives down the leftmost branch A, C, F and finds G there.</td></tr>
+<tr><td>UCS</td><td>S-A-C-F-G, cost 7</td><td>The smallest g among the six goals.</td></tr>
+<tr><td>IDS</td><td>S-A-D-G, cost 12</td><td>Finds a goal at limit 3 (fewest edges), the first one in left-to-right order.</td></tr></tbody></table>
+<p>One tree, four different answers, because each strategy only changes <b>which node is opened next</b>. Two of the answers coincide (DFS and UCS) by coincidence of this graph, which is exactly the trap in Fall 2025 Q2(b).</p></div></div>
+<div class="beat"><span class="bn">3</span><div><h3>Counting expansions on the tree</h3>
+<p>The question asks for &ldquo;the order of expansion&rdquo;. It is the order nodes are <b>taken out</b>, written by their last state:</p>
+<ul><li><b>BFS:</b> S, A, B, C, D, D, E, F, F, G (ten removals; D appears twice because there are two different nodes labelled D at level 2).</li><li><b>DFS:</b> S, A, C, F, G (five removals).</li><li><b>UCS:</b> S, A, C, B, D, D, F, E, F, G (ten removals): S(0), A(1), C(3), B(4), B-D(5), A-D(6), A-C-F(6), B-E(7), B-D-F(7), and finally A-C-F-G(7).</li></ul>
+<p>Repeated letters in your list are normal on a tree. In graph search they would be skipped.</p></div></div>
+<div class="beat"><span class="bn">4</span><div><h3>Common drawing mistakes</h3>
+<ul><li><b>Merging repeats.</b> Drawing D once with two arrows into it is a graph, not a tree. A tree node has exactly one parent.</li><li><b>Growing past the goal.</b> A goal node is a leaf. Do not expand G.</li><li><b>Wrong order.</b> Children are drawn alphabetically left to right; if you draw them in another order, your DFS trace will differ.</li><li><b>Forgetting g.</b> Write the running cost under every node when the paper uses UCS or A*; it takes seconds and saves errors.</li></ul></div></div>
+</div><aside class="ls-side">
+<div class="ls-card"><b>Counts</b><p>Graph: 8 states. Tree: 16 nodes. Six goals, costs 12, 11, 9, 7, 9, 8.</p></div>
+<div class="ls-card"><b>Remember</b><p>The tree is drawn once. Every strategy just opens its nodes in a different order.</p></div>
+</aside></div>
+<div class="ls-check"><b class="k">Check yourself</b>
+<details><summary>How many times does state F appear in the Summer 2026 tree, and with which g values?</summary><p>Three times: S-A-C-F (6), S-A-D-F (8) and S-B-D-F (7).</p></details>
+<details><summary>In the UCS order above, why does B-D (g = 5) come out before A-D (g = 6)?</summary><p>UCS sorts by g, and 5 is smaller than 6, even though A-D&rsquo;s parent was expanded earlier.</p></details>
+</div></section>
+
+<!--@bfs-->
+<section class="lesson deep" data-deep="bfs">
+<div class="ls-bar"><b>Full lesson</b><span>about 15 minutes &middot; trace, prove, count, and compare</span></div>
+<div class="ls-grid"><div class="ls-main">
+<div class="beat"><span class="bn">1</span><div><h3>What BFS is guaranteed to do</h3>
+<!--VIS:bfs_order-->
+<p>BFS expands the <b>shallowest</b> unexpanded node first. By the time it takes any path of k edges out, <b>every</b> path with fewer than k edges has already been taken out. So the first goal it finds is on the shallowest level that contains a goal: the path with the <b>fewest edges</b>. That is the whole guarantee. It says nothing about cost.</p></div></div>
+<div class="beat"><span class="bn">2</span><div><h3>Trace on a second graph: Summer 2026 Q2(a), tree search</h3>
+<table class="ls-t"><thead><tr><th>Take out</th><th>Queue after (front first)</th></tr></thead><tbody>
+<tr><td>S</td><td>S-A, S-B</td></tr>
+<tr><td>S-A</td><td>S-B, S-A-C, S-A-D</td></tr>
+<tr><td>S-B</td><td>S-A-C, S-A-D, S-B-D, S-B-E</td></tr>
+<tr><td>S-A-C</td><td>S-A-D, S-B-D, S-B-E, S-A-C-F</td></tr>
+<tr><td>S-A-D</td><td>S-B-D, S-B-E, S-A-C-F, S-A-D-F, S-A-D-G</td></tr>
+<tr><td>S-B-D</td><td>S-B-E, S-A-C-F, S-A-D-F, S-A-D-G, S-B-D-F, S-B-D-G</td></tr>
+<tr><td>S-B-E</td><td>S-A-C-F, S-A-D-F, S-A-D-G, S-B-D-F, S-B-D-G, S-B-E-G</td></tr>
+<tr><td>S-A-C-F</td><td>S-A-D-F, S-A-D-G, S-B-D-F, S-B-D-G, S-B-E-G, S-A-C-F-G</td></tr>
+<tr><td>S-A-D-F</td><td>S-A-D-G, S-B-D-F, S-B-D-G, S-B-E-G, S-A-C-F-G, S-A-D-F-G</td></tr>
+<tr class="win"><td>S-A-D-G</td><td>goal. S-A-D-G, cost 1 + 5 + 6 = 12</td></tr></tbody></table>
+<p>Look at the queue: it is always <b>level 3 entries behind level 2 entries</b>. That ordering is what a FIFO queue does by itself. Expansion order: S, A, B, C, D, D, E, F, F, G. The answer has 3 edges but costs 12, while S-A-C-F-G has 4 edges and costs only 7: BFS is <b>fewest edges, not cheapest</b>.</p></div></div>
+<div class="beat"><span class="bn">3</span><div><h3>Where b<sup>d</sup> comes from</h3>
+<p>BFS must hold all nodes of the level it is working on. Count nodes by level: 1 + b + b&sup2; + &hellip; + b<sup>d</sup>. This sum is dominated by the last term, so time is <b>O(b<sup>d</sup>)</b> (the slides write O(b<sup>s</sup>) with s the shallowest goal depth). Because every generated node stays in the queue until its level is processed, <b>space is also O(b<sup>d</sup>)</b>. Numbers with b = 10:</p>
+<table class="ls-t"><thead><tr><th>Depth d</th><th>Nodes up to depth d</th></tr></thead><tbody><tr><td>2</td><td>111</td></tr><tr><td>4</td><td>11,111</td></tr><tr><td>6</td><td>1,111,111</td></tr><tr><td>8</td><td>111,111,111</td></tr></tbody></table>
+<p>Memory runs out long before patience does. That is BFS&rsquo;s real weakness.</p></div></div>
+<div class="beat"><span class="bn">4</span><div><h3>The four properties, with the reason for each</h3>
+<ul><li><b>Complete: yes</b>, provided the branching factor b is finite. It will reach every depth in turn, so if a goal exists at depth d it is found.</li><li><b>Optimal: only if all steps cost the same.</b> It finds the fewest edges; if every edge costs 1 then fewest edges = cheapest. With different costs it is not optimal (cost 12 above against 7 available).</li><li><b>Time O(b<sup>d</sup>)</b> and <b>space O(b<sup>d</sup>)</b>, as counted above.</li></ul>
+<p>A neat fact: BFS is UCS when every step costs 1. UCS on that graph takes paths in order of g, which is the same as order of depth.</p></div></div>
+<div class="beat"><span class="bn">5</span><div><h3>Exam moves</h3>
+<ul><li><b>Draw the queue after every step</b> with the front on the left, and say &ldquo;front&rdquo; and &ldquo;back&rdquo;.</li><li>Alphabetical children, added at the back.</li><li>Finish with three lines: order of expansion, solution path, path cost (summed).</li><li>If asked &ldquo;is it optimal?&rdquo;, name the condition (equal step costs) and give the counter-example from the graph.</li></ul>
+<p>Spring 2026 Q2(a): BFS with graph search returns S-P-R-T (cost 16). Since both S-P-R-T and S-Q-R-T have three edges, the paper&rsquo;s &ldquo;mention all possible paths&rdquo; means BFS can return either one, depending on whether P or Q is taken out first.</p></div></div>
+</div><aside class="ls-side">
+<div class="ls-card"><b>Mantra</b><p>Queue. Oldest first. Level by level. Fewest edges, not cheapest.</p></div>
+<div class="ls-card"><b>Numbers</b><p>Time and space O(b<sup>d</sup>). Complete. Optimal only with equal step costs.</p></div>
+<div class="ls-card"><b>Bad at</b><p>Memory. A big level must sit in the queue.</p></div>
+</aside></div>
+<div class="ls-check"><b class="k">Check yourself</b>
+<details><summary>BFS on Summer 2026 expands D twice. Why?</summary><p>Tree search: there are two different paths to D (S-A-D and S-B-D), and they are two separate nodes. In graph search the second would be skipped.</p></details>
+<details><summary>b = 3, goal at depth 4. About how many nodes does BFS generate?</summary><p>1 + 3 + 9 + 27 + 81 = 121, which is O(3<sup>4</sup>) = O(81).</p></details>
+</div></section>
+
+<!--@dfs-->
+<section class="lesson deep" data-deep="dfs">
+<div class="ls-bar"><b>Full lesson</b><span>about 15 minutes &middot; the stack in detail, memory proof, and the three ways DFS can fail</span></div>
+<div class="ls-grid"><div class="ls-main">
+<div class="beat"><span class="bn">1</span><div><h3>A stack, and why its order is reversed</h3>
+<!--VIS:dfs_order-->
+<p>DFS keeps its fringe on a <b>stack</b>: the last path put in is the first taken out. When a path is expanded its children are pushed one after another, so the <b>last child pushed is on top</b> and is opened next. To make the alphabetically <i>first</i> child come out first you push the children in <b>reverse</b> alphabetical order. The papers say &ldquo;children are visited from left to right&rdquo;: that is the same instruction.</p></div></div>
+<div class="beat"><span class="bn">2</span><div><h3>Trace on Summer 2026 Q2(a) (tree search)</h3>
+<table class="ls-t"><thead><tr><th>Take out</th><th>Stack after (top first)</th></tr></thead><tbody>
+<tr><td>S</td><td>S-A, S-B</td></tr>
+<tr><td>S-A</td><td>S-A-C, S-A-D, S-B</td></tr>
+<tr><td>S-A-C</td><td>S-A-C-F, S-A-D, S-B</td></tr>
+<tr><td>S-A-C-F</td><td>S-A-C-F-G, S-A-D, S-B</td></tr>
+<tr class="win"><td>S-A-C-F-G</td><td>goal. Cost 1 + 2 + 3 + 1 = 7</td></tr></tbody></table>
+<p>Only 5 removals, and it finds cost 7, the optimum. But compare BFS on the same graph: DFS was <b>lucky</b>. The leftmost branch happened to contain the cheap path. Had the edge costs been different, DFS would still have returned the same path, because it never looks at costs.</p></div></div>
+<div class="beat"><span class="bn">3</span><div><h3>Why DFS needs so little memory: O(bm)</h3>
+<p>At any moment the stack holds the path being explored (up to m nodes) and, for each node on that path, its not-yet-opened siblings (up to b &minus; 1 each). That is at most about <b>b &times; m</b> entries. Example: b = 3, m = 4 stores at most about 9 entries, while BFS to the same depth would need 3<sup>4</sup> = 81. Once a whole subtree has been searched without a goal, it is forgotten completely. (Recursion gives the same bound, one stack frame per level.)</p></div></div>
+<div class="beat"><span class="bn">4</span><div><h3>Three ways DFS fails</h3>
+<div class="ls-gh"><div><b>Infinite depth</b><span>On an infinite tree DFS can follow one branch forever and never reach a goal that sits on the next branch.</span></div><div><b>Cycles</b><span>A&rarr;B&rarr;A&rarr;B&hellip; in tree search. Fix: graph search, or refuse states already on the path.</span></div><div><b>Bad branch first</b><span>Even if it finishes, the first goal it finds may be costly or deep. No promise of optimality.</span></div></div>
+<p>So: <b>Complete only if cycles are prevented and depth is finite</b>; <b>not optimal</b>; time <b>O(b<sup>m</sup>)</b> (it may visit the whole tree, which is much bigger than the shallowest-goal tree when m &gt; d); space <b>O(bm)</b>.</p></div></div>
+<div class="beat"><span class="bn">5</span><div><h3>Fall 2025 Q2(b): the two cases written out</h3>
+<p>The question gives a tree with branching factor b, maximum depth m and shallowest solution at depth s, with algorithms working <b>left to right</b>, unit cost per expansion, stopping at the first goal.</p>
+<ul><li><b>Shallowest solution at the leftmost node:</b> DFS expands only the s nodes on the way down the left edge. BFS has to expand the whole tree down to level s &minus; 1 first. <b>DFS wins.</b></li><li><b>Shallowest solution at the rightmost node:</b> BFS finishes level s and stops. DFS has to search every subtree to its left down to depth m. <b>BFS wins.</b></li><li><b>With infinite depth:</b> case (a) stays <b>DFS</b>, since it dives straight to the goal at the left. Case (b) is now <b>BFS only</b>, because DFS would go down the first branch forever.</li></ul></div></div>
+</div><aside class="ls-side">
+<div class="ls-card"><b>Mantra</b><p>Stack. Newest first. Deepest first. Tiny memory, no guarantees.</p></div>
+<div class="ls-card"><b>Push order</b><p>Children in reverse alphabetical order, so the first alphabetical child is on top.</p></div>
+<div class="ls-card"><b>Numbers</b><p>Time O(b<sup>m</sup>), space O(bm). Not optimal. Complete only with finite depth and no cycles.</p></div>
+</aside></div>
+<div class="ls-check"><b class="k">Check yourself</b>
+<details><summary>DFS and BFS both return a path on a graph. Which can be sure it is the fewest-edges path?</summary><p>Only BFS. DFS returns whatever it meets first when diving.</p></details>
+<details><summary>Why is the space of DFS O(bm) and not O(b<sup>m</sup>)?</summary><p>It keeps only the current path and the unexplored siblings along it. Finished subtrees are discarded.</p></details>
+</div></section>
+
+<!--@ucs-->
+<section class="lesson deep" data-deep="ucs">
+<div class="ls-bar"><b>Full lesson</b><span>about 20 minutes &middot; step cost, path cost, a full trace, the optimality proof and the complexity</span></div>
+<div class="ls-grid"><div class="ls-main">
+<div class="beat"><span class="bn">1</span><div><h3>g: the cost of the whole path, kept up to date</h3>
+<p>UCS orders the fringe by <b>g(n)</b>, the total cost from the start to n. Every child inherits its parent&rsquo;s g and adds the cost of the last edge: <b>g(child) = g(parent) + step cost</b>. Write this sum beside every entry (for example <code>S-A-C: 1 + 2 = 3</code>). The classic mistake is to sort by the last edge instead of by g.</p></div></div>
+<div class="beat"><span class="bn">2</span><div><h3>Full trace: Summer 2026 Q2(a), step by step</h3>
+<table class="ls-t"><thead><tr><th>Take out (g)</th><th>Priority queue after, sorted by g</th></tr></thead><tbody>
+<tr><td>S (0)</td><td>S-A 1, S-B 4</td></tr>
+<tr><td>S-A (1)</td><td>S-A-C 3, S-B 4, S-A-D 6</td></tr>
+<tr><td>S-A-C (3)</td><td>S-B 4, S-A-D 6, S-A-C-F 6</td></tr>
+<tr><td>S-B (4)</td><td>S-B-D 5, S-A-D 6, S-A-C-F 6, S-B-E 7</td></tr>
+<tr><td>S-B-D (5)</td><td>S-A-D 6, S-A-C-F 6, S-B-E 7, S-B-D-F 7, S-B-D-G 11</td></tr>
+<tr><td>S-A-D (6)</td><td>S-A-C-F 6, S-B-E 7, S-B-D-F 7, S-A-D-F 8, S-B-D-G 11, S-A-D-G 12</td></tr>
+<tr><td>S-A-C-F (6)</td><td>S-B-E 7, S-B-D-F 7, S-A-C-F-G 7, S-A-D-F 8, S-B-D-G 11, S-A-D-G 12</td></tr>
+<tr><td>S-B-E (7)</td><td>S-B-D-F 7, S-A-C-F-G 7, S-A-D-F 8, S-B-E-G 9, S-B-D-G 11, S-A-D-G 12</td></tr>
+<tr><td>S-B-D-F (7)</td><td>S-A-C-F-G 7, S-A-D-F 8, S-B-D-F-G 8, S-B-E-G 9, S-B-D-G 11, S-A-D-G 12</td></tr>
+<tr class="win"><td>S-A-C-F-G (7)</td><td>goal, cost 7</td></tr></tbody></table>
+<p>Expansion order: S, A, C, B, D, D, F, E, F, then the goal G. When two entries have the same g, the one whose <b>last state comes first alphabetically</b> goes first: at g = 6, D before F; at g = 7, E, then F, then G. Three things to notice. First, G shows up in the queue early, as S-B-D-G with g = 11, and later as S-A-D-G with g = 12: <b>creation is not removal</b>. Second, S-B-D (g = 5) is taken out before S-A-D (g = 6), though A&rsquo;s subtree was opened first. Third, the cost-7 answer is on the fringe from the moment S-A-C-F was expanded, but it is not returned until it reaches the front: even then it waits behind S-B-E and S-B-D-F, which also have g = 7.</p>
+<p class="note"><b class="k">TIES</b>If your paper writes the tie-break differently (for example &ldquo;the earlier-generated path first&rdquo;), follow it and say so. The final answer, S-A-C-F-G with cost 7, does not change, only the order of expansions does.</p></div></div>
+<div class="beat"><span class="bn">3</span><div><h3>Proof that UCS is optimal (say this in the exam in three lines)</h3>
+<ol class="ls-ol"><li>Paths are taken out in <b>non-decreasing g</b>, because step costs are never negative and the fringe is sorted by g.</li><li>When a goal path is taken out with cost g, every path still in the fringe has cost &ge; g, and extending a path never lowers its cost.</li><li>So no path to the goal can be cheaper than the one just taken out: it is optimal.</li></ol>
+<p>This is why the goal test is on <b>removal</b>. It is also why UCS graph search is safe: the first time a <i>state</i> is taken out, its g is already the smallest possible.</p></div></div>
+<div class="beat"><span class="bn">4</span><div><h3>Completeness needs &epsilon; &gt; 0, and the complexity uses C*/&epsilon;</h3>
+<p>If some edge costs 0, UCS can keep taking out zero-cost paths forever (a zero-cost loop), so it needs every step cost &ge; &epsilon; &gt; 0 to be complete. Let C* be the cost of the optimal solution. UCS expands every path with g &lt; C*. Since each edge costs at least &epsilon;, such paths have at most C*/&epsilon; edges, so the tree it explores has depth about C*/&epsilon;:</p>
+<p class="formula">time and space = O(b<sup>1 + &lfloor;C*/&epsilon;&rfloor;</sup>) &asymp; O(b<sup>C*/&epsilon;</sup>)</p>
+<p>When every step costs 1, C*/&epsilon; = d and the bound matches BFS, which is why <b>UCS = BFS when all step costs are equal</b>. When costs vary, C*/&epsilon; can be much larger than d, so UCS can be much worse than BFS in nodes expanded, but it is the one that gets the cheapest answer.</p></div></div>
+<div class="beat"><span class="bn">5</span><div><h3>UCS is A* with h = 0</h3>
+<p>If you remember one link between chapters: A* orders by f = g + h; set h = 0 for every state and f = g, which is UCS. UCS looks only backwards, at what has been paid. It does not know where the goal is, so it spreads in circles of equal cost around the start. The next chapter&rsquo;s heuristic is what points it towards the goal.</p></div></div>
+<div class="beat"><span class="bn">6</span><div><h3>Choosing between BFS and UCS in a question</h3>
+<p>Summer 2026 Q2(b) asks whether the choice of algorithm stays the same under (i) fewest steps and (ii) least cost. Answer: <b>no</b>. For fewest edges you use IDS or BFS (S-A-D-G, three edges, cost 12); for the least cost you use UCS (S-A-C-F-G, four edges, cost 7). Quote both paths and both numbers, because the question says &ldquo;justify by referring to the solution paths&rdquo;.</p></div></div>
+</div><aside class="ls-side">
+<div class="ls-card"><b>Mantra</b><p>Priority queue by g (whole path). Cheapest first. Optimal.</p></div>
+<div class="ls-card"><b>Numbers</b><p>Complete if every step &ge; &epsilon; &gt; 0. Optimal. Time and space O(b<sup>C*/&epsilon;</sup>).</p></div>
+<div class="ls-card"><b>Links</b><p>UCS = A* with h = 0. UCS = BFS if all steps cost the same.</p></div>
+</aside></div>
+<div class="ls-check"><b class="k">Check yourself</b>
+<details><summary>Spring 2026 Q2: which of the three printed paths does UCS return, and what does it cost?</summary><p>Path 3, S&rarr;Q&rarr;P&rarr;R&rarr;U&rarr;T, cost 1 + 1 + 3 + 3 + 5 = 13. The other two cost 16 and 15. It is the only algorithm guaranteed to find the least-cost path.</p></details>
+<details><summary>Why can UCS loop forever with a zero-cost edge?</summary><p>Paths of cost g keep being taken out and extended by zero cost, so g never increases and the fringe never reaches the goal.</p></details>
+</div></section>
+
+<!--@ids-->
+<section class="lesson deep" data-deep="ids">
+<div class="ls-bar"><b>Full lesson</b><span>about 20 minutes &middot; depth-limited search, cutoff vs failure, and the real cost of repeating work</span></div>
+<div class="ls-grid"><div class="ls-main">
+<div class="beat"><span class="bn">1</span><div><h3>Depth-limited search in one sentence</h3>
+<p>DLS(L) is DFS that <b>treats nodes at depth L as if they had no children</b>. Such a node is still taken out of the stack and still goal-tested; it is just not expanded. This stops DFS from falling down an infinite branch. The price: a goal deeper than L is invisible.</p>
+<p>DLS answers in one of three ways: <b>solution</b>, <b>cutoff</b> (the limit stopped something, a goal might lie deeper) or <b>failure</b> (nothing was cut off and there is no goal: the tree is exhausted).</p></div></div>
+<div class="beat"><span class="bn">2</span><div><h3>Full IDS trace on Summer 2026 Q2(a)</h3>
+<!--VIS:ids_rounds-->
+<table class="ls-t"><thead><tr><th>Limit</th><th>Taken out, in order</th><th>Result</th></tr></thead><tbody>
+<tr><td>0</td><td>S</td><td>S at the limit, not expanded. Cutoff.</td></tr>
+<tr><td>1</td><td>S, S-A, S-B</td><td>Cutoff.</td></tr>
+<tr><td>2</td><td>S, S-A, S-A-C, S-A-D, S-B, S-B-D, S-B-E</td><td>Cutoff: C, D, D, E at the limit with children unexpanded.</td></tr>
+<tr class="win"><td>3</td><td>S, S-A, S-A-C, S-A-C-F, S-A-D, S-A-D-F, S-A-D-G</td><td>Goal: S-A-D-G, cost 12.</td></tr></tbody></table>
+<p>In the round with limit 3, the path S-A-C-F is taken out (F is at depth 3, so it cannot be expanded) before S-A-D is reached. So S-A-C-F-G, the cost-7 path, is never even generated; S-A-D-G comes out first. IDS stops at the first goal in the shallowest level: <b>3 edges, cost 12</b>, not the cheapest (UCS finds cost 7). The question asks for step-by-step expansion &ldquo;until G is reached&rdquo;: write each round on its own line like this.</p></div></div>
+<div class="beat"><span class="bn">3</span><div><h3>Is repeating the early levels wasteful? Count it.</h3>
+<p>In iteration with limit k, level j is generated once for each limit &ge; j. Level d is generated once, level d &minus; 1 twice, &hellip;, the root d + 1 times:</p>
+<p class="formula">N(IDS) = (d+1)&middot;1 + d&middot;b + (d&minus;1)&middot;b&sup2; + &hellip; + 2&middot;b<sup>d&minus;1</sup> + 1&middot;b<sup>d</sup></p>
+<p>With b = 10, d = 5: 6 + 50 + 400 + 3,000 + 20,000 + 100,000 = <b>123,456</b> nodes. BFS to the same depth builds 1 + 10 + 100 + 1,000 + 10,000 + 100,000 = <b>111,111</b>. The overhead is about <b>11%</b>, because almost all nodes live in the deepest level, which IDS builds only once. Time stays <b>O(b<sup>d</sup>)</b>.</p></div></div>
+<div class="beat"><span class="bn">4</span><div><h3>Properties, with the reason for each</h3>
+<ul><li><b>Complete: yes</b>, as BFS, because it tries every depth in turn (b finite).</li><li><b>Optimal:</b> finds the shallowest goal, so it is optimal only if every step costs the same.</li><li><b>Space O(bd):</b> each round is just DFS, so it holds one branch and its siblings.</li><li><b>Time O(b<sup>d</sup>)</b> as counted above.</li></ul>
+<p>This is the preferred uninformed method when the search space is large and the depth of the solution is unknown. It combines BFS&rsquo;s completeness and shallowest answer with DFS&rsquo;s memory. DLS alone is <b>not complete</b> if L &lt; d and <b>not optimal</b>.</p></div></div>
+<div class="beat"><span class="bn">5</span><div><h3>Why this idea comes back later</h3>
+<p>IDS limits <b>depth</b>. <b>IDA*</b> keeps exactly the same idea but limits <b>f = g + h</b>, restarting with a larger limit each time. Remember &ldquo;DFS inside a growing limit&rdquo; and IDA* will be easy.</p></div></div>
+</div><aside class="ls-side">
+<div class="ls-card"><b>DLS vs IDS</b><p>DLS: one run, one fixed limit, may miss the goal. IDS: many runs, limit grows, never misses.</p></div>
+<div class="ls-card"><b>Numbers</b><p>IDS: complete, optimal only if equal costs, time O(b<sup>d</sup>), space O(bd).</p></div>
+<div class="ls-card"><b>Overhead</b><p>About 11% for b = 10, so repeating is cheap.</p></div>
+</aside></div>
+<div class="ls-check"><b class="k">Check yourself</b>
+<details><summary>DLS with limit 2 on Summer 2026 returns what?</summary><p>Cutoff. No goal is within 2 edges, and C, D, D and E at depth 2 were not expanded, so a goal could be deeper (and one is, at depth 3).</p></details>
+<details><summary>Why does IDS return S-A-D-G and not S-B-E-G, which is cheaper?</summary><p>IDS stops at the first goal found in the shallowest round, and in left-to-right order S-A-D-G comes before S-B-E-G. Both have 3 edges. IDS does not look at cost.</p></details>
+</div></section>
+
+<!--@bidir-->
+<section class="lesson deep" data-deep="bidir">
+<div class="ls-bar"><b>Full lesson</b><span>about 12 minutes &middot; the meeting-in-the-middle idea worked on a real graph</span></div>
+<div class="ls-grid"><div class="ls-main">
+<div class="beat"><span class="bn">1</span><div><h3>Why two half-searches beat one full one</h3>
+<!--VIS:bidir_meet-->
+<p>A search to depth d costs about b<sup>d</sup>. Two searches that each go only d/2 deep, one from the start and one backwards from the goal, cost b<sup>d/2</sup> + b<sup>d/2</sup> = 2b<sup>d/2</sup>. With b = 10 and d = 6, that is 2 &times; 1,000 = <b>2,000 nodes</b> instead of 1,000,000. The saving comes from the exponent: halving the depth is not halving the work, it is taking a square root of it.</p></div></div>
+<div class="beat"><span class="bn">2</span><div><h3>Worked: Summer 2026 graph, BFS from both ends</h3>
+<p>Forward from S; backward from G, which means following arrows in reverse (the <b>predecessors</b> of G are D, E, F).</p>
+<table class="ls-t"><thead><tr><th>Step</th><th>Forward visited</th><th>Backward visited</th><th>Meet?</th></tr></thead><tbody>
+<tr><td>0</td><td>S</td><td>G</td><td>no</td></tr>
+<tr><td>1: forward one level</td><td>S, A, B</td><td>G</td><td>no</td></tr>
+<tr><td>2: backward one level</td><td>S, A, B</td><td>G, D, E, F</td><td>no</td></tr>
+<tr class="win"><td>3: forward one level</td><td>S, A, B, C, D, E</td><td>G, D, E, F</td><td>yes: D and E</td></tr></tbody></table>
+<p>The searches meet at D (and E). Join the halves: S-A-D + D-G = <b>S-A-D-G</b> (or S-B-D-G, or S-B-E-G). Each side went only about one and a half levels, not three. All three joined paths have 3 edges, the fewest possible, but the costs differ (12, 11, 9) because this graph has unequal costs.</p></div></div>
+<div class="beat"><span class="bn">3</span><div><h3>What you need for it to work</h3>
+<ul><li>A <b>single, explicit goal state</b> (you must be able to start there). &ldquo;Any checkmate&rdquo; is not one state.</li><li>A way to go <b>backwards</b>: given a state, find all its predecessors. In one-way graphs this needs the reversed edges.</li><li>A <b>fast test</b> that the two frontiers have met: store both visited sets (for example in hash tables) and check each new node against the other side.</li><li>Both sides should use the same kind of search. With BFS on both sides and equal step costs the result is optimal.</li></ul></div></div>
+<div class="beat"><span class="bn">4</span><div><h3>Its weaknesses</h3>
+<p>Memory is the main one: both frontiers must be stored, O(b<sup>d/2</sup>) each, so it is still exponential. It is hard when the goal is a set of states, when actions are not reversible, or when branching in the backward direction is much bigger than forward. If costs are not equal, meeting in the middle does not guarantee the cheapest path without extra care.</p></div></div>
+</div><aside class="ls-side">
+<div class="ls-card"><b>Numbers</b><p>Time and space O(b<sup>d/2</sup>). Complete. Optimal with BFS on both sides and unit costs.</p></div>
+<div class="ls-card"><b>Needs</b><p>A known goal state and predecessors of a state.</p></div>
+</aside></div>
+<div class="ls-check"><b class="k">Check yourself</b>
+<details><summary>Can bidirectional search find &ldquo;any winning chess position&rdquo;?</summary><p>No. The backward search needs one explicit goal state to start from, and &ldquo;any win&rdquo; is a huge set of states.</p></details>
+<details><summary>b = 4, d = 8. Compare nodes for BFS and bidirectional search.</summary><p>BFS: about 4<sup>8</sup> = 65,536. Bidirectional: 2 &times; 4<sup>4</sup> = 512.</p></details>
+</div></section>
