@@ -2,7 +2,7 @@
 // papers, the lecture decks and the course teacher's examples.
 // Run: node tests/engine.test.js
 const assert = require('assert');
-const { GRAPHS, runSearch } = require('../src/engine.js');
+const { GRAPHS, ALG, runSearch } = require('../src/engine.js');
 
 const cases = [
   // [graph, algorithm, mode, expected path, expected cost]
@@ -66,6 +66,7 @@ for (const [name, ok] of [
     ['SMA* deck example, memory 2: no answer fits', smaRun(GRAPHS.tSM, 2).result === null],
     ['SMA* with plenty of memory finds what A* finds (Fall 2025 Q3: S-A-B-G, cost 6)', big.result.path.join('-') === astar.path.join('-') && big.result.cost === astar.cost],
     ['SMA* never holds more nodes than its limit', over === 0],
+    ['The simulator can list SMA* with the other algorithms (ALG.SMA)', !!ALG.SMA && ALG.SMA.short === 'SMA*'],
   ]) { cases.push(0); if (ok) console.log(`ok    ${name}`); else { failed++; console.log(`FAIL  ${name}`); } }
 }
 

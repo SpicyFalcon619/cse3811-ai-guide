@@ -190,6 +190,65 @@
   var LEGEND = '<span><i style="border-color:var(--S);background:var(--S)"></i>current</span><span><i style="border-color:var(--W);background:var(--Wbg)"></i>waiting in fringe</span><span><i style="border-color:var(--A);background:var(--Abg)"></i>expanded</span><span><i style="border-color:var(--G);background:var(--G)"></i>solution</span>';
   var LEGEND_X = { IDASTAR: '<span><i style="border-color:var(--R);background:var(--Rbg);border-style:dashed"></i>cut off</span>', RBFS: '<span><i style="border-color:var(--R);background:var(--Rbg);border-style:dashed"></i>failed, backed up</span><span><i style="border-color:var(--muted);border-style:dashed"></i>forgotten</span>', IDS: '<span><i style="border-color:var(--R);background:var(--Rbg);border-style:dashed"></i>at the limit, not expanded</span>' };
 
+  /* ---------------- SMA*: the views shared by the SMA* page and the simulator ---------------- */
+  function smaLab(key) { return key.split('-').pop(); }
+  function smaV(v) { return v === Infinity ? '&infin;' : v; }
+  function smaLayout(G) {
+    var ns = fullTree(G), L = layoutTree(ns, 84), pos = {};
+    ns.forEach(function (n) { pos[n.key] = [44 + L.pos[n.id][0], 40 + L.pos[n.id][1] * 96]; });
+    return { pos: pos, dim: [Math.max(520, L.leaves * 84 + 70), (L.maxD + 1) * 96 + 40] };
+  }
+  var SMA_RANK = { path: 6, cur: 5, open: 4, done: 3, cut: 2, forgot: 1 };
+  function smaGraphView(G, s) {
+    var st = {}; s.n.forEach(function (n) { var g = smaLab(n[0]); if (!st[g] || SMA_RANK[n[2]] > SMA_RANK[st[g]]) st[g] = n[2]; });
+    return drawGraph(G, null, null, { lit: { st: st, e: {} } });
+  }
+  function smaFullView(G, s) {
+    var lit = {}; s.n.forEach(function (n) { lit[n[0]] = n[2]; });
+    return drawFull(G, { lit: lit, valKey: 'f', cost: true });
+  }
+  function smaMemView(s, lay) {
+    var pos = {}, POS = lay.pos, DIM = lay.dim, o = '<svg class="gsvg" viewBox="0 0 ' + DIM[0] + ' ' + DIM[1] + '" width="' + DIM[0] + '" role="img" aria-label="SMA* tree in memory">';
+    s.n.forEach(function (n) { pos[n[0]] = n; });
+    s.n.forEach(function (n) {
+      var pk = n[0].indexOf('-') < 0 ? null : n[0].slice(0, n[0].lastIndexOf('-')); if (!pk || !pos[pk]) return;
+      var a = POS[pk], b = POS[n[0]], gone = n[2] === 'forgot' || n[2] === 'cut';
+      o += '<line class="tedge ' + (gone ? 'forgot' : n[2] === 'path' ? 'sol' : '') + '" x1="' + a[0] + '" y1="' + a[1] + '" x2="' + b[0] + '" y2="' + b[1] + '"/>';
+    });
+    s.n.forEach(function (n) {
+      var p = POS[n[0]], r = s.rem[n[0]];
+      o += '<g class="node ' + n[2] + '"><circle cx="' + p[0] + '" cy="' + p[1] + '" r="18"/><text class="l" x="' + p[0] + '" y="' + (p[1] + 1) + '" style="font-size:' + Math.min(13, nodeLabelSize(smaLab(n[0]))) + 'px">' + esc(smaLab(n[0])) + '</text><text class="tval" x="' + p[0] + '" y="' + (p[1] + 33) + '">f=' + smaV(n[1]) + '</text>' +
+        (r ? '<text class="remv" x="' + (p[0] + 24) + '" y="' + (p[1] - 10) + '">(' + smaV(r.f) + ')</text><text class="remn" x="' + (p[0] + 24) + '" y="' + (p[1] + 2) + '">has forgotten ' + esc(r.who) + '</text>' : '') + '</g>';
+    });
+    return o + '</svg>';
+  }
+  function smaMemoryHTML(s, M) {
+    var mem = s.n.filter(function (n) { return n[2] !== 'forgot' && n[2] !== 'cut'; }), full = mem.length >= M, dropped = s.n.filter(function (n) { return n[2] === 'cut'; }), slots = '';
+    for (var k = 0; k < M; k++) {
+      var n = mem[k], r = n && s.rem[n[0]];
+      slots += n ? '<div class="slot on' + (s.goal ? ' goal' : '') + '"><span class="sn">SLOT ' + (k + 1) + '</span><b>' + esc(smaLab(n[0])) + '</b><span class="sf">f = ' + smaV(n[1]) + '</span>' + (r ? '<i>remembers ' + esc(r.who) + ' (' + smaV(r.f) + ')</i>' : '') + '</div>' : '<div class="slot"><span class="sn">SLOT ' + (k + 1) + '</span><b>free</b></div>';
+    }
+    return '<div class="mh"><b>Memory limit: ' + M + ' nodes</b><span class="mu' + (full ? ' full' : '') + '">' + mem.length + ' of ' + M + ' used' + (full ? ' &middot; FULL' : '') + '</span>' +
+      (dropped.length ? '<span class="drop">just dropped: ' + dropped.map(function (d) { return esc(smaLab(d[0])) + ' (f = ' + smaV(d[1]) + ')'; }).join(', ') + '</span>' : '') + '</div><div class="slots" style="--m:' + M + '">' + slots + '</div>';
+  }
+  function smaForgottenHTML(s) {
+    var fg = s.n.filter(function (n) { return n[2] === 'forgot' || n[2] === 'cut'; });
+    return '<span class="fh">Forgotten, but remembered by the parent</span>' + (fg.length ? fg.map(function (d) {
+      var pk = d[0].slice(0, d[0].lastIndexOf('-')), r = s.rem[pk];
+      return '<span class="fi' + (d[2] === 'cut' ? ' now' : '') + '"><b>' + esc(smaLab(d[0])) + '</b> f = ' + smaV(d[1]) + ' &middot; ' + esc(smaLab(pk)) + ' keeps <b>(' + (r ? smaV(r.f) : '?') + ')</b>' + (d[2] === 'cut' ? ' &middot; dropped now' : '') + '</span>';
+    }).join('') : '<span class="fi none">nothing has been dropped yet</span>');
+  }
+  /* The exam answer for SMA*: the memory limit, the result, and what was in memory after every step. */
+  function smaExamHTML(R) {
+    var o = '<div class="write"><span class="k">WRITE THIS</span><div><b>Memory limit:</b> ' + R.M + ' nodes</div>' +
+      (R.result ? '<div><b>Solution path:</b> ' + R.result.path.join(' &#8594; ') + '</div><div><b>Path cost:</b> ' + R.result.cost + '</div>' : '<div>No answer fits in ' + R.M + ' nodes. Try a larger memory.</div>') + '</div>';
+    o += '<div class="scroll"><table><thead><tr><th>Step</th><th>What happens</th><th>In memory (f)</th></tr></thead><tbody>' + R.steps.map(function (s, k) {
+      var mem = s.n.filter(function (n) { return n[2] !== 'forgot' && n[2] !== 'cut'; });
+      return '<tr data-s="' + k + '"><td class="m">' + k + '</td><td class="m">' + s.k + '</td><td class="m">' + mem.map(function (n) { return esc(smaLab(n[0])) + ' (' + smaV(n[1]) + ')'; }).join(', ') + '</td></tr>';
+    }).join('') + '</tbody></table></div>';
+    return o;
+  }
+
   /* ---------------- visualiser ---------------- */
   function chip(run, n, cls, val) {
     var a = ALG[run.alg], v = val !== undefined ? val : a.key === 'g' ? n.g : a.key === 'h' ? n.h : a.key === 'f' ? n.f : null;
@@ -201,7 +260,7 @@
     this.algs = (d.algs || 'BFS').split(','); this.alg = d.alg || this.algs[0];
     this.graphs = (d.graphs || 'q253u').split(','); this.graph = d.graph || this.graphs[0];
     this.mode = d.mode || 'tree'; this.modectl = d.modectl === '1'; this.tiesctl = d.ties === '1';
-    this.limit = d.limit === undefined ? 2 : +d.limit; this.ties = 'alpha'; this.view = d.view || 'graph'; this.code = d.code ? document.getElementById(d.code) : null;
+    this.limit = d.limit === undefined ? 2 : +d.limit; this.mem = d.memory === undefined ? 3 : +d.memory; this.ties = 'alpha'; this.view = d.view || 'graph'; this.code = d.code ? document.getElementById(d.code) : null;
     this.predict = false; this.asking = false; this.i = 0; this.timer = null;
     this.build(); this.run();
   }
@@ -211,11 +270,12 @@
     if (this.graphs.length > 1) o += '<label class="f">GRAPH <select data-r="graph" aria-label="Graph">' + this.graphs.map(function (g) { return '<option value="' + g + '">' + esc(GRAPHS[g].name) + '</option>'; }).join('') + '</select></label>';
     else o += '<span class="f mono" style="font-size:.74rem;color:var(--muted)">' + esc(GRAPHS[this.graph].name) + '</span>';
     if (this.algs.indexOf('DLS') >= 0) o += '<div class="seg" data-r="lim" role="group" aria-label="Depth limit"><span class="seglab">LIMIT</span>' + [0, 1, 2, 3, 4].map(function (v) { return '<button type="button" data-v="' + v + '">' + v + '</button>'; }).join('') + '</div>';
+    if (this.algs.indexOf('SMA') >= 0) o += '<div class="seg" data-r="mem" role="group" aria-label="Memory limit" hidden><span class="seglab">MEMORY</span>' + [2, 3, 4, 5, 6].map(function (v) { return '<button type="button" data-v="' + v + '">' + v + '</button>'; }).join('') + '</div>';
     if (this.modectl) o += '<div class="seg" data-r="mode" role="group" aria-label="Search type"><button type="button" data-v="tree">Tree search</button><button type="button" data-v="graph">Graph search</button></div>';
     if (this.tiesctl) o += '<div class="seg" data-r="ties" role="group" aria-label="Ties"><button type="button" data-v="alpha">Ties: A&#8594;Z</button><button type="button" data-v="fifo">Ties: first in</button></div>';
     o += '<label class="chk" title="Guess which path comes out next before you see it"><input type="checkbox" data-r="predict"> Predict mode</label></div>';
     o += '<div class="ctrl"><button class="btn" type="button" data-r="reset" aria-label="Restart"><svg viewBox="0 0 24 24"><path d="M4 4v6h6"/><path d="M4.5 15a8 8 0 1 0 2-8.5L4 10"/></svg>Restart</button><button class="btn" type="button" data-r="prev"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>Back</button><button class="btn pri" type="button" data-r="next">Next<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button><button class="btn" type="button" data-r="play">Play</button><input type="range" min="0" value="0" data-r="range" aria-label="Step"><span class="cnt" data-r="cnt"></span><span class="keys">keys &#8592; &#8594;</span></div>';
-    o += '<div class="sim-body"><div class="viz"><div class="tabs" role="group" aria-label="View"><button type="button" data-v="graph">State graph</button><button type="button" data-v="full">Full search tree</button><button type="button" data-v="tree">Generated so far</button></div><div class="dock" aria-label="Step controls"><div class="dock-in"><button class="btn pri" type="button" data-d="next" title="Next step">Next<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button><button class="btn" type="button" data-d="prev" title="Back one step"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>Back</button><button class="btn" type="button" data-d="reset" title="Restart"><svg viewBox="0 0 24 24"><path d="M4 4v6h6"/><path d="M4.5 15a8 8 0 1 0 2-8.5L4 10"/></svg>Start</button><span class="dcnt" data-r="dcnt"></span></div></div><div class="canvas" data-r="canvas"></div><div class="legend" data-r="legend"></div></div>';
+    o += '<div class="sim-body"><div class="viz"><div class="tabs" role="group" aria-label="View"><button type="button" data-v="graph">State graph</button><button type="button" data-v="full">Full search tree</button><button type="button" data-v="tree">Generated so far</button><button type="button" data-v="mem" hidden>In memory</button></div><div class="dock" aria-label="Step controls"><div class="dock-in"><button class="btn pri" type="button" data-d="next" title="Next step">Next<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button><button class="btn" type="button" data-d="prev" title="Back one step"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>Back</button><button class="btn" type="button" data-d="reset" title="Restart"><svg viewBox="0 0 24 24"><path d="M4 4v6h6"/><path d="M4.5 15a8 8 0 1 0 2-8.5L4 10"/></svg>Start</button><span class="dcnt" data-r="dcnt"></span></div></div><div class="canvas" data-r="canvas"></div><div class="legend" data-r="legend"></div></div>';
     o += '<div class="side"><div><div class="panel-h"><span data-r="frh">Fringe</span><b data-r="frn"></b></div><div class="fringe" data-r="fringe"></div></div><div class="regs" data-r="regs"></div><div class="say" data-r="say" aria-live="polite"></div></div></div>';
     o += '<details class="exam"><summary>Exam answer and full trace table</summary><div class="in" data-r="exam"></div></details>';
     this.el.innerHTML = o;
@@ -226,6 +286,7 @@
     segs('mode', function (v) { self.mode = v; self.run(); });
     segs('ties', function (v) { self.ties = v; self.run(); });
     segs('lim', function (v) { self.limit = +v; self.run(); });
+    segs('mem', function (v) { self.mem = +v; self.run(); });
     if (this.r.graph) this.r.graph.addEventListener('change', function () { self.graph = this.value; self.run(); });
     $('.tabs', this.el).addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; self.view = b.dataset.v; self.render(); });
     this.r.predict.addEventListener('change', function () { self.predict = this.checked; self.asking = false; self.render(); });
@@ -246,13 +307,21 @@
     this.stop(); this.asking = false;
     var G = GRAPHS[this.graph], alg = this.alg;
     if (G.fOnly && !REC[alg]) { alg = this.alg = 'IDASTAR'; }
-    this.R = runSearch(G, alg, { mode: this.mode, ties: this.ties, limit: this.limit });
+    if (alg === 'SMA') { var SR = smaRun(G, this.mem); this.R = { alg: 'SMA', G: G, steps: SR.steps, result: SR.result, M: SR.M, lay: smaLayout(G) }; }
+    else this.R = runSearch(G, alg, { mode: this.mode, ties: this.ties, limit: this.limit });
     if (this.r.lim) { var lim = this.limit; this.r.lim.hidden = alg !== 'DLS'; $$('button', this.r.lim).forEach(function (b) { b.setAttribute('aria-pressed', String(+b.dataset.v === lim)); }); }
     this.i = 0; this.r.range.max = this.R.steps.length - 1;
     var self = this;
     ['alg', 'mode', 'ties'].forEach(function (k) { if (self.r[k]) $$('button', self.r[k]).forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.v === self[k])); }); });
     if (this.r.ties) this.r.ties.hidden = ALG[alg].ds !== 'pq';
-    if (this.r.mode) this.r.mode.hidden = !!REC[alg];
+    var isSma = alg === 'SMA';
+    if (this.r.mode) this.r.mode.hidden = !!REC[alg] || isSma;
+    if (this.r.mem) { this.r.mem.hidden = !isSma; var memNow = this.mem; $$('button', this.r.mem).forEach(function (b) { b.setAttribute('aria-pressed', String(+b.dataset.v === memNow)); }); }
+    // SMA* is drawn on a wider canvas, has an In memory view instead of the generated-so-far tree, and has no Predict mode.
+    this.el.classList.toggle('xsim', isSma);
+    $$('.tabs button', this.el).forEach(function (b) { if (b.dataset.v === 'tree') b.hidden = isSma; if (b.dataset.v === 'mem') b.hidden = !isSma; });
+    if (isSma && this.view === 'tree') this.view = 'mem'; else if (!isSma && this.view === 'mem') this.view = 'graph';
+    this.r.predict.disabled = isSma; if (isSma && this.predict) { this.predict = false; this.r.predict.checked = false; }
     this.buildExam(); this.render();
   };
   Sim.prototype.stop = function () { if (this.timer) { clearInterval(this.timer); this.timer = null; } this.r.play.textContent = 'Play'; };
@@ -261,7 +330,7 @@
     this.r.play.textContent = 'Pause';
     this.timer = setInterval(function () { if (self.i >= self.R.steps.length - 1 || self.asking) return self.stop(); self.next(); }, 1100);
   };
-  Sim.prototype.isFringe = function () { return !REC[this.R.alg]; };
+  Sim.prototype.isFringe = function () { return !REC[this.R.alg] && this.R.alg !== 'SMA'; };
   Sim.prototype.next = function () {
     if (this.i >= this.R.steps.length - 1) return;
     var nx = this.R.steps[this.i + 1];
@@ -283,6 +352,7 @@
   };
   Sim.prototype.render = function () {
     var R = this.R, s = R.steps[this.i], G = R.G, A = ALG[R.alg], self = this;
+    if (R.alg === 'SMA') return this.renderSma();
     $$('.tabs button', this.el).forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.v === self.view)); });
     this.r.canvas.innerHTML = this.view === 'graph' ? drawGraph(G, R, s) : this.view === 'full' ? drawFull(G, { run: R, step: s, valKey: treeValKey(R.alg), cost: !G.fOnly }) : drawTree(R, s);
     this.r.legend.innerHTML = LEGEND + (this.view === 'graph' ? '<span>number on an arrow = cost of that one step</span>' : '<span>g under a node = total cost of the whole path</span><span>grey number on an edge = cost of that one step</span>') + (this.view === 'full' ? '<span><i style="border-color:var(--rule);border-style:dashed"></i>not reached yet</span><span><i style="border-color:var(--S);background:var(--S)"></i>number = expansion order</span>' : '') + (LEGEND_X[R.alg] || '') + (this.mode === 'graph' && !REC[R.alg] ? '<span><i style="border-color:var(--muted);border-style:dashed"></i>skipped repeat</span>' : '');
@@ -333,7 +403,29 @@
       $$('div[data-l]', this.code).forEach(function (d) { d.classList.toggle('hl', hl.indexOf(+d.dataset.l) >= 0); });
     }
   };
-  Sim.prototype.buildExam = function () { this.r.exam.innerHTML = examHTML(this.R); };
+  /* SMA*: the memory slots and what was forgotten take the place of the fringe. */
+  Sim.prototype.renderSma = function () {
+    var R = this.R, s = R.steps[this.i], G = R.G, M = R.M, self = this, last = this.i >= R.steps.length - 1;
+    $$('.tabs button', this.el).forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.v === self.view)); });
+    this.r.canvas.innerHTML = this.view === 'graph' ? smaGraphView(G, s) : this.view === 'full' ? smaFullView(G, s) : smaMemView(s, R.lay);
+    this.r.legend.innerHTML = LEGEND + '<span><i style="border-color:var(--R);background:var(--Rbg);border-style:dashed"></i>dropped in this step</span><span><i style="border-color:var(--muted);border-style:dashed"></i>forgotten earlier</span><span><b class="rtag">(5)</b>value remembered by the parent</span>';
+    var used = s.n.filter(function (n) { return n[2] !== 'forgot' && n[2] !== 'cut'; }).length;
+    this.r.frh.textContent = 'Memory (at most ' + M + ' nodes)'; this.r.frn.textContent = used + ' of ' + M + ' used';
+    this.r.fringe.className = 'fringe';
+    this.r.fringe.innerHTML = '<div class="smamem">' + smaMemoryHTML(s, M) + '</div><div class="smaforg">' + smaForgottenHTML(s) + '</div>';
+    var regs = { 'Memory limit': M + ' nodes', 'Answer': last ? (R.result ? R.result.path.join('-') + ', cost ' + R.result.cost : 'none fits in ' + M + ' nodes') : 'not found yet' };
+    this.r.regs.innerHTML = Object.keys(regs).map(function (k) { return '<div class="reg"><span>' + esc(k) + '</span><b>' + esc(regs[k]) + '</b></div>'; }).join('');
+    var say = this.r.say;
+    say.className = 'say' + (s.goal ? ' goal' : s.bad ? ' bad' : '');
+    say.innerHTML = '<span class="kind">STEP ' + this.i + ' &middot; ' + s.k + '</span><p>' + s.x + '</p>';
+    say.classList.remove('flash'); void say.offsetWidth; say.classList.add('flash');
+    this.r.range.value = this.i; this.r.cnt.textContent = 'step ' + this.i + ' / ' + (R.steps.length - 1);
+    this.r.prev.disabled = this.i === 0; this.r.next.disabled = this.i >= R.steps.length - 1;
+    $$('[data-d]', this.el).forEach(function (b) { b.disabled = b.dataset.d === 'reset' ? self.i === 0 : self.r[b.dataset.d].disabled; });
+    if (this.r.dcnt) this.r.dcnt.textContent = this.i + ' / ' + (R.steps.length - 1);
+    $$('tr[data-s]', this.r.exam).forEach(function (tr) { tr.classList.toggle('hl', +tr.dataset.s === self.i); });
+  };
+  Sim.prototype.buildExam = function () { this.r.exam.innerHTML = this.R.alg === 'SMA' ? smaExamHTML(this.R) : examHTML(this.R); };
 
   function examHTML(R) {
     var A = ALG[R.alg], o = '', res = R.result, G = R.G;
@@ -851,11 +943,7 @@
       var ks = keys.slice(); if (GRAPHS.custom && ks.indexOf('custom') < 0) ks.push('custom');
       X.gs.innerHTML = ks.map(function (k) { return '<option value="' + k + '">' + esc(gname(k)) + '</option>'; }).join(''); X.gs.value = gk; X.gs.dispatchEvent(new Event('sync'));
     }
-    function layout() {
-      var G = GRAPHS[gk], ns = fullTree(G), L = layoutTree(ns, 84), maxD = L.maxD; POS = {};
-      ns.forEach(function (n) { POS[n.key] = [44 + L.pos[n.id][0], 40 + L.pos[n.id][1] * 96]; });
-      DIM = [Math.max(520, L.leaves * 84 + 70), (maxD + 1) * 96 + 40];
-    }
+    function layout() { var L = smaLayout(GRAPHS[gk]); POS = L.pos; DIM = L.dim; }
     function run() {
       stop(); var G = GRAPHS[gk]; R = smaRun(G, M); S = R.steps; layout(); i = 0;
       X.rg.max = S.length - 1; X.gcap.textContent = 'The graph: ' + G.name;
@@ -864,47 +952,16 @@
       X.res.className = 'smares' + (R.result ? ' ok' : ' no');
       draw();
     }
-    var RANK = { path: 6, cur: 5, open: 4, done: 3, cut: 2, forgot: 1 };
-    function graphView(s) {
-      var st = {}; s.n.forEach(function (n) { var g = lab(n[0]); if (!st[g] || RANK[n[2]] > RANK[st[g]]) st[g] = n[2]; });
-      return drawGraph(GRAPHS[gk], null, null, { lit: { st: st, e: {} } });
-    }
-    function fullView(s) {
-      var lit = {}; s.n.forEach(function (n) { lit[n[0]] = n[2]; });
-      return drawFull(GRAPHS[gk], { lit: lit, valKey: 'f', cost: true });
-    }
-    function memView(s) {
-      var pos = {}, o = '<svg class="gsvg" viewBox="0 0 ' + DIM[0] + ' ' + DIM[1] + '" width="' + DIM[0] + '" role="img" aria-label="SMA* tree in memory">';
-      s.n.forEach(function (n) { pos[n[0]] = n; });
-      s.n.forEach(function (n) {
-        var pk = n[0].indexOf('-') < 0 ? null : n[0].slice(0, n[0].lastIndexOf('-')); if (!pk || !pos[pk]) return;
-        var a = POS[pk], b = POS[n[0]], gone = n[2] === 'forgot' || n[2] === 'cut';
-        o += '<line class="tedge ' + (gone ? 'forgot' : n[2] === 'path' ? 'sol' : '') + '" x1="' + a[0] + '" y1="' + a[1] + '" x2="' + b[0] + '" y2="' + b[1] + '"/>';
-      });
-      s.n.forEach(function (n) {
-        var p = POS[n[0]], r = s.rem[n[0]];
-        o += '<g class="node ' + n[2] + '"><circle cx="' + p[0] + '" cy="' + p[1] + '" r="18"/><text class="l" x="' + p[0] + '" y="' + (p[1] + 1) + '" style="font-size:' + Math.min(13, nodeLabelSize(lab(n[0]))) + 'px">' + esc(lab(n[0])) + '</text><text class="tval" x="' + p[0] + '" y="' + (p[1] + 33) + '">f=' + (n[1] === Infinity ? '&infin;' : n[1]) + '</text>' +
-          (r ? '<text class="remv" x="' + (p[0] + 24) + '" y="' + (p[1] - 10) + '">(' + (r.f === Infinity ? '&infin;' : r.f) + ')</text><text class="remn" x="' + (p[0] + 24) + '" y="' + (p[1] + 2) + '">has forgotten ' + esc(r.who) + '</text>' : '') + '</g>';
-      });
-      return o + '</svg>';
-    }
+    function graphView(s) { return smaGraphView(GRAPHS[gk], s); }
+    function fullView(s) { return smaFullView(GRAPHS[gk], s); }
+    function memView(s) { return smaMemView(s, { pos: POS, dim: DIM }); }
     function draw() {
       var s = S[i]; if (!s) return;
       X.c.innerHTML = view === 'graph' ? graphView(s) : view === 'full' ? fullView(s) : memView(s);
       X.g.innerHTML = graphView(s);
       $$('.tabs button', el).forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.v === view)); });
-      var mem = s.n.filter(function (n) { return n[2] !== 'forgot' && n[2] !== 'cut'; }), full = mem.length >= M, dropped = s.n.filter(function (n) { return n[2] === 'cut'; }), slots = '';
-      for (var k = 0; k < M; k++) {
-        var n = mem[k], r = n && s.rem[n[0]];
-        slots += n ? '<div class="slot on' + (s.goal ? ' goal' : '') + '"><span class="sn">SLOT ' + (k + 1) + '</span><b>' + esc(lab(n[0])) + '</b><span class="sf">f = ' + (n[1] === Infinity ? '&infin;' : n[1]) + '</span>' + (r ? '<i>remembers ' + esc(r.who) + ' (' + (r.f === Infinity ? '&infin;' : r.f) + ')</i>' : '') + '</div>' : '<div class="slot"><span class="sn">SLOT ' + (k + 1) + '</span><b>free</b></div>';
-      }
-      X.mem.innerHTML = '<div class="mh"><b>Memory limit: ' + M + ' nodes</b><span class="mu' + (full ? ' full' : '') + '">' + mem.length + ' of ' + M + ' used' + (full ? ' &middot; FULL' : '') + '</span>' +
-        (dropped.length ? '<span class="drop">just dropped: ' + dropped.map(function (d) { return esc(lab(d[0])) + ' (f = ' + (d[1] === Infinity ? '&infin;' : d[1]) + ')'; }).join(', ') + '</span>' : '') + '</div><div class="slots" style="--m:' + M + '">' + slots + '</div>';
-      var fg = s.n.filter(function (n) { return n[2] === 'forgot' || n[2] === 'cut'; });
-      X.fg.innerHTML = '<span class="fh">Forgotten, but remembered by the parent</span>' + (fg.length ? fg.map(function (d) {
-        var pk = d[0].slice(0, d[0].lastIndexOf('-')), r = s.rem[pk];
-        return '<span class="fi' + (d[2] === 'cut' ? ' now' : '') + '"><b>' + esc(lab(d[0])) + '</b> f = ' + (d[1] === Infinity ? '&infin;' : d[1]) + ' &middot; ' + esc(lab(pk)) + ' keeps <b>(' + (r ? (r.f === Infinity ? '&infin;' : r.f) : '?') + ')</b>' + (d[2] === 'cut' ? ' &middot; dropped now' : '') + '</span>';
-      }).join('') : '<span class="fi none">nothing has been dropped yet</span>');
+      X.mem.innerHTML = smaMemoryHTML(s, M);
+      X.fg.innerHTML = smaForgottenHTML(s);
       X.say.className = 'say' + (s.goal ? ' goal' : s.bad ? ' bad' : '');
       X.say.innerHTML = '<span class="kind">' + s.k + '</span><p>' + s.x + '</p>';
       X.say.classList.remove('flash'); void X.say.offsetWidth; X.say.classList.add('flash');

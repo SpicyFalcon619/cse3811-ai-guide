@@ -21,7 +21,7 @@ Learn to formulate search problems, trace algorithms by hand, and check each ste
 | [Constraint satisfaction](https://spicyfalcon619.github.io/cse3811-ai-guide/#csp) | Trace map colouring with backtracking, forward checking, arc consistency, and the MRV and LCV heuristics. |
 | [Games](https://spicyfalcon619.github.io/cse3811-ai-guide/#games) | Evaluate a game tree with minimax and watch alpha-beta pruning skip branches. |
 
-The visualisers let you step forward and back to see which path the algorithm expands, how the queue or stack changes, and how to write the final path, cost and expansion order. The guide saves your progress and theme choice in your browser.
+The simulator lab runs all ten algorithms (BFS, DFS, UCS, DLS, IDS, Greedy, A\*, IDA\*, RBFS and SMA\*) on any example graph or one you draw, and SMA\* adds a memory limit you choose, with the memory slots and the values each parent remembers. The visualisers let you step forward and back to see which path the algorithm expands, how the queue or stack changes, and how to write the final path, cost and expansion order. The guide saves your progress and theme choice in your browser.
 
 ## Build and test locally
 

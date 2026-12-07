@@ -875,3 +875,7 @@
   .smares.ok { background: rgba(92, 201, 139, .16); color: var(--G); }
   .smares.no { background: var(--Rbg); color: var(--R); }
   .smares b { font-weight: 700; }
+
+/* SMA* inside the simulator: the memory slots sit in the side panel, so they drop the page's own box. */
+.side .smamem { padding: 0; border-bottom: 0; background: none; }
+.side .smaforg { margin-top: 10px; }

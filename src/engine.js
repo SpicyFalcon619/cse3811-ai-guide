@@ -61,7 +61,8 @@ var ALG = {
   GREEDY: { name: 'Greedy best-first search', short: 'Greedy', ds: 'pq', key: 'h' },
   ASTAR: { name: 'A* search', short: 'A*', ds: 'pq', key: 'f' },
   IDASTAR: { name: 'IDA* search', short: 'IDA*', ds: 'rec', key: 'f' },
-  RBFS: { name: 'Recursive best-first search', short: 'RBFS', ds: 'rec', key: 'f' }
+  RBFS: { name: 'Recursive best-first search', short: 'RBFS', ds: 'rec', key: 'f' },
+  SMA: { name: 'SMA* (simplified memory-bounded A*)', short: 'SMA*', ds: 'sma', key: 'f' }
 };
 
 function pathStr(p) { return p.join('-'); }
@@ -370,4 +371,4 @@ function smaRun(G, M, opts) {
   return { steps: steps, result: null, M: M };
 }
 
-if (typeof module !== 'undefined') module.exports = { GRAPHS: GRAPHS, runSearch: runSearch, smaRun: smaRun };
+if (typeof module !== 'undefined') module.exports = { GRAPHS: GRAPHS, ALG: ALG, runSearch: runSearch, smaRun: smaRun };
