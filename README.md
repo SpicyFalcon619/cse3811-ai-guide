@@ -1,8 +1,29 @@
-# CSE 3811 · Artificial Intelligence Study Guide
+# CSE 3811 Artificial Intelligence: study guide
 
-**[Open the live Artificial Intelligence guide](https://spicyfalcon619.github.io/cse3811-ai-guide/)**
+**An interactive guide to the first half of the AI course: agents, search, local search, constraint satisfaction and games. Every algorithm runs step by step on any graph you draw, and the real exam questions from four midterms and two class tests are solved with the question exactly as printed.**
 
-Learn to formulate search problems, trace algorithms by hand, and check each step in a visualiser. The guide covers the CSE 3811 course through the midterm, from intelligent agents to game trees.
+### [Open the guide: spicyfalcon619.github.io/cse3811-ai-guide](https://spicyfalcon619.github.io/cse3811-ai-guide/)
+
+[![Live site](https://img.shields.io/badge/live%20site-open%20the%20guide-2F5BD3)](https://spicyfalcon619.github.io/cse3811-ai-guide/)
+[![Test and deploy](https://github.com/SpicyFalcon619/cse3811-ai-guide/actions/workflows/pages.yml/badge.svg)](https://github.com/SpicyFalcon619/cse3811-ai-guide/actions/workflows/pages.yml)
+![Algorithms](https://img.shields.io/badge/algorithms-10-8EADFF)
+![Midterms solved](https://img.shields.io/badge/midterms%20solved-4-2D766E)
+![Class tests](https://img.shields.io/badge/class%20tests-2-A4640A)
+
+Nothing to install and nothing to sign up for: open the link and follow the pages in order.
+
+![The start page of the AI guide](docs/screenshots/start.png)
+
+## Quick links for the exam
+
+| I want to&hellip; | Go to |
+| --- | --- |
+| Learn search from zero | [The one loop](https://spicyfalcon619.github.io/cse3811-ai-guide/#loop), then [breadth-first search](https://spicyfalcon619.github.io/cse3811-ai-guide/#bfs) |
+| Draw my own graph, tree or constraint problem | [Simulator lab](https://spicyfalcon619.github.io/cse3811-ai-guide/#lab) |
+| See the real exam questions solved | [Past paper answers](https://spicyfalcon619.github.io/cse3811-ai-guide/#papers) |
+| Know what kinds of question to expect | [What gets asked](https://spicyfalcon619.github.io/cse3811-ai-guide/#qtypes) |
+| Revise the short written questions | [Theory questions](https://spicyfalcon619.github.io/cse3811-ai-guide/#th-map) |
+| Test myself quickly | [Quick check](https://spicyfalcon619.github.io/cse3811-ai-guide/#quiz) and [pairs to double-check](https://spicyfalcon619.github.io/cse3811-ai-guide/#pairs) |
 
 ## Start studying
 
@@ -21,9 +42,15 @@ Learn to formulate search problems, trace algorithms by hand, and check each ste
 | [Constraint satisfaction](https://spicyfalcon619.github.io/cse3811-ai-guide/#csp) | Trace map colouring with backtracking, forward checking, arc consistency, and the MRV and LCV heuristics. |
 | [Games](https://spicyfalcon619.github.io/cse3811-ai-guide/#games) | Evaluate a game tree with minimax and watch alpha-beta pruning skip branches. |
 
-Every topic page has a quick lesson and a full lesson with diagrams, worked traces and the reasoning behind each result. A separate [Theory section](https://spicyfalcon619.github.io/cse3811-ai-guide/#th-map) has model answers for the short written questions, including every past theory question word for word. The [past paper answers](https://spicyfalcon619.github.io/cse3811-ai-guide/#papers) show the question exactly as printed, for all three midterms and both class tests.
+Every topic page has a quick lesson and a full lesson with diagrams, worked traces and the reasoning behind each result. A separate [Theory section](https://spicyfalcon619.github.io/cse3811-ai-guide/#th-map) has model answers for the short written questions, including every past theory question word for word. The [past paper answers](https://spicyfalcon619.github.io/cse3811-ai-guide/#papers) show the question exactly as printed, for all four midterms (Summer 2025, Fall 2025, Spring 2026 and Summer 2026) and both class tests.
 
 The simulator lab runs all ten algorithms (BFS, DFS, UCS, DLS, IDS, Greedy, A\*, IDA\*, RBFS and SMA\*) on any example graph or one you draw, and has click-to-build editors for your own game trees (minimax and alpha-beta) and your own constraint problems, and SMA\* adds a memory limit you choose, with the memory slots and the values each parent remembers. The visualisers let you step forward and back to see which path the algorithm expands, how the queue or stack changes, and how to write the final path, cost and expansion order. The guide saves your progress and theme choice in your browser.
+
+![A lesson page with a step-by-step visualiser](docs/screenshots/lesson.png)
+
+![The simulator lab: any algorithm on any graph](docs/screenshots/simulator.png)
+
+![A past paper question as printed, with the answer underneath](docs/screenshots/past-papers.png)
 
 ## Build and test locally
 
@@ -56,6 +83,11 @@ The tests compare algorithm results with examples worked by hand from the course
 
 The [Pages workflow](.github/workflows/pages.yml) tests, builds and deploys the guide on pushes to `main`. It can also be run manually. [Deployment history](https://github.com/SpicyFalcon619/cse3811-ai-guide/actions/workflows/pages.yml)
 
+## Related
+
+- [CSE 3421 Software Engineering guide](https://spicyfalcon619.github.io/cse3421-se-guide/): every idea in everyday words, comparisons and the real midterm questions.
+- [CSE 3313 Computer Architecture guide](https://spicyfalcon619.github.io/cse3313-ca-guide/): MIPS, performance and arithmetic, with runnable listings.
+
 ## Author
 
-Ahmad Maruf Hossain ([@SpicyFalcon619](https://github.com/SpicyFalcon619))
+Made by Ahmad Maruf Hossain ([@SpicyFalcon619](https://github.com/SpicyFalcon619)), CSE, United International University.
